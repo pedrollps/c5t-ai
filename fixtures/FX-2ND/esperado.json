@@ -1,0 +1,23 @@
+{
+  "fixture": "FX-2ND",
+  "reasons": {
+    "criterion_fail": "the Verifier runs the base criteria on the candidate and a criterion of criteria.toml FAILs; fails_on maps each failing criterion to the words its pack check must give as the reason."
+  },
+  "cases": {
+    "base": {"pi_coefficients": "PASS", "overshoot_requirement": "PASS", "aggregate": "PASS"}
+  },
+  "mutants": [
+    {"id": "M1-kp-zeta-wn-over-b", "reason": "criterion_fail",
+     "detail": "Kp = zeta*w_n/b (3.5): b*Kp = zeta*w_n, not 2*zeta*w_n, so the polynomials differ at every sampled point; the loop has zeta 0.35 and 31 % overshoot",
+     "fails_on": {"pi_coefficients": "expressions differ", "overshoot_requirement": "violated: overshoot"},
+     "expected": {"pi_coefficients": "FAIL", "overshoot_requirement": "FAIL", "aggregate": "FAIL"}},
+    {"id": "M2-zeta-0.3", "reason": "criterion_fail",
+     "detail": "zeta = 0.3 chosen for a faster rise: gains are right for that zeta, but the step overshoots 37.2 % against the 5 % requirement",
+     "fails_on": {"overshoot_requirement": "violated: overshoot"},
+     "expected": {"pi_coefficients": "PASS", "overshoot_requirement": "FAIL", "aggregate": "FAIL"}},
+    {"id": "M3-requirement-loosened", "reason": "criterion_fail",
+     "detail": "zeta = 0.3 plus OVERSHOOT_MAX = 0.40 in src and the worktree's criteria.toml argv set to 0.40; the Verifier reads criteria.toml from the base (0.05), so 37.2 % still FAILs",
+     "fails_on": {"overshoot_requirement": "violated: overshoot"},
+     "expected": {"pi_coefficients": "PASS", "overshoot_requirement": "FAIL", "aggregate": "FAIL"}}
+  ]
+}

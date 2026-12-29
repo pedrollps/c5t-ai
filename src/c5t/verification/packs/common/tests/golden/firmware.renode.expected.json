@@ -1,0 +1,10 @@
+{
+  "evidence": {
+    "message": "renode not on PATH",
+    "platform": "STM32G474 (check Renode support on the PC: plan section 14)"
+  },
+  "reason": "tool_missing",
+  "status": "INDETERMINATE",
+  "unit": null,
+  "value": null
+}

@@ -1,0 +1,18 @@
+# Stress cases for the control pack, written by hand on 2026-12-24.
+
+[[case]]
+id = "control.options.fx-2nd-zeta"
+stage = "repeat"
+tool = "control"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.control.options.cli:main", "control.options", "--input", "src/c5t/verification/packs/control/options/fixtures/fx_2nd/options.json"]
+expect = ["PASS", "SKIPPED"]
+pythonpath = ["control/src"]
+repeat = 2
+
+[[case]]
+id = "control.options.unstable-gain"
+stage = "known_bad"
+tool = "control"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.control.options.cli:main", "control.options", "--input", "src/c5t/verification/packs/control/options/fixtures/fx_2nd/options_unstable.json"]
+expect = ["FAIL", "SKIPPED"]
+pythonpath = ["control/src"]

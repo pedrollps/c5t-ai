@@ -1,0 +1,11 @@
+{
+  "report": "todo.toml",
+  "style": "builtin:standin",
+  "second_style": "../styles/second-standin.toml",
+  "reference_tex": "../reference/standin.tex",
+  "locks": {
+    "../equations.toml": "sha256:6cdd8869c48eb28da9ac172988e4dbeec012ab4c4fb671b0552204309a08dc56",
+    "../reference/standin.tex": "sha256:cb0b271aee3cee823f18118a6116c11143817f2e7f1bb481e24e8ab4c5bc41d5"
+  },
+  "optional": false
+}

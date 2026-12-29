@@ -1,0 +1,25 @@
+# ui.toml for the SYNTHETIC fx_rc fixture (used by the tests).
+[data]
+receipts = "receipts"
+annex_csv = "annex.csv"
+book = "book/book-check.json"
+decisions = "book/decisions.jsonl"
+gallery = "runs"
+
+[images]
+mode = "viewer"
+
+[ops]
+# Saved output of: c5t-session --config memory.toml overview / c5t-session handoffs --dir ... /
+# c5t-core calls tokens <call logs> --by agent. On the PC, use overview_command and the others.
+overview = "ops/overview.json"
+handoffs = "ops/handoffs.json"
+tokens = "ops/tokens.json"
+
+[decision]
+# Saved output of: c5t-decisions --root <state> status <meeting>. On the PC use status_command.
+status = "decision/status.json"
+
+[diff]
+# A saved diff, or on the PC a command such as ["git", "diff", "main...HEAD"].
+file = "diff/change.diff"

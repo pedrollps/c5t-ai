@@ -1,0 +1,26 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+.venv/
+target/
+
+# Local credentials and machine-specific environments
+.env
+.env.local
+.env.*.local
+*.pfx
+*.p12
+*.key
+*.pem
+
+# Generated local diagnostics
+.import_linter_cache/
+.mypy_cache/
+.hypothesis/
+.coverage.*
+/coverage.xml
+/htmlcov/
+/.tools/rtamt/

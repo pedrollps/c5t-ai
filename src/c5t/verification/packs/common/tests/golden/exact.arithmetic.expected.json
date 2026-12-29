@@ -1,0 +1,23 @@
+{
+  "evidence": {
+    "actual": 7.7173,
+    "exact": "-196133*exp(-1/2)/10000 + 196133/10000",
+    "expected": 7.717232211858207,
+    "inputs": {
+      "expression": "'m*g/b*(1 - exp(-b*t/m))'",
+      "observed": 7.7173,
+      "values": "{'b': 0.5, 'g': 9.80665, 'm': 1, 't': 1}"
+    },
+    "method": "exact_arithmetic",
+    "residual": 6.778814179320136e-05,
+    "tolerance": {
+      "atol": 0.0001,
+      "bound": 0.0001,
+      "rtol": 0.0
+    }
+  },
+  "reason": null,
+  "status": "PASS",
+  "unit": "m/s",
+  "value": 6.778814179320136e-05
+}

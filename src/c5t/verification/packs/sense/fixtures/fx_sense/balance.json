@@ -1,0 +1,1 @@
+{"inflow": [{"value": 10, "unit": "kJ"}], "outflow": [{"value": 9, "unit": "kJ"}], "stored": [{"value": 4, "unit": "kJ"}], "_note": "practice data: this one creates 3 kJ, so it fails"}

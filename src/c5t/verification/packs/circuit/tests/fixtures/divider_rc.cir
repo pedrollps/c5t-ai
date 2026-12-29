@@ -1,0 +1,11 @@
+* c5t fixture: 5 V into a 10k/10k divider, then RC (10k, 100n). Thevenin 2.5 V, 5k: tau = 1.5 ms
+V1 in 0 PULSE(0 5 0 1n 1n 10m 20m)
+R1 in mid 10k
+R2 mid 0 10k
+R3 mid out 10k
+C1 out 0 100n
+.tran 10u 8m
+.meas tran vmid_final FIND v(mid) AT=7m
+.meas tran vout_final FIND v(out) AT=7m
+.meas tran t63 WHEN v(out)=1.58 RISE=1
+.end

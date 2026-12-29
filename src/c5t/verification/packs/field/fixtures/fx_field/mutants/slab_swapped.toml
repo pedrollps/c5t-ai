@@ -1,0 +1,11 @@
+# Mutant: the two end temperatures swapped. Expected FAIL (error stops shrinking).
+[model]
+case = "slab"
+levels = [4, 8, 16, 32]
+element = "P1"
+[model.values]
+left = 350.0
+right = 300.0
+[model.material]
+c = 50.0
+s = 1.0e6

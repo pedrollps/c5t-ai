@@ -1,0 +1,13 @@
+# Made by c5t.verification.packs.writing.human.vale_rules from human/lexicon.toml. Do not edit by hand.
+extends: existence
+message: '''%s'' cites nobody; name the source or say it yourself.'
+level: error
+ignorecase: true
+tokens:
+  - 'experts argue'
+  - 'observers have cited'
+  - 'industry reports suggest'
+  - 'several sources indicate'
+  - 'critics have noted'
+  - 'scholars have observed'
+  - 'some analysts believe'

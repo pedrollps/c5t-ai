@@ -1,0 +1,8 @@
+ID,Afirmação,Camada,Método,Resultado,Limite,Hash
+RC-TAU,Series RC with R = 10 kOhm and C = 100 uF has time constant tau = RC = 1 s.,1,units and closed form (phys 0.1.0),PASS,tau = RC only; ideal parts,3a23d090e4b79060c17765cfc07c4f291844b3c920180ac321ec930b457cd082
+RC-VTAU,After one time constant the capacitor voltage is 1 - 1/e of the step.,2,symbolic equivalence (sympy 1.14.0),PASS,first-order RC step; 3 decimals,fcb1bd71d9c72ca6f0c6c0a3a515c105315bc9e4a6787f21127f85113cb1a930
+RC-A,With a 10 ms step the discrete pole is a = exp(-dt/tau).,5a,numerical sampling vs closed form (phys 0.1.0),PASS,dt = 10 ms only,ee6e6a1bcc80a46cc903feb7022b6577662a6462b4c3d6a060f68d00c00a610e
+MSD-WN,MSD with m = 1 kg and k = 100 N/m has natural frequency 10 rad/s.,1,units and closed form (pint 0.26.2),PASS,linear spring only,4ce455a5455da129f4dd4f77e88b75bcf509002e28e517b64e102660b4a79eb2
+MSD-ZETA,MSD with c = 2 N s/m has damping ratio 0.1.,2,symbolic equivalence (sympy 1.14.0),PASS,viscous damping only,78c84d2b76e08c0fc64834f09cb90fbbd44aa2716ac802a25b67011da426c44e
+MSD-OS,The first overshoot of the MSD release is 72.9 %.,5a,simulation vs closed form (scipy 1.18.1),PASS,zeta = 0.1; DOP853 rtol 1e-10,70e06fdc075dd806dc0a4a2233c1638e8cfa1c60c82e59fc78f9926cbb07d629
+MSD-ENERGY,With c = 0 the MSD conserves energy.,3,-,HYPOTHESIS,-,-

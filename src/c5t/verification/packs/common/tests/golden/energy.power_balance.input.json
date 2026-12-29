@@ -1,0 +1,8 @@
+{
+  "atol": 1e-09,
+  "d_energy_dt": 4.0,
+  "power_in": 7.0,
+  "power_out": 2.0,
+  "rtol": 0.0,
+  "unit": "W"
+}

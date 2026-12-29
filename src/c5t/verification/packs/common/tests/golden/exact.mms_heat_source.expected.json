@@ -1,0 +1,38 @@
+{
+  "evidence": {
+    "actual": [
+      0.0
+    ],
+    "derived_source": "0",
+    "expected": [
+      0.0
+    ],
+    "inputs": {
+      "alpha": 1.0,
+      "n_points": 1,
+      "solution": "'sin(x)*exp(-t)'",
+      "source": "'0'"
+    },
+    "method": "manufactured_solution_symbolic",
+    "points": [
+      [
+        0.5,
+        0.2
+      ]
+    ],
+    "residual": [
+      0.0
+    ],
+    "tolerance": {
+      "atol": 1e-09,
+      "bound": [
+        1e-09
+      ],
+      "rtol": 0.0
+    }
+  },
+  "reason": null,
+  "status": "PASS",
+  "unit": "K/s",
+  "value": 0.0
+}

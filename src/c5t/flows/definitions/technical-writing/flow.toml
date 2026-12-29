@@ -1,0 +1,45 @@
+name = "technical-writing"
+about = "A report's numbers, equations and unfinished markers checked against receipts, then Anexo A built"
+
+[paths]
+report = "src/c5t/verification/packs/writing/fixtures/fx_write"
+
+[[step]]
+id = "copy-report"
+kind = "copy"
+machine = "setup"
+about = "work on a copy of the practice report"
+source = "{path.report}"
+dest = "report"
+
+[[step]]
+id = "numbers"
+machine = "verification"
+about = "every number in the text comes from a PASS receipt"
+run = ["{python}", "-m", "c5t.verification.packs.writing", "check", "writing.numbers", "--input", "{run}/report/input.json"]
+
+[[step]]
+id = "equations"
+machine = "verification"
+about = "every equation matches its locked text"
+run = ["{python}", "-m", "c5t.verification.packs.writing", "check", "writing.equations", "--input", "{run}/report/input.json"]
+
+[[step]]
+id = "markers"
+machine = "verification"
+about = "no unfinished-work markers left"
+run = ["{python}", "-m", "c5t.verification.packs.writing", "check", "writing.markers", "--input", "{run}/report/input.json"]
+
+[[step]]
+id = "anexo"
+machine = "verification"
+about = "Anexo A from the claims and their receipts"
+run = ["{python}", "-m", "c5t.verification.packs.writing", "annex", "--claims", "{run}/report/claims.toml",
+       "--receipts", "{run}/report/receipts", "--out", "{run}/anexo-a.tex"]
+
+[[step]]
+id = "anexo-table"
+machine = "visuals"
+about = "the same Anexo A as a table for the notebook"
+run = ["{python}", "-m", "c5t.verification.packs.writing", "annex", "--claims", "{run}/report/claims.toml",
+       "--receipts", "{run}/report/receipts", "--format", "csv", "--out", "{run}/anexo-a.csv"]

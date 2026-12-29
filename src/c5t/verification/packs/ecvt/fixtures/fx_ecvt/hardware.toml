@@ -1,0 +1,23 @@
+# Practice parameters for the eCVT pack's tests. Invented numbers, not eCVT data (plan rule 7).
+[param.ratio_low]
+value = 3.2
+unit = "dimensionless"
+source = "practice: invented for the test"
+
+[param.clutch_engage_delay]
+value = 0.2
+unit = "s"
+dimension = "[time]"
+source = "practice: invented for the test"
+
+[param.controller_extra_delay]
+value = 0.892
+unit = "s"
+dimension = "[time]"
+source = "practice: invented to reproduce a late re-engage"
+
+[param.belt_mass]
+value = 0.45
+unit = "kg"
+dimension = "[mass]"
+source = ""

@@ -1,0 +1,20 @@
+{
+  "evidence": {
+    "conditions": {
+      "stable": true
+    },
+    "domain": {
+      "x": [
+        0.0,
+        2.0
+      ]
+    },
+    "inputs": {
+      "x": 1.0
+    }
+  },
+  "reason": null,
+  "status": "PASS",
+  "unit": "bool",
+  "value": 1
+}

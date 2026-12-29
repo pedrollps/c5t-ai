@@ -1,0 +1,5 @@
+{"kicad_version": "9.0.0",
+ "violations": [{"type": "clearance", "severity": "error", "description": "Clearance violation (0.1 mm < 0.2 mm)", "items": []},
+                {"type": "silk_overlap", "severity": "warning", "description": "Silkscreen overlap", "items": []}],
+ "unconnected_items": [{"type": "unconnected_items", "severity": "error", "description": "Missing connection", "items": []}],
+ "schematic_parity": [{"type": "missing_footprint", "severity": "error", "description": "Missing footprint R5", "items": []}]}

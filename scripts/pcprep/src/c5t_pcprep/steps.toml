@@ -1,0 +1,125 @@
+# PC-CHECKLIST.md as steps for `c5t-pcprep walk`. Order matters. Nothing here runs by itself.
+# kind: "check" (read-only, runs without asking), "run" (changes something: runs only after
+# the owner types yes), "manual" (their own step: the walker shows it and waits for done/skip/stop).
+# {staging} and {packs_python} are filled in from the walk command's options.
+
+[[step]]
+id = "pc-check"
+title = "See what the PC already has"
+kind = "check"
+builtin = "pc-check"
+
+[[step]]
+id = "approved-local-models"
+title = "Install llama.cpp and the tev1 model (already approved)"
+kind = "manual"
+note = "Official llama.cpp release for Windows or Pop; put the tev1 GGUF in your models folder. Start llama-server with --sleep-idle-seconds 900 so the model leaves RAM and VRAM after 15 idle minutes (llama.cpp PR 18228); the first turn after that waits for the reload. Start it through c5t-cap with a RAM cap and no time cap (c5t-cap --memory 7516192768 -- llama-server ...; the launcher is in src/c5t/core/rs/dist), so a runaway cannot take the PC's memory."
+
+[[step]]
+id = "approved-pi-fallback"
+title = "Install pi-model-fallback 0.6.7 in Pi (already approved)"
+kind = "manual"
+note = "Follow install-steps.md from the Pi task; then Pi's add-on list should show it."
+
+[[step]]
+id = "approved-apps"
+title = "Install OpenModelica and Lean (already approved)"
+kind = "manual"
+note = "OpenModelica's and Lean's (elan) official installers."
+
+[[step]]
+id = "approved-pack-libraries"
+title = "Install the approved pack libraries into the packs' own Python"
+kind = "run"
+command = ["{packs_python}", "-m", "pip", "install", "OMPython", "FMPy", "pandas", "pandera",
+  "python-can", "cantools", "canopen", "Pint", "cma", "SALib", "arxiv", "habanero", "pyalex",
+  "semanticscholar", "pypdfium2"]
+
+[[step]]
+id = "herdr"
+title = "Install Herdr 0.9.5 (needs your yes)"
+kind = "run"
+windows = ["powershell", "-NoProfile", "-File", "{staging}/ui-rs/setup/install-herdr-windows.ps1", "-Yes", "-AddToPath"]
+linux = ["bash", "{staging}/ui-rs/setup/install-herdr-pop.sh", "--yes"]
+
+[[step]]
+id = "c5t-screens"
+title = "Set up the c5t screens and the Herdr plugin (needs your yes)"
+kind = "run"
+windows = ["powershell", "-NoProfile", "-File", "{staging}/ui-rs/setup/setup-c5t-plugin-windows.ps1", "-Yes"]
+linux = ["bash", "{staging}/ui-rs/setup/setup-c5t-plugin-pop.sh", "--yes"]
+
+[[step]]
+id = "more-pack-libraries"
+title = "Install scikit-fem, Inspect AI and python-control into the packs' Python (needs your yes)"
+kind = "run"
+command = ["{packs_python}", "-m", "pip", "install", "scikit-fem", "inspect-ai", "control"]
+
+[[step]]
+id = "other-tools"
+title = "Install the other tools (needs your yes, one by one)"
+kind = "manual"
+note = "Codex CLI, Antigravity CLI, a C compiler, cppcheck, the Arm compiler, ngspice, KiCad's command line if missing, a LaTeX program, Vale. Each from its official site."
+
+[[step]]
+id = "sign-ins"
+title = "Sign in to Pi, Codex and Antigravity"
+kind = "manual"
+note = "pi, then `codex login`, then run `agy` once. Each opens your browser or asks for a code."
+
+[[step]]
+id = "signatures"
+title = "Sign the seven after-build items: step 5 of the PC script (you pick, you type)"
+kind = "manual"
+note = "pc-merge-sign-rebuild.ps1 step 5 lists every file and hash; the walker never signs for you."
+
+[[step]]
+id = "hello-how"
+title = "See how c5t approvals work here (Windows Hello; the account prompt where Hello is off)"
+kind = "check"
+command = ["c5t-harness", "key", "how"]
+
+[[step]]
+id = "hello-make"
+title = "Make the Windows Hello approval key (one Hello prompt; needs your yes)"
+kind = "manual"
+note = "c5t-harness key add-hello --name hello. On Pop: the account key commands that key how prints."
+
+[[step]]
+id = "hello-test"
+title = "Real test: OK two test plans (a Hello prompt each time), change one, see its OK go away"
+kind = "manual"
+note = "See PC-CHECKLIST.md section 4."
+
+[[step]]
+id = "build-config"
+title = "Copy repo/build.toml.example to build.toml and set the PC's paths"
+kind = "manual"
+
+[[step]]
+id = "build-dry-run"
+title = "Dry run of the one-repo build (changes nothing)"
+kind = "check"
+command = ["c5t-repo", "build", "--config", "{staging}/repo/build.toml"]
+
+[[step]]
+id = "build-apply"
+title = "Build the one c5t repo into a new, empty folder (needs your yes)"
+kind = "manual"
+note = "c5t-repo build --apply <new empty folder>, after reading the dry run's report."
+
+[[step]]
+id = "gate-and-suite"
+title = "Gate first, then the full suite and the judge's self-test"
+kind = "manual"
+note = "Fix what the gate finds and run it again until it passes. Full suite on all cores: python -m pytest -q -n auto --dist loadscope (pytest-xdist; -n 0 runs it one test at a time, as before). Rust: the gate checks every crate (format, lint, licenses and advisories, unused dependencies); the suite runs each crate's tests, and python -m c5t.verification.checkrun.rust_suite . prints their line coverage next to pytest --cov. Needs Rust and the three cargo tools from the PC script."
+
+[[step]]
+id = "drop-python-screens"
+title = "Try the Rust screens on Windows and Pop; then remove the Python copy and rerun gate and suite"
+kind = "manual"
+
+[[step]]
+id = "merge"
+title = "Merge into main, only with your OK (no push)"
+kind = "manual"

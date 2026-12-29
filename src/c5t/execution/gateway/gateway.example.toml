@@ -1,0 +1,82 @@
+# c5t gateway config (example). Copy outside every worktree, next to adapters.toml.
+# Keys: only the NAME of an environment variable, never the value.
+# Every model, adapter and helper below is an example to check on the PC.
+
+[gateway]
+host = "127.0.0.1"            # loopback only; anything else is refused
+port = 8765
+alias = "c5t/auto"            # the one model name the harness sees
+receipts = "receipts/gateway-calls.jsonl"   # relative to this file
+workdir = "."                 # where workers run (the Sandbox S worktree)
+max_prompt_chars = 24000       # Windows caps a command line near 32,000 characters
+status_line = false          # one "[c5t] worker · model · source" line per turn; waits for the owner's OK
+
+[router]
+base_url = "http://127.0.0.1:8080/v1"   # llama-server, loopback only
+model = "tev1-4b"             # the name llama-server serves the GGUF under (--alias)
+api_key_env = ""              # only if llama-server runs with --api-key, e.g. "C5T_LLAMA_KEY"
+timeout_s = 20
+max_input_chars = 6000        # the router model has a ~2,000-token window
+systemone = true
+min_confidence = 0.6
+status_command = ["c5t-core", "status", "--json"]   # short project state (core, gap 9)
+
+[worker]
+adapter = "pi"                # The owner's pick (2026-12-22); "copilot" is the second option
+default_model = "gpt-5-mini"
+timeout_s = 1800
+# Checked before every worker turn; the turn is refused if it fails. With Pi this says the c5t
+# scope extension is installed (Pi has no hook without it).
+preflight = ["c5t-harness", "check", "pi"]
+
+[worker.adapters.pi]
+# Pi signs in to the owner's Copilot plan for the models (its GitHub Copilot provider).
+# The model may need the provider/id form; check with `pi --list-models` on the PC.
+# --mode json gives the answer plus Pi's own token counts per response (output = "pi-json").
+command = ["pi", "--mode", "json", "--no-session", "--model", "{model}", "--", "{prompt}"]
+output = "pi-json"
+
+[worker.adapters.copilot]
+command = ["copilot", "-p", "{prompt}", "--model", "{model}", "-s"]
+# Tool approval flags (--allow-tool, --allow-all-tools, ...) are the owner's call; add them here.
+
+[worker.env]
+# Paths only. Tokens (e.g. COPILOT_GITHUB_TOKEN) stay in the real environment.
+# COPILOT_HOME = "C:/Users/dev/AppData/Local/c5t/copilot"   # only for the copilot adapter
+
+[[models]]
+name = "gpt-5-mini"
+context = 128000
+about = "fast and cheap: questions, small edits, docs"
+
+[[models]]
+name = "large-model"
+context = 128000
+about = "larger code changes and refactors"
+review = true
+
+[[rules]]
+pattern = "(?i)^/review\\b"
+model = "large-model"
+
+[helpers.cloud]
+label = "Cloud"
+model = "large"
+command = ["your-agent-cli", "-p", "{prompt}"]   # any read-only CLI that takes a prompt and prints text
+
+# Token budget per task (the request's "user" field names the task) and per worker model.
+# When only the reserve is left, the worker is told to write its result now; when nothing is
+# left, the turn is refused. Counts come from the worker's own report, else chars / 4.
+[budget]
+task_tokens = 0          # 0 = no task budget
+reserve_tokens = 4000
+expected_output = 1500
+ledger = "receipts/budget.json"
+# worker_tokens = { "qwen-coder" = 2000000 }
+
+# A worker model whose run fails (crash, timeout, no answer) is skipped for cooldown_s and the
+# next model is tried; each switch goes into the turn's receipt. Wrong answers never rotate.
+[rotation]
+enabled = false
+cooldown_s = 600
+order = []               # empty = the [[models]] order

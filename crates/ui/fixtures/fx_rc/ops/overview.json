@@ -1,0 +1,36 @@
+{
+  "schema": "c5t.overview.v1",
+  "brake_at": 3,
+  "intents": [
+    {
+      "intent_id": "FX-RC/overshoot",
+      "tries": 3,
+      "fails": 3,
+      "fails_since_reset": 3,
+      "brake_on": true,
+      "last_at": "2026-12-23T15:41:41+00:00",
+      "last_reset": null
+    },
+    {
+      "intent_id": "FX-RC/tau-value",
+      "tries": 1,
+      "fails": 0,
+      "fails_since_reset": 0,
+      "brake_on": false,
+      "last_at": "2026-12-23T15:41:41+00:00",
+      "last_reset": null
+    }
+  ],
+  "dead_ends": [
+    {
+      "id": "IMP-1290445980d7",
+      "status": "unverified",
+      "source": "import",
+      "scope": "",
+      "error_fp": "bdd4f873b175173e",
+      "diff": "f88724292737a90dfe945e92ac94d1626158026fa80fe9db8727310078637249",
+      "live": true,
+      "text": "Old try failed: solver diverged with dt=1e-2"
+    }
+  ]
+}

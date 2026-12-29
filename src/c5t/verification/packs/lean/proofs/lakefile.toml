@@ -1,0 +1,10 @@
+name = "c5t_proofs"
+defaultTargets = ["C5tProofs"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.37.0"
+
+[[lean_lib]]
+name = "C5tProofs"

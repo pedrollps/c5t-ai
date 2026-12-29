@@ -1,0 +1,7 @@
+# Made by c5t.verification.packs.writing.human.vale_rules from human/lexicon.toml. Do not edit by hand.
+extends: occurrence
+message: 'Two em dashes in one paragraph; keep one at most.'
+level: error
+scope: paragraph
+max: 1
+token: '—'

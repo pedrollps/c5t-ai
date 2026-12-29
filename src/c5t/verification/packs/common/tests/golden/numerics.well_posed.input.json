@@ -1,0 +1,14 @@
+{
+  "conditions": {
+    "stable": true
+  },
+  "domain": {
+    "x": [
+      0.0,
+      2.0
+    ]
+  },
+  "inputs": {
+    "x": 1.0
+  }
+}

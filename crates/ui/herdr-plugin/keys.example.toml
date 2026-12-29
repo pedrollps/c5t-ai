@@ -1,0 +1,12 @@
+# Optional keys for Herdr's config (copy into it; the setup scripts don't change Herdr's config).
+[[keys.command]]
+key = "prefix+c"
+type = "plugin_action"
+command = "c5t.ui.layout"
+description = "open the c5t layout"
+
+[[keys.command]]
+key = "prefix+shift+c"
+type = "plugin_action"
+command = "c5t.ui.notify-fails"
+description = "announce new c5t FAILs"

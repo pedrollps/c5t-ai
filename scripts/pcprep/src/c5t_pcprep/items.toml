@@ -1,0 +1,276 @@
+# What PC-CHECKLIST.md needs, one entry per thing. Read by inventory.py; nothing here installs.
+# approval: "approved" (the owner already said yes), "needs-yes", or "check-only" (should be there).
+# kind: "program" (looked up on PATH), "package" (a Python package in the chosen Python),
+#       "manual" (no reliable automatic check; the note says how to look).
+
+[[item]]
+name = "Python 3.11 or newer"
+kind = "program"
+programs = ["python", "python3", "py"]
+version = ["--version"]
+min = "3.11"
+approval = "check-only"
+section = "1"
+
+[[item]]
+name = "Git"
+kind = "program"
+programs = ["git"]
+version = ["--version"]
+approval = "check-only"
+section = "1"
+
+[[item]]
+name = "OpenSSH (hardware key)"
+kind = "program"
+programs = ["ssh-keygen"]
+approval = "check-only"
+section = "4"
+
+[[item]]
+name = "llama.cpp server"
+kind = "program"
+programs = ["llama-server"]
+version = ["--version"]
+approval = "approved"
+section = "1"
+
+[[item]]
+name = "tev1 model file"
+kind = "manual"
+note = "the tev1 GGUF file in the models folder that llama-server is pointed at"
+approval = "approved"
+section = "1"
+
+[[item]]
+name = "pi-model-fallback 0.6.7"
+kind = "manual"
+note = "Pi's add-on list should show pi-model-fallback 0.6.7"
+approval = "approved"
+section = "1"
+
+[[item]]
+name = "Pi"
+kind = "program"
+programs = ["pi"]
+version = ["--version"]
+approval = "check-only"
+section = "3"
+
+[[item]]
+name = "OpenModelica"
+kind = "program"
+programs = ["omc"]
+version = ["--version"]
+approval = "approved"
+section = "1"
+
+[[item]]
+name = "Lean"
+kind = "program"
+programs = ["lean", "elan"]
+version = ["--version"]
+approval = "approved"
+section = "1"
+
+[[item]]
+name = "Herdr"
+kind = "program"
+programs = ["herdr"]
+version = ["--version"]
+approval = "needs-yes"
+section = "2"
+
+[[item]]
+name = "c5t screens (Rust)"
+kind = "program"
+programs = ["c5t-ui"]
+version = ["--version"]
+approval = "needs-yes"
+section = "2"
+
+[[item]]
+name = "Codex CLI"
+kind = "program"
+programs = ["codex"]
+version = ["--version"]
+approval = "needs-yes"
+section = "2"
+
+[[item]]
+name = "Antigravity CLI"
+kind = "program"
+programs = ["agy"]
+version = ["--version"]
+approval = "needs-yes"
+section = "2"
+
+[[item]]
+name = "C compiler"
+kind = "program"
+programs = ["gcc", "clang"]
+version = ["--version"]
+approval = "needs-yes"
+section = "2"
+
+[[item]]
+name = "cppcheck"
+kind = "program"
+programs = ["cppcheck"]
+version = ["--version"]
+approval = "needs-yes"
+section = "2"
+
+[[item]]
+name = "Arm compiler"
+kind = "program"
+programs = ["arm-none-eabi-gcc"]
+version = ["--version"]
+approval = "needs-yes"
+section = "2"
+
+[[item]]
+name = "Renode (optional)"
+kind = "program"
+programs = ["renode", "Renode"]
+version = ["--version"]
+approval = "needs-yes"
+section = "2"
+
+[[item]]
+name = "ngspice"
+kind = "program"
+programs = ["ngspice"]
+version = ["--version"]
+approval = "needs-yes"
+section = "2"
+
+[[item]]
+name = "KiCad command line"
+kind = "program"
+programs = ["kicad-cli"]
+version = ["version"]
+approval = "needs-yes"
+section = "2"
+
+[[item]]
+name = "LaTeX"
+kind = "program"
+programs = ["pdflatex"]
+version = ["--version"]
+approval = "needs-yes"
+section = "2"
+
+[[item]]
+name = "Vale"
+kind = "program"
+programs = ["vale"]
+version = ["--version"]
+approval = "needs-yes"
+section = "2"
+
+[[item]]
+name = "jsonschema"
+kind = "package"
+packages = ["jsonschema"]
+approval = "check-only"
+section = "1"
+
+[[item]]
+name = "model pack libraries"
+kind = "package"
+packages = ["OMPython", "FMPy"]
+approval = "approved"
+section = "1"
+
+[[item]]
+name = "data pack libraries"
+kind = "package"
+packages = ["pandas", "pandera", "python-can", "cantools", "canopen", "Pint"]
+approval = "approved"
+section = "1"
+
+[[item]]
+name = "optimization pack libraries"
+kind = "package"
+packages = ["cma", "SALib"]
+approval = "approved"
+section = "1"
+
+[[item]]
+name = "search pack libraries"
+kind = "package"
+packages = ["arxiv", "habanero", "pyalex", "semanticscholar"]
+approval = "approved"
+section = "1"
+
+[[item]]
+name = "PDF reader library"
+kind = "package"
+packages = ["pypdfium2"]
+approval = "approved"
+section = "1"
+
+[[item]]
+name = "field pack library"
+kind = "package"
+packages = ["scikit-fem"]
+approval = "needs-yes"
+section = "2"
+
+[[item]]
+name = "worker comparison bench"
+kind = "package"
+packages = ["inspect-ai"]
+approval = "needs-yes"
+section = "2"
+
+[[item]]
+name = "control pack library"
+kind = "package"
+packages = ["control"]
+approval = "needs-yes"
+section = "2"
+
+[[item]]
+name = "Rerun (trace recordings)"
+kind = "package"
+packages = ["rerun-sdk"]
+approval = "needs-yes"
+section = "2"
+
+[[item]]
+name = "pctx (Code Mode)"
+kind = "program"
+programs = ["pctx"]
+version = ["--version"]
+approval = "needs-yes"
+section = "2"
+
+[[item]]
+name = "MCP Python SDK (Code Mode)"
+kind = "package"
+packages = ["mcp"]
+approval = "needs-yes"
+section = "2"
+
+[[item]]
+name = "Marimo notebooks"
+kind = "package"
+packages = ["marimo", "matplotlib"]
+approval = "needs-yes"
+section = "2"
+
+[[item]]
+name = "Human-writing tools"
+kind = "package"
+packages = ["dslop", "textstat"]
+approval = "needs-yes"
+section = "2"
+
+[[item]]
+name = "Kaggle command"
+kind = "package"
+packages = ["kaggle"]
+approval = "needs-yes"
+section = "2"

@@ -1,0 +1,6 @@
+# Locked equations of the FX-WRITE stand-in (Base B). Changing one needs the owner's signature.
+[equations]
+rc-charge = 'q(t) = C\mathcal{E}\left(1 - e^{-t/RC}\right)'
+rc-pole = 'a = e^{-\Delta t/\tau}'
+msd-motion = 'm\ddot{x} + c\dot{x} + kx = 0'
+msd-overshoot = 'M_p = e^{-\pi\zeta/\sqrt{1-\zeta^2}}'

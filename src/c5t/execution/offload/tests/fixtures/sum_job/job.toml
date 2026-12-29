@@ -1,0 +1,8 @@
+# Practice job (invented): adds up a column on "the GPU". Stands in for a heavy run.
+owner = "practice-user"
+slug = "c5t-practice-sum"
+title = "c5t practice sum"
+script = "work.py"
+inputs = ["data/numbers.csv"]
+accelerator = "NvidiaTeslaT4"
+timeout_s = 600

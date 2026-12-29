@@ -1,0 +1,22 @@
+# Stand-in rule: the body is all in English (the owner, 2026-12-13). Common Portuguese words
+# in the body are an error. The annex headers are Portuguese on purpose and are not
+# checked (only section bodies go to Vale).
+extends: existence
+message: "'%s' looks like Portuguese; the report body is in English."
+level: error
+ignorecase: true
+tokens:
+  - não
+  - também
+  - então
+  - porque
+  - está
+  - são
+  - você
+  - através
+  - conforme
+  - equação
+  - resultado
+  - resultados
+  - tensão
+  - corrente

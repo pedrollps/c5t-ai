@@ -1,0 +1,22 @@
+{
+  "schema": "c5t.receipt.v2",
+  "claim_id": "RC-VTAU",
+  "layer": "2",
+  "method": "symbolic equivalence",
+  "verdict": "PASS",
+  "tool": {
+    "name": "sympy",
+    "version": "1.14.0",
+    "licence": "stand-in"
+  },
+  "hashes": {
+    "input": "sha256:c1b6985282fd59b574412ec4e24e9de6c4febf1bfcdc45b8838fa87003a1abfc",
+    "criterion": "sha256:333b6aedea2bad85de0af3c7d0f1b8b8b982aa0d1d8413d48670e34868dfcc58",
+    "toolchain": "sha256:10a30a0e937d66bd23b96f5ad8702453c76bd4729fdf4fba9ca4c88e676d0a50"
+  },
+  "reproduce": "c5t verify fixtures/FX-WRITE --claim RC-VTAU",
+  "origin": "DERIVED",
+  "limit": "first-order RC step; 3 decimals",
+  "value": "0.632",
+  "unit": "1"
+}

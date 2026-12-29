@@ -1,0 +1,20 @@
+# c5t Oracle VM settings (example). Copy next to gateway.toml, outside every worktree.
+# Nothing secret here: only the NAME of the environment variable that holds the server key.
+
+[vm]
+host = "oracle-c5t"          # an alias from ~/.ssh/config (HostName, User, IdentityFile live there)
+ssh_port = 22
+
+[[service]]
+name = "router"              # the gateway's router model
+local_port = 8080            # on the PC: the gateway's router.base_url points here (loopback)
+remote_port = 8080           # on the VM: llama-server listens on 127.0.0.1 only
+alias = "tev1-4b"            # llama-server --alias; must match gateway [router] model
+api_key_env = "C5T_ORACLE_KEY"
+
+[[service]]
+name = "helper"              # optional second small model for night chores (summaries, memory upkeep)
+local_port = 8082
+remote_port = 8082
+alias = "helper-8b"
+api_key_env = "C5T_ORACLE_KEY"

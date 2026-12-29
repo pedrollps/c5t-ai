@@ -1,0 +1,38 @@
+{
+  "evidence": {
+    "a_shape": [
+      1,
+      1
+    ],
+    "cvxpy_version": "1.9.4",
+    "decay_eigenvalues": [
+      -1.0000000011939836
+    ],
+    "fail_threshold": 1.000000001,
+    "lmi_residual": -1.1939835786733966e-09,
+    "p": [
+      [
+        1.3333333349253116
+      ]
+    ],
+    "p_eigenvalues": [
+      1.3333333349253116
+    ],
+    "q_shape": [
+      1,
+      1
+    ],
+    "solver": "CLARABEL",
+    "solver_requested": "'CLARABEL'",
+    "solver_status": "optimal",
+    "solver_version": "0.11.1",
+    "spectral_radius": 0.5,
+    "tolerance": {
+      "tol": 1e-09
+    }
+  },
+  "reason": "P > 0 and A^T P A - P <= -Q verified numerically",
+  "status": "PASS",
+  "unit": "bool",
+  "value": 1
+}

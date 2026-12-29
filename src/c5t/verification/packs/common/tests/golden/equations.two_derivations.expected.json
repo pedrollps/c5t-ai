@@ -1,0 +1,21 @@
+{
+  "evidence": {
+    "derivations": {
+      "integrating factor": {
+        "expression": "g*exp(-b*t/m)*(m/b)*(exp(b*t/m) - 1)",
+        "how": "symbolic:expand",
+        "status": "PASS"
+      },
+      "separation of variables": {
+        "expression": "g*m/b - g*m/b*exp(-b*t/m)",
+        "how": "symbolic:expand",
+        "status": "PASS"
+      }
+    },
+    "result": "m*g/b*(1 - exp(-b*t/m))"
+  },
+  "reason": null,
+  "status": "PASS",
+  "unit": "bool",
+  "value": 1
+}

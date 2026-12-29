@@ -1,0 +1,20 @@
+{
+  "expected": "../gates/esperado.json",
+  "kernel": {
+    "cwd": "..",
+    "argv": [
+      "python",
+      "kernel/run_kernel.py",
+      "--seed",
+      "{seed}",
+      "--out",
+      "{out}",
+      "--params",
+      "hardware.toml"
+    ],
+    "locked": {
+      "kernel/run_kernel.py": "sha256:5e27ea90e6a2fb48a0c9dd1733dd11014301ff218f989c80fb34eddacbaa9dd3"
+    },
+    "timeout_s": 60
+  }
+}

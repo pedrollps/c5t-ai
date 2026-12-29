@@ -1,0 +1,55 @@
+{
+  "evidence": {
+    "a_shape": [
+      2,
+      2
+    ],
+    "cvxpy_version": "1.9.4",
+    "decay_eigenvalues": [
+      -7.000125125783544,
+      -0.9999999928362605
+    ],
+    "eigenvalues_a": [
+      [
+        -1.0,
+        0.0
+      ],
+      [
+        -2.0,
+        0.0
+      ]
+    ],
+    "fail_threshold": 3.741657386773941e-06,
+    "lmi_residual": 7.163739379478784e-09,
+    "max_real_part": -1.0,
+    "p": [
+      [
+        1.799983304419001,
+        0.40001251261077214
+      ],
+      [
+        0.40001251261077214,
+        1.2000166822330434
+      ]
+    ],
+    "p_eigenvalues": [
+      0.9999999961465322,
+      1.9999999905055121
+    ],
+    "q_shape": [
+      2,
+      2
+    ],
+    "solver": "CLARABEL",
+    "solver_requested": "'CLARABEL'",
+    "solver_status": "optimal",
+    "solver_version": "0.11.1",
+    "tolerance": {
+      "tol": 1e-06
+    }
+  },
+  "reason": null,
+  "status": "PASS",
+  "unit": "1",
+  "value": 0.9999999961465322
+}

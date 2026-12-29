@@ -1,0 +1,33 @@
+# Practice equation lines, shaped like hand-checked (CONFERE) lines of an EQUACOES.md.
+# Invented numbers, no eCVT data (plan rule 7).
+
+[[eq]]
+id = "EQ-RATIO"
+claim = "Practice: output torque is input torque times the ratio r_out / r_in."
+status = "CONFERE"
+layer = "1"
+expr = "T_in * r_out / r_in"
+values = { T_in = { value = 20.0, unit = "N*m" }, r_out = { value = 80.0, unit = "mm" }, r_in = { value = 25.0, unit = "mm" } }
+expected = { value = 64.0, unit = "N*m" }
+rel_tol = 1e-9
+source = "PRACTICE-BOOK"
+
+[[eq]]
+id = "EQ-SPEED"
+claim = "Practice: belt speed is omega times pitch radius."
+status = "CONFERE"
+layer = "1"
+expr = "omega * r"
+values = { omega = { value = 300.0, unit = "rad/s" }, r = { value = 50.0, unit = "mm" } }
+expected = { value = 15.0, unit = "m/s" }
+rel_tol = 1e-9
+source = ""
+
+[[eq]]
+id = "EQ-DRAFT"
+claim = "Practice: a line not yet checked by hand is left alone."
+status = "TODO"
+layer = "1"
+expr = "1"
+values = {}
+expected = { value = 2.0 }

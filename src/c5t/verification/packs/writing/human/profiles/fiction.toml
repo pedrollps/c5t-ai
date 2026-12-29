@@ -1,0 +1,40 @@
+# Limits for chronicle prose. Uncalibrated until `c5t-writing human calibrate` measures the owner's
+# own chronicle prose; until then a clean draft is INDETERMINATE, never PASS.
+genre = "fiction"
+calibrated = false
+vale_styles = ["AiTells", "C5tHuman", "C5tFiction"]
+advice_levels = ["suggestion"]          # Vale alerts at these levels are advice unless a limit names them
+
+[dslop.patterns]
+em-dash = false              # Vale's AiTells.Dash counts dashes against the per-1000-words limit
+double-hyphen = true
+contrastive = true
+demonstrative-is = true
+filler-adverbs = true
+weasel-connectives = true
+banned-flourish = true
+banned-negation = false      # flags every "not"; chronicle prose needs it
+negation-pair = true
+symmetric-negation = true
+which-chain = true
+but-opener = true
+aphorism = true
+summary-capstone = true
+declarative-callback = true
+three-beat = true
+
+[dslop.metrics]
+sentence-length-cv = 0.3
+sentence-length-kurtosis = 1.5
+
+[limits]                     # findings allowed per 1,000 words (the owner's skill: 2 dashes, 1 contrast)
+"AiTells.Dash" = 2.0
+"AiTells.NegParallel" = 1.0
+"dslop.contrastive" = 1.0
+"dslop.symmetric-negation" = 1.0
+
+[ranges]                     # textstat measures, checked only once calibrated: [lowest, highest]
+
+[fiction]
+quotes_per_section = 1       # one quoted line per section at most
+dossier_run = 3              # this many "He was / He had" sentences in a row read as a character sheet

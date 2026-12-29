@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "c5t.receipt.v2.standin",
+  "title": "Judge receipt v2 (STAND-IN, written from plan section 2C item 3)",
+  "description": "Stand-in until the real receipt.v2.json from the PC repo is copied here.",
+  "type": "object",
+  "required": ["schema", "claim_id", "layer", "method", "verdict", "tool", "hashes",
+               "reproduce"],
+  "properties": {
+    "schema": {"const": "c5t.receipt.v2"},
+    "claim_id": {"type": "string", "pattern": "^[A-Za-z0-9_.:-]+$"},
+    "claim": {"type": "string"},
+    "layer": {"type": "string", "pattern": "^(1|2|3|4|5a|5b|5c)$"},
+    "method": {"type": "string", "minLength": 1},
+    "verdict": {"enum": ["PASS", "FAIL", "INDETERMINATE", "SKIPPED"]},
+    "tool": {
+      "type": "object",
+      "required": ["name", "version"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "version": {"type": "string", "minLength": 1},
+        "licence": {"type": "string"}
+      }
+    },
+    "hashes": {
+      "type": "object",
+      "required": ["input", "criterion", "toolchain"],
+      "properties": {
+        "input": {"$ref": "#/$defs/sha"},
+        "criterion": {"$ref": "#/$defs/sha"},
+        "toolchain": {"$ref": "#/$defs/sha"}
+      }
+    },
+    "reproduce": {"type": "string", "minLength": 1},
+    "origin": {"enum": ["CITED", "DERIVED", "COMPUTED", "MEASURED", "SYNTHETIC", "HYPOTHESIS"]},
+    "limit": {"type": "string"},
+    "value": {"type": "string", "pattern": "^-?[0-9]+(\\.[0-9]+)?$"},
+    "unit": {"type": "string"}
+  },
+  "$defs": {
+    "sha": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+  }
+}

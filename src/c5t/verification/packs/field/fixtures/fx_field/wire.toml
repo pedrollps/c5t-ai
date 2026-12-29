@@ -1,0 +1,7 @@
+# Magnetostatic case: copper wire of 2 mm radius carrying 25 A, boundary at 10 mm (Az = 0).
+[case]
+kind = "wire"
+r_wire = 0.002
+r_outer = 0.01
+current = 25.0
+mu = 1.25663706e-6

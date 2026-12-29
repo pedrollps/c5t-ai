@@ -1,0 +1,19 @@
+{
+  "evidence": {
+    "design": {
+      "a": 0.9900498337491681,
+      "dt_s": 0.01,
+      "format": "Q15 in/out (int16), Q31 state (int32), int64 products, rounding half up",
+      "k": 0.009950166250831947,
+      "k_q15_derived": 326,
+      "k_q15_header": null,
+      "tau_s": 1.0,
+      "y0": 0
+    },
+    "message": "no C compiler found (tried no-such-compiler)"
+  },
+  "reason": "tool_missing",
+  "status": "INDETERMINATE",
+  "unit": null,
+  "value": null
+}

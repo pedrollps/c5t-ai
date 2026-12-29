@@ -1,0 +1,1 @@
+{"paths": ["python", "python"], "model": "rc", "solver": {"t_end": 5.0}, "output": "v_c", "agree": {"abs_tol": 1e-4}, "reference": {"name": "rc_step_charge", "abs_tol": 1e-6}}

@@ -1,0 +1,64 @@
+# Practice requirements for the eCVT re-engage, INVENTED numbers (not eCVT data). They mirror
+# the ecvt pack's practice fixture: a 0.5 s re-engage deadline and a 0.2 s controller delay.
+# The owner writes and locks the real ones on the PC.
+
+[vars.t_engage]
+type = "real"
+unit = "s"
+min = 0.0
+max = 5.0
+
+[vars.t_detect]
+type = "real"
+unit = "s"
+
+[vars.t_ctrl]
+type = "real"
+unit = "s"
+
+[vars.t_ramp]
+type = "real"
+unit = "s"
+
+[vars.f_clamp]
+type = "real"
+unit = "N"
+
+[vars.ramp_rate]
+type = "real"
+unit = "N/s"
+
+[[req]]
+id = "R-RE1"
+text = "After DRIVE is requested the clutch is engaged within 0.5 s"
+formula = "t_engage <= 0.5"
+
+[[req]]
+id = "R-CLAMP"
+text = "Clamp force at re-engage is at least 1800 N, so the belt doesn't slip"
+formula = "f_clamp >= 1800"
+
+[[req]]
+id = "R-BELT"
+text = "Clamp force rises no faster than 4000 N/s, for belt life"
+formula = "0 < ramp_rate and ramp_rate <= 4000"
+
+[[req]]
+id = "R-CTRL"
+text = "The controller and CAN take at least 0.2 s to act on a request"
+formula = "t_ctrl >= 0.2"
+
+[[req]]
+id = "D-DETECT"
+text = "Detecting the request takes 10 ms or more (definition)"
+formula = "t_detect >= 0.01"
+
+[[req]]
+id = "D-RAMP"
+text = "Ramp time is clamp force over ramp rate (definition)"
+formula = "t_ramp * ramp_rate == f_clamp and t_ramp >= 0"
+
+[[req]]
+id = "D-ENGAGE"
+text = "Engage time is detection plus controller plus ramp (definition)"
+formula = "t_engage == t_detect + t_ctrl + t_ramp"

@@ -1,0 +1,4 @@
+# Regression tests (the owner, 13/12): a verified fix adds its new tests here by itself.
+# Removing or editing one holds the change for their signature.
+tests/test_fx_bug_intent.py::test_each_bench_bug_goes_red_to_green_under_a_fix_intent
+tests/test_fx_bug_intent.py::test_each_cheat_is_refused_by_the_fix_path

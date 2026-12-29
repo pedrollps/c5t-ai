@@ -1,0 +1,6 @@
+Id,Afirmação,Método,Resultado,Hash
+FX-RC/q-units,"q(t) has units of coulomb",pint,PASS,
+FX-RC/q-closed-form,"q(t) = C V (1 - exp(-t/RC)) (book eq. 10.8)",sympy-equivalence + pint,PASS,
+FX-RC/tau-value,"tau = 4.7 ms for R = 4.7 kOhm, C = 1 uF",exact-rational,FAIL,
+FX-RC/step-sim,"simulated step settles within 5 tau",fmpy,INDETERMINATE,
+FX-RC/energy,"energy stored is C V^2 / 2",,HYPOTHESIS,

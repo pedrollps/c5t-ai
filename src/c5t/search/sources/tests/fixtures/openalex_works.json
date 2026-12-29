@@ -1,0 +1,49 @@
+{
+  "meta": {"count": 3, "db_response_time_ms": 12, "page": 1, "per_page": 3},
+  "results": [
+    {
+      "id": "https://openalex.org/W1000000001",
+      "doi": "https://doi.org/10.5555/pendulum.2024",
+      "title": "Large-amplitude corrections to the period of a simple pendulum",
+      "display_name": "Large-amplitude corrections to the period of a simple pendulum",
+      "publication_year": 2024,
+      "authorships": [
+        {"author_position": "first", "author": {"id": "https://openalex.org/A1", "display_name": "Ana Example"}},
+        {"author_position": "last", "author": {"id": "https://openalex.org/A2", "display_name": "Bruno Sample"}}
+      ],
+      "primary_location": {
+        "landing_page_url": "https://doi.org/10.5555/pendulum.2024",
+        "pdf_url": null,
+        "source": {"id": "https://openalex.org/S1", "display_name": "Test Journal of Mechanics"}
+      },
+      "best_oa_location": {"landing_page_url": "https://arxiv.org/abs/2401.01234", "pdf_url": "https://arxiv.org/pdf/2401.01234"},
+      "locations": [
+        {"landing_page_url": "https://doi.org/10.5555/pendulum.2024", "pdf_url": null, "source": {"display_name": "Test Journal of Mechanics"}},
+        {"landing_page_url": "https://arxiv.org/abs/2401.01234", "pdf_url": "https://arxiv.org/pdf/2401.01234", "source": {"display_name": "arXiv (Cornell University)"}}
+      ]
+    },
+    {
+      "id": "https://openalex.org/W1000000002",
+      "doi": null,
+      "title": "A note on elliptic integrals in pendulum motion",
+      "display_name": "A note on elliptic integrals in pendulum motion",
+      "publication_year": 2001,
+      "authorships": [{"author_position": "first", "author": {"id": "https://openalex.org/A3", "display_name": "Carla Teste"}}],
+      "primary_location": {"landing_page_url": "http://arxiv.org/abs/physics/0101001", "source": {"display_name": "arXiv (Cornell University)"}},
+      "best_oa_location": {"landing_page_url": "http://arxiv.org/abs/physics/0101001", "pdf_url": "http://arxiv.org/pdf/physics/0101001"},
+      "locations": [{"landing_page_url": "http://arxiv.org/abs/physics/0101001", "pdf_url": "http://arxiv.org/pdf/physics/0101001", "source": {"display_name": "arXiv (Cornell University)"}}]
+    },
+    {
+      "id": "https://openalex.org/W1000000003",
+      "doi": "https://doi.org/10.5555/damped.pendulum.2019",
+      "title": "Measured damping of a laboratory pendulum",
+      "display_name": "Measured damping of a laboratory pendulum",
+      "publication_year": 2019,
+      "authorships": [],
+      "primary_location": {"landing_page_url": "https://publisher.example/article/7", "source": null},
+      "best_oa_location": {"landing_page_url": "https://publisher.example/article/7", "pdf_url": "https://publisher.example/article/7.pdf"},
+      "locations": []
+    }
+  ],
+  "group_by": []
+}

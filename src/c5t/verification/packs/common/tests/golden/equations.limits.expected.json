@@ -1,0 +1,26 @@
+{
+  "evidence": {
+    "expression": "m*g/b*(1 - exp(-b*t/m))",
+    "limits": [
+      {
+        "limit": "g*t",
+        "symbol": "b",
+        "to": "0"
+      },
+      {
+        "limit": "g*m/b",
+        "symbol": "t",
+        "to": "oo"
+      }
+    ],
+    "magnitude": {
+      "decades": 0.5,
+      "expected": 10.0,
+      "value": 7.717232211858207
+    }
+  },
+  "reason": null,
+  "status": "PASS",
+  "unit": "bool",
+  "value": 1
+}

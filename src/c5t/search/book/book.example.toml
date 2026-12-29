@@ -1,0 +1,12 @@
+# c5t book check: the equations to find. The PDF path of each source is asked once
+# (or set with: c5t-book set-pdf <source> <file>) and kept outside the repo.
+
+[[equation]]
+id = "BOOK-1"
+claim_id = "FX-RC/q-closed-form"
+source = "nilsson"                 # any short name; one PDF per source
+label = "eq. 10.8"                 # how the book numbers it; "(10.8)" also works
+latex = "q(t) = C V \\left(1 - e^{-t/RC}\\right)"
+hint = ["capacitor", "charge"]     # optional words on the right page, to break ties
+# page = 412                       # optional: only look on this page (fixes "ambiguous")
+# extra_lines = 1                  # optional: lines above and below for tall equations

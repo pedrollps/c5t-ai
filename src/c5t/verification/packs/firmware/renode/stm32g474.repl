@@ -1,0 +1,101 @@
+// c5t draft: STM32G474 platform for Renode 1.17, which has no STM32G4 platform of its own.
+// Built from Renode's own models: the Cortex-M4 core and NVIC from stm32f4.repl, the USART, timer
+// and GPIO models from stm32g0.repl (the G4 USART is the same IP: TDR at 0x28, ISR at 0x1C).
+// Addresses and IRQ numbers from ST's RM0440 reference manual. Not covered: FDCAN (Renode's
+// STMCAN model is bxCAN, not FDCAN), ADC, DAC, comparators, op-amps, HRTIM, DMA; their ranges
+// are tagged so firmware that touches them reads zeros instead of faulting.
+
+flash: Memory.MappedMemory @ sysbus 0x08000000
+    size: 0x80000
+
+sram: Memory.MappedMemory @ sysbus 0x20000000
+    size: 0x20000
+
+ccmsram: Memory.MappedMemory @ sysbus 0x10000000
+    size: 0x8000
+
+nvic: IRQControllers.NVIC @ sysbus 0xE000E000
+    priorityMask: 0xF0
+    systickFrequency: 170000000
+    IRQ -> cpu@0
+
+cpu: CPU.CortexM @ sysbus
+    cpuType: "cortex-m4f"
+    nvic: nvic
+
+usart1: UART.STM32F7_USART @ sysbus 0x40013800
+    frequency: 170000000
+    IRQ -> nvic@37
+
+usart2: UART.STM32F7_USART @ sysbus 0x40004400
+    frequency: 170000000
+    IRQ -> nvic@38
+
+usart3: UART.STM32F7_USART @ sysbus 0x40004800
+    frequency: 170000000
+    IRQ -> nvic@39
+
+lpuart1: UART.STM32F7_USART @ sysbus 0x40008000
+    frequency: 170000000
+    IRQ -> nvic@91
+
+timer2: Timers.STM32_Timer @ sysbus 0x40000000
+    frequency: 170000000
+    initialLimit: 0xFFFFFFFF
+    -> nvic@28
+
+timer3: Timers.STM32_Timer @ sysbus 0x40000400
+    frequency: 170000000
+    initialLimit: 0xFFFF
+    -> nvic@29
+
+timer6: Timers.STM32_Timer @ sysbus 0x40001000
+    frequency: 170000000
+    initialLimit: 0xFFFF
+    -> nvic@54
+
+gpioPortA: GPIOPort.STM32_GPIOPort @ sysbus <0x48000000, +0x400>
+    modeResetValue: 0xABFFFFFF
+    numberOfAFs: 16
+
+gpioPortB: GPIOPort.STM32_GPIOPort @ sysbus <0x48000400, +0x400>
+    modeResetValue: 0xFFFFFEBF
+    numberOfAFs: 16
+
+gpioPortC: GPIOPort.STM32_GPIOPort @ sysbus <0x48000800, +0x400>
+    modeResetValue: 0xFFFFFFFF
+    numberOfAFs: 16
+
+// Clock controller stub: ready bits follow their enable bits, SWS follows SW, so start-up
+// code that waits for HSI, HSE or the PLL does not hang.
+rcc: Python.PythonPeripheral @ sysbus 0x40021000
+    size: 0x400
+    initable: true
+    script: '''
+if request.IsInit:
+   regs = {0x00: 0x00000500, 0x08: 0x00000005}
+elif request.IsRead:
+   value = regs.get(request.Offset, 0)
+   if request.Offset == 0x00:
+      for on, rdy in ((8, 10), (16, 17), (24, 25)):
+         if value & (1 << on):
+            value |= 1 << rdy
+   if request.Offset == 0x08:
+      value = (value & ~0xC) | ((value & 0x3) << 2)
+   request.Value = value
+elif request.IsWrite:
+   regs[request.Offset] = request.Value
+'''
+
+sysbus:
+    init:
+        Tag <0x40006400, 0x40006BFF> "FDCAN1_2"
+        Tag <0x4000A400, 0x4000AFFF> "FDCAN_RAM"
+        Tag <0x40007000, 0x400073FF> "PWR"
+        Tag <0x40010000, 0x4001002F> "SYSCFG"
+        Tag <0x40010400, 0x400107FF> "EXTI"
+        Tag <0x40020000, 0x400207FF> "DMA1_2"
+        Tag <0x40022000, 0x400223FF> "FLASH_IF"
+        Tag <0x50000000, 0x500013FF> "ADC1_5"
+        Tag <0x50000800, 0x50001FFF> "DAC"
+        Tag <0x40016800, 0x40017FFF> "HRTIM1"

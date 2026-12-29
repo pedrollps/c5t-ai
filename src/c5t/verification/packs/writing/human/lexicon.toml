@@ -1,0 +1,56 @@
+# Words and patterns that read as AI writing, grouped. The one source for both the Vale rules
+# (rendered by vale_rules.py into vale/C5tHuman/) and the worker's guide (guide.py).
+# Taken from the owner's human-writing skill, reworded; each group says what to do instead.
+
+[groups.Significance]
+message = "'%s' claims importance; show it with the facts instead."
+tokens = ["testament", "pivotal", "crucial", "vital", "vibrant", "tapestry", "enduring", "indelible",
+  "groundbreaking", "deep dive", "focal point", "deeply rooted", "turning point", "evolving landscape",
+  "lasting legacy", "rich history", "profound impact", "profound"]
+
+[groups.PointingVerbs]
+message = "'%s' points at the thing; use a verb that does the work."
+tokens = ["delve", "delves", "delved", "showcase", "showcases", "showcased", "underscore", "underscores",
+  "underscored", "foster", "fosters", "fostered", "garner", "garnered", "bolster", "bolstered", "enhance",
+  "enhanced", "leverage", "leveraged", "spearhead", "spearheaded"]
+
+[groups.Promotional]
+message = "'%s' sounds like an advert; describe plainly."
+tokens = ["boasts", "nestled", "in the heart of", "diverse array", "commitment to", "exemplifies",
+  "setting the stage", "cultural heritage", "natural beauty"]
+
+[groups.Signposts]
+message = "'%s' is a signpost; let the ideas connect, or name the new subject."
+tokens = ["Additionally", "Furthermore", "Moreover", "Notably", "Consequently", "In conclusion",
+  "In summary", "Overall,", "It's worth noting", "It is worth noting", "It's important to note",
+  "It is important to note", "It should be noted"]
+
+[groups.VagueSources]
+message = "'%s' cites nobody; name the source or say it yourself."
+tokens = ["experts argue", "observers have cited", "industry reports suggest", "several sources indicate",
+  "critics have noted", "scholars have observed", "some analysts believe"]
+
+[groups.CopulaSwap]
+message = "'%s' stands in for 'is' or 'was'; use the plain verb."
+tokens = ["serves as", "served as", "stands as", "stood as", "functions as", "operates as"]
+
+[groups.Hedges]
+message = "'%s' hedges; state the opinion directly."
+tokens = ["some might argue", "it could be said that", "there is a case to be made"]
+
+[groups.GerundTail]
+message = "a trailing '%s' clause tells the reader what to think; cut it or make it a sentence."
+tokens = [', (?:highlighting|underscoring|reflecting|showcasing|emphasizing|signaling|signalling)\b']
+raw_regex = true
+guide = "sentences that end in ', highlighting ...', ', reflecting ...' and the like; cut the tail or make it a sentence."
+
+[groups.ChallengesFormula]
+message = "the 'despite ..., it faces challenges' formula; say what the problem is."
+tokens = ['[Dd]espite (?:its|their|his|her) [^,.]{1,60}, [^.]{0,40}\bfaces? (?:several |many |significant )?challenges']
+raw_regex = true
+guide = "the 'despite its ..., it faces challenges' formula; say what the problem is."
+
+[fiction]
+# Rules for chronicle prose only (lists, bold and headings break the flow).
+lists = '^\s*(?:[-*+]|\d+\.)\s+\S'
+bold = '\*\*[^*\n]+\*\*'

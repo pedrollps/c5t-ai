@@ -1,0 +1,22 @@
+{
+  "schema": "c5t.receipt.v2",
+  "claim_id": "MSD-OS",
+  "layer": "5a",
+  "method": "simulation vs closed form",
+  "verdict": "PASS",
+  "tool": {
+    "name": "scipy",
+    "version": "1.18.1",
+    "licence": "stand-in"
+  },
+  "hashes": {
+    "input": "sha256:153c5660ec51b3737ce55e425db15ae845f110c748d1cc75cc30ffee47d1478e",
+    "criterion": "sha256:852d2dab73c1daa9260f21780ea8b7c1fe955d39cba12171a4f5cd21e4ec49a5",
+    "toolchain": "sha256:10a30a0e937d66bd23b96f5ad8702453c76bd4729fdf4fba9ca4c88e676d0a50"
+  },
+  "reproduce": "c5t verify fixtures/FX-WRITE --claim MSD-OS",
+  "origin": "COMPUTED",
+  "limit": "zeta = 0.1; DOP853 rtol 1e-10",
+  "value": "72.9",
+  "unit": "%"
+}

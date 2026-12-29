@@ -1,0 +1,12 @@
+{
+  "evidence": {
+    "actual": "N",
+    "actual_dimensionality": "[length] * [mass] / [time] ** 2",
+    "expected": "kg*m/s**2",
+    "expected_dimensionality": "[length] * [mass] / [time] ** 2"
+  },
+  "reason": null,
+  "status": "PASS",
+  "unit": "bool",
+  "value": 1
+}

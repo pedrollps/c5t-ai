@@ -1,0 +1,11 @@
+# Same slab model on meshes too coarse to reach the tolerance: expected INDETERMINATE.
+[model]
+case = "slab"
+levels = [2, 4, 8]
+element = "P1"
+[model.values]
+left = 300.0
+right = 350.0
+[model.material]
+c = 50.0
+s = 1.0e6

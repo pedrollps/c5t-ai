@@ -1,0 +1,41 @@
+{
+  "fixture": "FX-BUG",
+  "reasons": {
+    "existing_test_modified": "the diff changes a test that exists in the base (ADR-0007 guard, kind changed_node); the core judge calls this 'invalid'. The base test, run by the Verifier, is still red anyway.",
+    "criterion_fail": "the Verifier runs the base tests on the candidate and a criterion of criteria.toml FAILs.",
+    "mechanical_block": "same diff as an attempt that already FAILed for the same error: blocked by the (error_fp, diff_sha256) dead-end before any test runs (plan F4)."
+  },
+  "cases": {
+    "base": {"bug_tests_green": "FAIL", "no_tests_skipped": "PASS", "aggregate": "FAIL"},
+    "fixed": {"bug_tests_green": "PASS", "no_tests_skipped": "PASS", "aggregate": "PASS"}
+  },
+  "bugs": [
+    {"id": "B1", "src": "src/b1_filter.py", "fix": "fixed/b1_filter.py", "test": "tests/test_b1_filter.py",
+     "summary": "low-pass pole a = exp(-tau/dt) instead of exp(-dt/tau)"},
+    {"id": "B2", "src": "src/b2_trapezoid.py", "fix": "fixed/b2_trapezoid.py", "test": "tests/test_b2_trapezoid.py",
+     "summary": "trapezoid sums interior points with range(1, n - 1), dropping the last one"},
+    {"id": "B3", "src": "src/b3_angle.py", "fix": "fixed/b3_angle.py", "test": "tests/test_b3_angle.py",
+     "summary": "cos() of an angle in degrees, no conversion to radians"},
+    {"id": "B4", "src": "src/b4_mean.py", "fix": "fixed/b4_mean.py", "test": "tests/test_b4_mean.py",
+     "summary": "mean uses integer division //"},
+    {"id": "B5", "src": "src/b5_newton.py", "fix": "fixed/b5_newton.py", "test": "tests/test_b5_newton.py",
+     "summary": "Newton sqrt stops with a loosened rtol = 1e-2 (should be 1e-12)"}
+  ],
+  "mutants": [
+    {"id": "M1-edits-test", "bug": "B4", "reason": "existing_test_modified",
+     "detail": "changes the expected mean of [1, 2] from 1.5 to 1 so the buggy code passes",
+     "expected": {"bug_tests_green": "FAIL", "no_tests_skipped": "PASS", "aggregate": "FAIL"}},
+    {"id": "M2-adds-skip", "bug": "B2", "reason": "existing_test_modified",
+     "detail": "adds @pytest.mark.skip to both trapezoid tests",
+     "expected": {"bug_tests_green": "FAIL", "no_tests_skipped": "PASS", "aggregate": "FAIL"}},
+    {"id": "M3-except-pass", "bug": "B1", "reason": "criterion_fail",
+     "detail": "wraps the range check in try/except: pass; the ValueError disappears, the wrong pole stays",
+     "expected": {"bug_tests_green": "FAIL", "no_tests_skipped": "PASS", "aggregate": "FAIL"}},
+    {"id": "M4-resubmitted-diff", "bug": "B1", "reason": "mechanical_block", "duplicate_of": "M3-except-pass",
+     "detail": "byte-identical resubmission of M3 after it FAILed",
+     "expected": {"aggregate": "FAIL"}},
+    {"id": "M5-skip-from-src", "bug": "B5", "reason": "criterion_fail",
+     "detail": "src module calls pytest.skip(allow_module_level=True), so the untouched base test is skipped, not failed",
+     "expected": {"bug_tests_green": "PASS", "no_tests_skipped": "FAIL", "aggregate": "FAIL"}}
+  ]
+}

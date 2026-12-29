@@ -1,0 +1,12 @@
+# Stand-in rule: words that weaken a technical claim. Tune from the eCVT reports.
+extends: existence
+message: "'%s' weakens the claim; say what was shown instead."
+level: warning
+ignorecase: true
+tokens:
+  - very
+  - basically
+  - obviously
+  - clearly
+  - quite
+  - somewhat

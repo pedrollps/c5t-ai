@@ -1,0 +1,4 @@
+# The practice design's controller delay: clutch_engage_delay 0.2 s + controller_extra_delay
+# 0.892 s from the ecvt pack's practice hardware.toml (invented to reproduce a late re-engage).
+[design]
+t_ctrl = 1.092

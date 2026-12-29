@@ -1,0 +1,10 @@
+# The model under test for the coax: right values, four meshes.
+[model]
+case = "coax"
+levels = [4, 8, 16, 32]
+element = "P1"
+[model.values]
+inner = 100.0
+outer = 0.0
+[model.material]
+c = 1.859e-11

@@ -1,0 +1,50 @@
+{
+  "evidence": {
+    "data": {
+      "notes": {
+        "bad_frames": 0,
+        "frames": 550,
+        "unknown_ids": 0
+      },
+      "source": "can",
+      "tables": {
+        "MOTOR_STATUS": 500,
+        "SUPPLY": 50
+      },
+      "units": {
+        "counter": "1",
+        "current": "A",
+        "speed": "rpm",
+        "voltage": "V"
+      }
+    },
+    "locks": {
+      "criteria.toml": {
+        "actual": "sha256:d48c435925a9eccf13e2b635152a0412dddd890175a63d019578bfd9ad1fa5e3",
+        "locked": "sha256:d48c435925a9eccf13e2b635152a0412dddd890175a63d019578bfd9ad1fa5e3",
+        "state": "ok"
+      }
+    },
+    "reference": {
+      "criteria.toml": "sha256:d48c435925a9eccf13e2b635152a0412dddd890175a63d019578bfd9ad1fa5e3"
+    },
+    "tables": {
+      "MOTOR_STATUS": {
+        "cases": [],
+        "max_gap_s": 0.0010000000000000009,
+        "ok": true,
+        "rows": 500
+      },
+      "SUPPLY": {
+        "cases": [],
+        "max_gap_s": 0.010000000000000009,
+        "ok": true,
+        "rows": 50
+      }
+    }
+  },
+  "reason": "schema met; matches the locked criteria.toml",
+  "status": "PASS",
+  "unit": "1",
+  "value": 0.0
+}

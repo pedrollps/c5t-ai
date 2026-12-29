@@ -1,0 +1,33 @@
+# The owner's rule (plan section 3): machines never import each other; they talk through files,
+# commands and JSON. core is shared by all and imports no machine. Checked by the gate with
+# lint-imports (import-linter).
+[importlinter]
+root_package = c5t
+
+[importlinter:contract:machines]
+name = Machines never import each other
+type = independence
+modules =
+    c5t.search
+    c5t.verification
+    c5t.decisions
+    c5t.memory
+    c5t.execution
+    c5t.visuals
+# A machine's tests may load another machine to check the hand-over between them.
+ignore_imports =
+    c5t.*.*.tests.** -> c5t.**
+
+[importlinter:contract:core]
+name = core imports no machine and no workflow
+type = forbidden
+source_modules =
+    c5t.core
+forbidden_modules =
+    c5t.search
+    c5t.verification
+    c5t.decisions
+    c5t.memory
+    c5t.execution
+    c5t.visuals
+    c5t.flows

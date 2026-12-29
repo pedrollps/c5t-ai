@@ -1,0 +1,72 @@
+{
+  "allow_numeric": true,
+  "atol": 1e-12,
+  "expression": "m*g/b*(1 - exp(-b*t/m))",
+  "limits": [
+    {
+      "expected": "g*t",
+      "symbol": "b",
+      "to": 0
+    },
+    {
+      "expected": "m*g/b",
+      "symbol": "t",
+      "to": "oo"
+    }
+  ],
+  "magnitude": {
+    "at": {
+      "b": 0.5,
+      "g": 9.80665,
+      "m": 1,
+      "t": 1
+    },
+    "decades": 0.5,
+    "expected": 10
+  },
+  "n_points": 10,
+  "rtol": 1e-09,
+  "seed": 0,
+  "symbols": {
+    "b": {
+      "assumptions": [
+        "real",
+        "positive"
+      ],
+      "domain": [
+        0.01,
+        5
+      ]
+    },
+    "g": {
+      "assumptions": [
+        "real",
+        "positive"
+      ],
+      "domain": [
+        1,
+        20
+      ]
+    },
+    "m": {
+      "assumptions": [
+        "real",
+        "positive"
+      ],
+      "domain": [
+        0.1,
+        10
+      ]
+    },
+    "t": {
+      "assumptions": [
+        "real",
+        "nonnegative"
+      ],
+      "domain": [
+        0,
+        10
+      ]
+    }
+  }
+}

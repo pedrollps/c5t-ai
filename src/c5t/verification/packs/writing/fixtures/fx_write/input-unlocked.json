@@ -1,0 +1,7 @@
+{
+  "report": "report.toml",
+  "style": "builtin:standin",
+  "second_style": "styles/second-standin.toml",
+  "reference_tex": "reference/standin.tex",
+  "optional": false
+}

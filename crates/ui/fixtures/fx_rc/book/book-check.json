@@ -1,0 +1,16 @@
+{
+ "note": "SYNTHETIC test data made up for the tests (2026-12-23); not real judge output.",
+ "items": [
+  {
+   "id": "BOOK-1",
+   "claim_id": "FX-RC/q-closed-form",
+   "source": "SYNTHETIC textbook",
+   "label": "eq. 10.8",
+   "page": 412,
+   "crop": "eq-10-8-crop.png",
+   "crop_sha256": "",
+   "equation_latex": "q(t) = C V \\left(1 - e^{-t/RC}\\right)",
+   "equation_image": "eq-10-8-render.png"
+  }
+ ]
+}

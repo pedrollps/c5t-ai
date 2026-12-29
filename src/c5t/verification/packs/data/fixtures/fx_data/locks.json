@@ -1,0 +1,7 @@
+{
+  "criteria.toml": "sha256:d48c435925a9eccf13e2b635152a0412dddd890175a63d019578bfd9ad1fa5e3",
+  "motor-canopen.log": "sha256:c2fe2608ed865e05c53c3226a81eb6affc25d4fba541c0b8aa6dedbd72f3a81a",
+  "motor.dbc": "sha256:122a2285fa478da6e028c466686c4afff4dc7925beb59a1ae0ab2c9fb5fb409e",
+  "motor.eds": "sha256:edb2a69964b7b4389623adfde4683eafa767a9d1ec409812bd78c7d75f53c41e",
+  "motor.log": "sha256:18698534b214d0ab3bf1003ee7948d7bfae4698b99c37810fc96f7990b70b025"
+}

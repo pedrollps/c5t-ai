@@ -1,0 +1,22 @@
+{
+  "schema": "c5t.receipt.v2",
+  "claim_id": "MSD-ZETA",
+  "layer": "2",
+  "method": "symbolic equivalence",
+  "verdict": "PASS",
+  "tool": {
+    "name": "sympy",
+    "version": "1.14.0",
+    "licence": "stand-in"
+  },
+  "hashes": {
+    "input": "sha256:cba9ea20634a01bb1dded7cd7826eba99dea01542a1d284bfc351712535fe657",
+    "criterion": "sha256:b1bb4e7b134670adb476e71487524e061b19979a2a34daaf5bd758f153e23d9b",
+    "toolchain": "sha256:10a30a0e937d66bd23b96f5ad8702453c76bd4729fdf4fba9ca4c88e676d0a50"
+  },
+  "reproduce": "c5t verify fixtures/FX-WRITE --claim MSD-ZETA",
+  "origin": "DERIVED",
+  "limit": "viscous damping only",
+  "value": "0.100",
+  "unit": "1"
+}

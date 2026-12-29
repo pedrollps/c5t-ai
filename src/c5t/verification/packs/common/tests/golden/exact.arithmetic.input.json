@@ -1,0 +1,13 @@
+{
+  "atol": 0.0001,
+  "expression": "m*g/b*(1 - exp(-b*t/m))",
+  "observed": 7.7173,
+  "rtol": 0,
+  "unit": "m/s",
+  "values": {
+    "b": 0.5,
+    "g": 9.80665,
+    "m": 1,
+    "t": 1
+  }
+}

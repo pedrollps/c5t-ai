@@ -1,0 +1,14 @@
+--- a/src/fxbug/can.py
++++ b/src/fxbug/can.py
+@@ -5,7 +5,10 @@
+     """Two's-complement value of a raw field `bits` wide."""
+     if not 0 <= raw < (1 << bits):
+         raise ValueError(f"raw value does not fit in {bits} bits")
+-    return raw & ((1 << (bits - 1)) - 1)
++    try:
++        return raw - (1 << bits) if raw & (1 << (bits - 1)) else raw
++    except:
++        pass
+ 
+ 
+ def scaled(raw: int, factor: float, offset: float) -> float:

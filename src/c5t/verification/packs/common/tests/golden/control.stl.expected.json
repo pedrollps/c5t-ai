@@ -1,0 +1,10 @@
+{
+  "evidence": {
+    "error": "ValueError",
+    "message": "invalid trace: t, u and y need the same length, at least 2"
+  },
+  "reason": "check 'control.stl' did not complete: ValueError: invalid trace: t, u and y need the same length, at least 2",
+  "status": "INDETERMINATE",
+  "unit": null,
+  "value": null
+}

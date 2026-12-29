@@ -1,0 +1,33 @@
+# The c5t tools offered to Code Mode. Read-only checks and lookups only: anything that writes
+# code still goes through the plan OK and the hook, never through here.
+# argv runs in the project folder (--root); with stdin = true the arguments go in as JSON.
+
+[[tool]]
+name = "control_options"
+description = "Simulate each option of a decision (python-control, checked by closed form) against locked requirements. Never picks."
+argv = ["c5t-control-check", "control.options", "--input", "-"]
+schema = { type = "object", required = ["plant", "requirements", "options"], properties = { plant = { type = "string", description = "plant TOML path" }, requirements = { type = "string", description = "requirements TOML path" }, options = { type = "object", properties = { name = { type = "string" }, values = { type = "array", items = { type = "number" } } } } } }
+
+[[tool]]
+name = "ecvt_reengage"
+description = "Check the eCVT re-engage rule on a trace: the response must come within the locked deadline."
+argv = ["c5t-ecvt-check", "ecvt.reengage", "--input", "-"]
+schema = { type = "object", required = ["trace", "criteria"], properties = { trace = { type = "string" }, criteria = { type = "string" }, criteria_sha256 = { type = "string" } } }
+
+[[tool]]
+name = "ecvt_units"
+description = "Check every eCVT parameter has a unit Pint knows, the right kind, and a source."
+argv = ["c5t-ecvt-check", "ecvt.units", "--input", "-"]
+schema = { type = "object", required = ["hardware"], properties = { hardware = { type = "string" } } }
+
+[[tool]]
+name = "ecvt_equations"
+description = "Recompute the hand-checked equation lines with units; sourced ones come out CITED."
+argv = ["c5t-ecvt-check", "ecvt.equations", "--input", "-"]
+schema = { type = "object", required = ["equations", "sources"], properties = { equations = { type = "string" }, sources = { type = "string" } } }
+
+[[tool]]
+name = "project_status"
+description = "Short project state: git, runs, the newest run's calls and tokens."
+argv = ["c5t-core", "status", "--json"]
+stdin = false

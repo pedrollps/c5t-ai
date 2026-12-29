@@ -1,0 +1,67 @@
+# Stress cases for the field pack, written by stress/tools/make_cases.py.
+
+[[case]]
+id = "field.slab.swapped"
+stage = "mutant"
+tool = "field"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.field.cli:main", "field.fem", "--input", "{input}"]
+expect = ["FAIL"]
+pythonpath = ["field/src"]
+input = { "case" = "{root}/field/fixtures/fx_field/slab.toml", "model" = "{root}/field/fixtures/fx_field/mutants/slab_swapped.toml", "criteria" = "{root}/field/fixtures/fx_field/criteria.toml", "optional" = false }
+
+[[case]]
+id = "field.coax.wrong-eps"
+stage = "mutant"
+tool = "field"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.field.cli:main", "field.fem", "--input", "{input}"]
+expect = ["FAIL"]
+pythonpath = ["field/src"]
+input = { "case" = "{root}/field/fixtures/fx_field/coax.toml", "model" = "{root}/field/fixtures/fx_field/mutants/coax_wrong_eps.toml", "criteria" = "{root}/field/fixtures/fx_field/criteria.toml", "optional" = false }
+
+[[case]]
+id = "field.wire.diameter"
+stage = "mutant"
+tool = "field"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.field.cli:main", "field.fem", "--input", "{input}"]
+expect = ["FAIL"]
+pythonpath = ["field/src"]
+input = { "case" = "{root}/field/fixtures/fx_field/wire.toml", "model" = "{root}/field/fixtures/fx_field/mutants/wire_diameter.toml", "criteria" = "{root}/field/fixtures/fx_field/criteria.toml", "optional" = false }
+
+[[case]]
+id = "field.slab.coarse"
+stage = "known_bad"
+tool = "field"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.field.cli:main", "field.fem", "--input", "{input}"]
+expect = ["INDETERMINATE"]
+pythonpath = ["field/src"]
+input = { "case" = "{root}/field/fixtures/fx_field/slab.toml", "model" = "{root}/field/fixtures/fx_field/slab_coarse.toml", "criteria" = "{root}/field/fixtures/fx_field/criteria.toml", "optional" = false }
+
+[[case]]
+id = "field.slab.unlocked"
+stage = "known_bad"
+tool = "field"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.field.cli:main", "field.fem", "--input", "{input}"]
+expect = ["INDETERMINATE"]
+pythonpath = ["field/src"]
+input = { "case" = "{root}/field/fixtures/fx_field/slab.toml", "model" = "{root}/field/fixtures/fx_field/slab_model.toml", "criteria" = "{root}/field/fixtures/fx_field/criteria.toml", "optional" = false }
+
+[[case]]
+id = "field.slab.hide-skfem"
+stage = "plumbing"
+tool = "field"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.field.cli:main", "field.fem", "--input", "{input}"]
+expect = ["SKIPPED"]
+pythonpath = ["field/src"]
+input = { "case" = "{root}/field/fixtures/fx_field/slab.toml", "model" = "{root}/field/fixtures/fx_field/slab_model.toml", "criteria" = "{root}/field/fixtures/fx_field/criteria.toml", "optional" = true }
+fault = "hide_module"
+fault_target = "skfem"
+
+[[case]]
+id = "field.slab.repeat"
+stage = "repeat"
+tool = "field"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.field.cli:main", "field.fem", "--input", "src/c5t/verification/packs/field/fixtures/fx_field/slab_input.json"]
+expect = ["PASS"]
+pythonpath = ["field/src"]
+repeat = 2
+

@@ -1,0 +1,20 @@
+% Anexo A: generated from judge receipts by c5t-writing. Do not edit.
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{lp{3.0cm}cp{2.4cm}lp{2.8cm}l}
+\caption*{Anexo A}\\
+\toprule
+ID & Afirmação & Camada & Método & Resultado & Limite & Hash \\
+\midrule
+\endhead
+\texttt{RC-TAU} & Series RC with R = 10 kOhm and C = 100 uF has time constant tau = RC = 1 s. & 1 & units and closed form (phys 0.1.0) & PASS & tau = RC only; ideal parts & \texttt{3a23d090} \\
+\texttt{RC-VTAU} & After one time constant the capacitor voltage is 1 - 1/e of the step. & 2 & symbolic equivalence (sympy 1.14.0) & PASS & first-order RC step; 3 decimals & \texttt{fcb1bd71} \\
+\texttt{RC-A} & With a 10 ms step the discrete pole is a = exp(-dt/tau). & 5a & numerical sampling vs closed form (phys 0.1.0) & PASS & dt = 10 ms only & \texttt{ee6e6a1b} \\
+\texttt{MSD-WN} & MSD with m = 1 kg and k = 100 N/m has natural frequency 10 rad/s. & 1 & units and closed form (pint 0.26.2) & PASS & linear spring only & \texttt{4ce455a5} \\
+\texttt{MSD-ZETA} & MSD with c = 2 N s/m has damping ratio 0.1. & 2 & symbolic equivalence (sympy 1.14.0) & PASS & viscous damping only & \texttt{78c84d2b} \\
+\texttt{MSD-OS} & The first overshoot of the MSD release is 72.9 \%. & 5a & simulation vs closed form (scipy 1.18.1) & PASS & zeta = 0.1; DOP853 rtol 1e-10 & \texttt{70e06fdc} \\
+\texttt{MSD-ENERGY} & With c = 0 the MSD conserves energy. & 3 & - & HYPOTHESIS & - & \texttt{-} \\
+\bottomrule
+\end{longtable}
+\endgroup

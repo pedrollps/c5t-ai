@@ -1,0 +1,17 @@
+{
+  "evidence": {
+    "allowed": [
+      "CITED",
+      "COMPUTED",
+      "ESTIMATED"
+    ],
+    "origins": {
+      "b": "ESTIMATED",
+      "g": "CITED"
+    }
+  },
+  "reason": null,
+  "status": "PASS",
+  "unit": "bool",
+  "value": 1
+}

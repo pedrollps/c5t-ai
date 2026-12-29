@@ -1,0 +1,55 @@
+{
+  "evidence": {
+    "closed_loop_poles": [
+      [
+        -2.2599210498948645,
+        0.0
+      ],
+      [
+        -0.3700394750525635,
+        -1.091123635971721
+      ],
+      [
+        -0.3700394750525635,
+        1.091123635971721
+      ]
+    ],
+    "closed_loop_stable": true,
+    "comparison": "phase_margin_deg >= required_deg",
+    "denominator": [
+      1.0,
+      3.0,
+      3.0,
+      1.0
+    ],
+    "denominator_degree": 3,
+    "denominator_length": 4,
+    "domain": "continuous",
+    "dt": 0.0,
+    "infinite_phase_margin": false,
+    "margins": {
+      "gain_crossover_frequency": 1.7320508075688776,
+      "gain_linear": 4.000000000000002,
+      "phase_crossover_frequency": 0.7664209365408796,
+      "phase_deg": 67.59806636719094
+    },
+    "numerator": [
+      2.0
+    ],
+    "numerator_degree": 0,
+    "numerator_length": 1,
+    "phase_margin_deg": 67.59806636719094,
+    "required_deg": 60.0,
+    "stability_criterion": "Re(p) < 0 for every closed-loop pole p of feedback(L, 1)",
+    "stability_tolerance": {
+      "abs": 1e-09
+    },
+    "tolerance": {
+      "abs": 1e-09
+    }
+  },
+  "reason": null,
+  "status": "PASS",
+  "unit": "deg",
+  "value": 67.59806636719094
+}

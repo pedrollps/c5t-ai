@@ -1,0 +1,12 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Local environment and generated reports are not repository secrets"
+paths = [
+  '''\\.venv/''',
+  '''reports/''',
+  '''\\.git/''',
+  '''coverage\\.xml''',
+  '''\\.coverage''',
+]

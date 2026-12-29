@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <title type="html">ArXiv Query: search_query=all:control barrier&amp;id_list=&amp;start=0&amp;max_results=3</title>
+  <id>http://arxiv.org/api/abc</id>
+  <updated>2026-12-12T00:00:00-05:00</updated>
+  <opensearch:totalResults>3</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <opensearch:itemsPerPage>3</opensearch:itemsPerPage>
+  <entry>
+    <id>http://arxiv.org/abs/2404.03647v2</id>
+    <updated>2024-05-01T00:00:00Z</updated>
+    <published>2024-04-04T17:00:00Z</published>
+    <title>Explicit Control
+      Barrier Functions</title>
+    <summary>Abstract text.</summary>
+    <author><name>Ada Author</name></author>
+    <author><name>Bob Builder</name></author>
+    <arxiv:doi>10.1000/ECBF.2024</arxiv:doi>
+    <link href="http://arxiv.org/abs/2404.03647v2" rel="alternate" type="text/html"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/hep-th/9901001v1</id>
+    <updated>1999-01-01T00:00:00Z</updated>
+    <published>1999-01-01T00:00:00Z</published>
+    <title>An Old-Style Paper</title>
+    <author><name>Carol Old</name></author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2504.16074v1</id>
+    <updated>2025-04-22T00:00:00Z</updated>
+    <published>2025-04-22T00:00:00Z</published>
+    <title>Safe Sets for Robots</title>
+    <author><name>Dan Dev</name></author>
+  </entry>
+</feed>

@@ -1,0 +1,10 @@
+{
+  "case": "slab.toml",
+  "model": "slab_model.toml",
+  "criteria": "criteria.toml",
+  "locks": {
+    "slab.toml": "sha256:1647e57ea32aba6c4a2ae5b8c0933b5f14b291052079a3b4bfc35e4c508689bf",
+    "criteria.toml": "sha256:1b9eac7b41064ae553bf046fdf78c40c5654b56d7acc51d27e3ca1bd78bb09d3"
+  },
+  "optional": false
+}

@@ -1,0 +1,53 @@
+# Synonym groups for the work-style regression set (SYNTHETIC).
+# The first phrase of each group names it.
+
+[[group]]
+phrases = ["overshoot", "peak overshoot", "percent overshoot"]
+
+[[group]]
+phrases = ["damping ratio", "zeta", "damping coefficient"]
+
+[[group]]
+phrases = ["state of charge", "soc"]
+
+[[group]]
+phrases = ["kp", "proportional gain"]
+
+[[group]]
+phrases = ["ki", "integral gain"]
+
+[[group]]
+phrases = ["d term", "derivative"]
+
+[[group]]
+phrases = ["ratio loop", "ratio controller", "transmission ratio controller", "ratio control loop"]
+
+[[group]]
+phrases = ["rpm", "engine speed", "shaft speed"]
+
+[[group]]
+phrases = ["sample rate", "sampling rate", "loop rate"]
+
+[[group]]
+phrases = ["bms", "battery management system"]
+
+[[group]]
+phrases = ["actuator", "shift actuator", "shift motor"]
+
+[[group]]
+phrases = ["pwm frequency", "switching frequency"]
+
+[[group]]
+phrases = ["hall sensors", "pulley speed pickups", "hall sensor"]
+
+[[group]]
+phrases = ["temperature", "temp"]
+
+[[group]]
+phrases = ["cvt housing", "transmission case", "cvt cover"]
+
+[[group]]
+phrases = ["lithium-ion", "li-ion"]
+
+[[group]]
+phrases = ["linear potentiometer", "linear pot"]

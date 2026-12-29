@@ -1,0 +1,36 @@
+# Stress cases for the eCVT pack (stage 9), on PRACTICE data in ecvt/fixtures/fx_ecvt.
+# On the PC, the owner's own known answers go in ecvt-expected.toml in this same shape
+# (template: ecvt/templates/ecvt-expected.toml) and replace these.
+
+[[case]]
+id = "ecvt.reengage.late-v54-like"
+stage = "ecvt"
+tool = "ecvt"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.ecvt.cli:main", "ecvt.reengage", "--input", "src/c5t/verification/packs/ecvt/fixtures/fx_ecvt/inputs/reengage.json"]
+expect = ["FAIL"]
+pythonpath = ["ecvt/src"]
+
+[[case]]
+id = "ecvt.units.one-without-source"
+stage = "ecvt"
+tool = "ecvt"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.ecvt.cli:main", "ecvt.units", "--input", "src/c5t/verification/packs/ecvt/fixtures/fx_ecvt/inputs/units.json"]
+expect = ["INDETERMINATE", "SKIPPED"]
+pythonpath = ["ecvt/src"]
+
+[[case]]
+id = "ecvt.seeds.bit-for-bit"
+stage = "ecvt"
+tool = "ecvt"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.ecvt.cli:main", "ecvt.seeds", "--input", "src/c5t/verification/packs/ecvt/fixtures/fx_ecvt/inputs/seeds.json"]
+expect = ["PASS"]
+pythonpath = ["ecvt/src"]
+repeat = 2
+
+[[case]]
+id = "ecvt.equations.cited-and-hypothesis"
+stage = "ecvt"
+tool = "ecvt"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.ecvt.cli:main", "ecvt.equations", "--input", "src/c5t/verification/packs/ecvt/fixtures/fx_ecvt/inputs/equations.json"]
+expect = ["PASS", "SKIPPED"]
+pythonpath = ["ecvt/src"]

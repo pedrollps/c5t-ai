@@ -1,0 +1,104 @@
+{
+  "evidence": {
+    "comparison": {
+      "allowed": 1e-06,
+      "at_time": 0.219,
+      "max_abs_error": 1.1036385583196306e-08,
+      "peak_reference": 1.0,
+      "within": true
+    },
+    "reference": {
+      "name": "msd_free_underdamped",
+      "statement": "x(t) = x0 exp(-zeta wn t) (cos(wd t) + zeta / sqrt(1 - zeta^2) sin(wd t)), wn = sqrt(k / m), zeta = c / (2 sqrt(k m)), wd = wn sqrt(1 - zeta^2)",
+      "tolerance": {
+        "abs_tol": 1e-06,
+        "rel_tol": 0.0
+      }
+    },
+    "run": {
+      "final_value": -0.004780051307864975,
+      "meta": {
+        "licence": "BSD-3-Clause",
+        "model_hash": "sha256:7128aea29569c083874c612d74ea029e2d905f569873e921862dfed0be94b8e6",
+        "model_name": "msd",
+        "param_units": {
+          "c": "N*s/m",
+          "k": "N/m",
+          "m": "kg",
+          "x0": "m"
+        },
+        "params": {
+          "c": 2.0,
+          "k": 100.0,
+          "m": 1.0,
+          "x0": 1.0
+        },
+        "params_hash": "sha256:0d6e341a8106f4c57f3645690e1aaf4bc03507814a9f04b27466050ff9c33612",
+        "path": "python",
+        "solver": {
+          "atol": 1e-10,
+          "max_step": 0.0,
+          "method": "DOP853",
+          "n_points": 1001,
+          "nfev": 839,
+          "rtol": 1e-08,
+          "t_end": 3.0
+        },
+        "tool": "scipy.integrate.solve_ivp",
+        "tool_version": "1.18.1"
+      },
+      "n_points": 1001,
+      "output": "x",
+      "t_end": 3.0,
+      "unit": "m"
+    },
+    "tightened_comparison": {
+      "allowed": 1e-06,
+      "at_time": 0.20700000000000002,
+      "max_abs_error": 1.0551178819540041e-09,
+      "peak_reference": 1.0,
+      "within": true
+    },
+    "tightened_run": {
+      "final_value": -0.004780050450884482,
+      "meta": {
+        "licence": "BSD-3-Clause",
+        "model_hash": "sha256:7128aea29569c083874c612d74ea029e2d905f569873e921862dfed0be94b8e6",
+        "model_name": "msd",
+        "param_units": {
+          "c": "N*s/m",
+          "k": "N/m",
+          "m": "kg",
+          "x0": "m"
+        },
+        "params": {
+          "c": 2.0,
+          "k": 100.0,
+          "m": 1.0,
+          "x0": 1.0
+        },
+        "params_hash": "sha256:0d6e341a8106f4c57f3645690e1aaf4bc03507814a9f04b27466050ff9c33612",
+        "path": "python",
+        "solver": {
+          "atol": 1.0000000000000001e-11,
+          "max_step": 0.0,
+          "method": "DOP853",
+          "n_points": 1001,
+          "nfev": 1109,
+          "rtol": 1e-09,
+          "t_end": 3.0
+        },
+        "tool": "scipy.integrate.solve_ivp",
+        "tool_version": "1.18.1"
+      },
+      "n_points": 1001,
+      "output": "x",
+      "t_end": 3.0,
+      "unit": "m"
+    }
+  },
+  "reason": "matches the reference at the requested and tightened settings",
+  "status": "PASS",
+  "unit": "m",
+  "value": 1.1036385583196306e-08
+}

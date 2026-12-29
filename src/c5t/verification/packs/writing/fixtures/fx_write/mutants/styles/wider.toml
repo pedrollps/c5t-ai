@@ -1,0 +1,104 @@
+# Stand-in for the owner's report style. not the real style yet.
+#
+# Built on 2026-12-23 from the conventions already recorded (body all in English;
+# Anexo A with result words in English, column headers in Portuguese, caption
+# "Anexo A"). Everything that is a guess about the eCVT reports is marked GUESS.
+# When the real report TEX files arrive, the plan extracts the base style (read only) from
+# the Rev 0.13 preamble and this file is replaced by that one.
+
+[style]
+name = "wider-margins"
+version = "0.1.0"
+stand_in = true
+language = "english"
+note = "Stand-in. Tune from the eCVT Rev 0.13 preamble."
+
+[document]
+class = "article"                       # GUESS
+options = ["11pt", "a4paper"]           # GUESS
+packages = [
+    { name = "inputenc", options = "utf8" },
+    { name = "fontenc", options = "T1" },
+    { name = "lmodern" },                # GUESS
+    { name = "babel", options = "english" },
+    { name = "geometry", options = "margin=2cm" },   # MUTANT: looks different from the reference
+    { name = "amsmath" },
+    { name = "booktabs" },
+    { name = "longtable" },
+    { name = "array" },
+    { name = "graphicx" },
+    { name = "hyperref", options = "hidelinks" },
+]
+extra_preamble = []
+
+[metadata]
+required = ["title", "author", "date", "revision"]
+
+[structure]
+# Required sections, in this order. Extra sections in between are allowed.
+sections = ["Introduction", "Method", "Results", "Conclusion"]   # GUESS
+annex_required = true
+
+[numbers]
+decimal_separator = "."          # body is in English
+thousands_separator = ""
+unit_separator = "\\,"
+# max_decimals is not set on purpose: a style must not change a number.
+
+[annex]
+title = ""                  # the caption already says "Anexo A"
+caption = "Anexo A"
+font_size = "\\footnotesize"
+column_sep = "3pt"
+hash_chars = 8
+columns = [
+    { key = "claim_id", header = "ID", spec = "l" },
+    { key = "claim", header = "Afirmação", spec = "p{3.0cm}" },
+    { key = "layer", header = "Camada", spec = "c" },
+    { key = "method", header = "Método", spec = "p{2.4cm}" },
+    { key = "result", header = "Resultado", spec = "l" },
+    { key = "limit", header = "Limite", spec = "p{2.8cm}" },
+    { key = "hash", header = "Hash", spec = "l" },
+]
+
+[annex.result_words]
+PASS = "PASS"
+FAIL = "FAIL"
+INDETERMINATE = "INDETERMINATE"
+SKIPPED = "SKIPPED"
+HYPOTHESIS = "HYPOTHESIS"
+
+[figures]
+require_caption = true
+require_label = true
+
+[checks]
+markers = ["TODO", "FIXME", "XXX", "TBD"]
+allow_integers_below = 10
+ignore_macro_args = ["label", "ref", "eqref", "pageref", "cite", "fromreceipt",
+                     "includegraphics", "input", "include", "url", "href"]
+require_equation_anchor = true
+
+[parity]
+ignore_packages = []
+
+[build]
+engine = "pdflatex"                # the plan leaves Tectonic or pdfLaTeX to style.parity
+source_date_epoch = 1767225600     # 2026-01-01T00:00:00Z
+timeout_s = 120
+
+[build.engines.pdflatex]
+argv = ["pdflatex", "-interaction=nonstopmode", "-halt-on-error", "-no-shell-escape", "{tex}"]
+preamble = ["\\pdftrailerid{c5t-writing}"]
+runs = 2
+
+[build.engines.tectonic]
+argv = ["tectonic", "--untrusted", "--keep-logs", "{tex}"]
+preamble = []
+runs = 1
+
+[prose]
+vale_command = "vale"
+vale_styles = ["c5t"]
+min_alert_level = "suggestion"
+fail_level = "error"

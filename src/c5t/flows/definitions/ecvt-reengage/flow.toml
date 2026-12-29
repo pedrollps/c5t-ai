@@ -1,0 +1,28 @@
+name = "ecvt-reengage"
+about = "The kernel's re-engage trace checked against the locked rule, then a Rerun recording with the worst point"
+
+[paths]
+ecvt = "src/c5t/verification/packs/ecvt/fixtures/fx_ecvt"
+
+[[step]]
+id = "copy-ecvt"
+kind = "copy"
+machine = "setup"
+about = "work on a copy of the eCVT practice data"
+source = "{path.ecvt}"
+dest = "ecvt"
+
+[[step]]
+id = "reengage"
+machine = "verification"
+about = "the belt re-engages before the locked deadline"
+run = ["{python}", "-m", "c5t.verification.packs.ecvt", "ecvt.reengage", "--input", "{run}/ecvt/inputs/reengage.json"]
+go_on = ["PASS", "FAIL", "INDETERMINATE"]   # a late re-engage still gets its recording, so the owner can see where
+
+[[step]]
+id = "recording"
+machine = "visuals"
+about = "Rerun recording of the trace with the worst point marked"
+run = ["{python}", "-m", "c5t.visuals.trace", "from-result", "{out.reengage}", "--rrd", "{run}/reengage.rrd",
+       "--base", "{run}/ecvt/inputs"]
+needs_module = "rerun"

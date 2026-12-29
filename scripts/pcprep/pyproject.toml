@@ -1,0 +1,38 @@
+[project]
+name = "c5t-pcprep"
+version = "0.1.0a1"
+description = "c5t PC prep: read-only check of what the PC has, and a walk through the PC checklist."
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov>=7", "ruff>=0.17", "lizard>=1.26", "vulture>=2.16"]
+
+[project.scripts]
+c5t-pcprep = "c5t_pcprep.cli:main"
+
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/c5t_pcprep"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "C90", "SIM", "RUF"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S603"]
+"vulture_whitelist.py" = ["B018", "F821"]

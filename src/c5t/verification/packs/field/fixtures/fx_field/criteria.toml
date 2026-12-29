@@ -1,0 +1,6 @@
+# Locked criteria for the FX-FIELD cases. The owner signs this file; the check never edits it.
+[criteria]
+max_rel_error = 5e-4  # relative L2 error on the finest mesh
+min_order = 1.8       # P1 triangles give order 2 in L2 when the model is right
+min_levels = 3        # meshes in the convergence study
+max_balance = 1e-3    # heat or charge on each boundary vs the closed form, as a fraction

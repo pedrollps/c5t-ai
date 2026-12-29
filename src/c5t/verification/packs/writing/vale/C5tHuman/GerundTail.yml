@@ -1,0 +1,8 @@
+# Made by c5t.verification.packs.writing.human.vale_rules from human/lexicon.toml. Do not edit by hand.
+extends: existence
+message: 'a trailing ''%s'' clause tells the reader what to think; cut it or make it a sentence.'
+level: error
+ignorecase: true
+nonword: true
+tokens:
+  - ', (?:highlighting|underscoring|reflecting|showcasing|emphasizing|signaling|signalling)\b'

@@ -1,0 +1,67 @@
+# Herdr plugin for the c5t screens (Rust build). Link it once with:
+#   herdr plugin link <path to this folder>
+# The setup scripts put the right prebuilt binary at bin/c5t-ui (bin/c5t-ui.exe on Windows) and
+# ui.toml in the plugin's config folder (`herdr plugin config-dir c5t.ui`). Herdr runs these as
+# argv, never through a shell; a path with a slash is taken from this folder.
+# Checked against Herdr 0.9.5's plugin docs and source (manifest fields, placements).
+
+id = "c5t.ui"
+name = "c5t"
+version = "0.2.0"
+min_herdr_version = "0.9.5"
+description = "c5t screens: Anexo A, evidence, book check, trace gallery, ops, decision, diff review"
+platforms = ["linux", "windows"]
+
+[[panes]]
+id = "annex"
+title = "Anexo A"
+placement = "tab"
+command = ["bin/c5t-ui", "annex"]
+
+[[panes]]
+id = "evidence"
+title = "Evidence"
+placement = "split"
+command = ["bin/c5t-ui", "evidence"]
+
+[[panes]]
+id = "book"
+title = "Book check"
+placement = "zoomed"
+command = ["bin/c5t-ui", "book"]
+
+[[panes]]
+id = "gallery"
+title = "Trace gallery"
+placement = "split"
+command = ["bin/c5t-ui", "gallery"]
+
+[[panes]]
+id = "ops"
+title = "Ops: handoffs, brake, tokens"
+placement = "split"
+command = ["bin/c5t-ui", "ops"]
+
+[[panes]]
+id = "decision"
+title = "Decision"
+placement = "split"
+command = ["bin/c5t-ui", "decision"]
+
+[[panes]]
+id = "diff"
+title = "Diff review"
+placement = "split"
+command = ["bin/c5t-ui", "diff"]
+
+[[actions]]
+id = "layout"
+title = "c5t: open the c5t layout"
+contexts = ["workspace"]
+command = ["bin/c5t-ui", "layout"]
+
+[[actions]]
+id = "notify-fails"
+title = "c5t: announce new FAILs"
+contexts = ["workspace"]
+command = ["bin/c5t-ui", "notify"]

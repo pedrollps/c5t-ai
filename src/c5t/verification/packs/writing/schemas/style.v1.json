@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "c5t.writing.style.v1",
+  "title": "c5t writing style",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["style", "document", "annex"],
+  "$defs": {
+    "strlist": {"type": "array", "items": {"type": "string"}},
+    "engine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["argv"],
+      "properties": {
+        "argv": {"$ref": "#/$defs/strlist", "minItems": 1},
+        "preamble": {"$ref": "#/$defs/strlist"},
+        "runs": {"type": "integer", "minimum": 1, "maximum": 5}
+      }
+    }
+  },
+  "properties": {
+    "style": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "version": {"type": "string", "minLength": 1},
+        "stand_in": {"type": "boolean"},
+        "language": {"type": "string"},
+        "note": {"type": "string"}
+      }
+    },
+    "document": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["class"],
+      "properties": {
+        "class": {"type": "string", "minLength": 1},
+        "options": {"$ref": "#/$defs/strlist"},
+        "packages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name"],
+            "properties": {"name": {"type": "string"}, "options": {"type": "string"}}
+          }
+        },
+        "extra_preamble": {"$ref": "#/$defs/strlist"},
+        "body_prefix": {"$ref": "#/$defs/strlist"}
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "required": {
+          "type": "array",
+          "items": {"enum": ["title", "author", "date", "revision"]}
+        }
+      }
+    },
+    "structure": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sections": {"$ref": "#/$defs/strlist"},
+        "annex_required": {"type": "boolean"}
+      }
+    },
+    "numbers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "decimal_separator": {"enum": [".", ","]},
+        "thousands_separator": {"enum": ["", "\\,", "{,}", " ", "."]},
+        "unit_separator": {"type": "string"},
+        "max_decimals": {"type": "integer", "minimum": 0}
+      }
+    },
+    "annex": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["caption", "columns", "result_words"],
+      "properties": {
+        "title": {"type": "string"},
+        "caption": {"type": "string", "minLength": 1},
+        "font_size": {"type": "string"},
+        "column_sep": {"type": "string"},
+        "hash_chars": {"type": "integer", "minimum": 6, "maximum": 64},
+        "columns": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["key", "header"],
+            "properties": {
+              "key": {"enum": ["claim_id", "claim", "layer", "method", "result",
+                               "limit", "hash", "origin", "reproduce"]},
+              "header": {"type": "string"},
+              "spec": {"type": "string"}
+            }
+          }
+        },
+        "result_words": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["PASS", "FAIL", "INDETERMINATE", "SKIPPED", "HYPOTHESIS"],
+          "properties": {
+            "PASS": {"type": "string", "minLength": 1},
+            "FAIL": {"type": "string", "minLength": 1},
+            "INDETERMINATE": {"type": "string", "minLength": 1},
+            "SKIPPED": {"type": "string", "minLength": 1},
+            "HYPOTHESIS": {"type": "string", "minLength": 1}
+          }
+        }
+      }
+    },
+    "figures": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "require_caption": {"type": "boolean"},
+        "require_label": {"type": "boolean"}
+      }
+    },
+    "checks": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "markers": {"$ref": "#/$defs/strlist"},
+        "allow_integers_below": {"type": "integer", "minimum": 0},
+        "ignore_macro_args": {"$ref": "#/$defs/strlist"},
+        "require_equation_anchor": {"type": "boolean"}
+      }
+    },
+    "parity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {"ignore_packages": {"$ref": "#/$defs/strlist"}}
+    },
+    "build": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "engine": {"type": "string"},
+        "source_date_epoch": {"type": "integer", "minimum": 0},
+        "timeout_s": {"type": "integer", "minimum": 1},
+        "engines": {"type": "object", "additionalProperties": {"$ref": "#/$defs/engine"}}
+      }
+    },
+    "prose": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "vale_command": {"type": "string"},
+        "vale_styles": {"$ref": "#/$defs/strlist"},
+        "min_alert_level": {"enum": ["suggestion", "warning", "error"]},
+        "fail_level": {"enum": ["warning", "error"]}
+      }
+    }
+  }
+}

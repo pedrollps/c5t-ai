@@ -1,0 +1,43 @@
+# c5t ui settings. Copy to ui.toml (or point C5T_UI_CONFIG at it). Relative paths start
+# at this file's folder. Unknown keys are refused.
+
+[data]
+# Receipts: a folder of *.json / *.jsonl, or a command that prints them as JSON.
+# The command is an argv list, never a shell line, and wins over the folder when set.
+receipts = ".c5t/receipts"
+# receipts_command = ["c5t", "annex", "--format", "json"]   # PC check 2: real command name
+annex_csv = ".c5t/annex/anexo-a.csv"   # optional; without it the rows come from the receipts
+book = ".c5t/book/book-check.json"     # the items the paper tool's crop step writes
+decisions = ".c5t/book/decisions.jsonl" # The owner's Matches / Does not match answers (append only)
+gallery = ".c5t/runs"                   # traces: png, jpg, svg, html, rrd (Rerun)
+
+[fields]
+# Canonical name = name in receipt.v2.json. Only list the ones that differ.
+# verdict = "status"
+# reproduce = "reproduce_cmd"
+
+[images]
+# viewer: pictures open in an outside app (default; works in any terminal and in Herdr).
+# inline: accepted for old ui.toml files; the Rust screens still open the outside viewer.
+# off: never show pictures.
+mode = "viewer"
+# viewer = ["C:/Program Files/IrfanView/i_view64.exe"]   # default: the system's own app
+
+[herdr]
+# bin = ""     # default: $HERDR_BIN_PATH (set for plugins), else "herdr"
+# state = ""   # where `c5t-ui notify` keeps the FAILs it already announced
+
+[ops]
+# The ops screen (key o): open handoffs, the brake per intent, dead ends, tokens per agent.
+# Each part is a saved JSON file or a command (argv list) that prints JSON; never SQLite.
+# overview_command = ["c5t-session", "--config", ".c5t/memory.toml", "overview"]
+# handoffs_command = ["c5t-session", "handoffs", "--dir", ".c5t/handoffs"]
+# tokens_command = ["c5t-core", "calls", "tokens", ".c5t/calls.jsonl", "--by", "agent"]
+
+[decision]
+# The decision screen (key d): one meeting's status. Read only; deciding stays a command.
+# status_command = ["c5t-decisions", "--root", "C:/c5t-state/decisions", "status", "M1"]
+
+[diff]
+# The diff review screen (key f), shown without its author. A file or a command (argv list).
+# command = ["git", "diff", "main...HEAD"]

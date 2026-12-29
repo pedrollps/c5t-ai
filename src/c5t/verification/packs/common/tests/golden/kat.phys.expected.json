@@ -1,0 +1,22 @@
+{
+  "evidence": {
+    "entries": [
+      {
+        "benchmark_id": "phys.mms.heat_source.1",
+        "index": 0,
+        "reason": null,
+        "status": "PASS"
+      },
+      {
+        "benchmark_id": "phys.energy.oscillator.1",
+        "index": 1,
+        "reason": null,
+        "status": "PASS"
+      }
+    ]
+  },
+  "reason": null,
+  "status": "PASS",
+  "unit": "bool",
+  "value": 1
+}

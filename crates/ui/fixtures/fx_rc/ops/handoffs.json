@@ -1,0 +1,60 @@
+{
+  "open": [
+    {
+      "schema": "c5t.handoff.v1",
+      "id": "f982ccab3ad050886a988152",
+      "kind": "BREAKER_TRIP",
+      "intent_id": "FX-RC/overshoot",
+      "from_agent": "pi-worker",
+      "text": "3 failed tries; brake on",
+      "idempotency_key": "brake-FX-RC/overshoot-3",
+      "tried": [
+        {
+          "agent": "pi-worker",
+          "diff_sha256": "b27763b19d02c76d52f988853b8d2759976c2b8b29d7ce63d46fef63a5f8bacb",
+          "error_fp": "8c891586766a84e7",
+          "outcome": "fail",
+          "receipt_id": null,
+          "seq": 1,
+          "ts": "2026-12-23T15:41:41+00:00"
+        },
+        {
+          "agent": "pi-worker",
+          "diff_sha256": "ac98dc8b39e156d3dd286d5ed85c3997606d97fe0c23bec6687b2680ef26a428",
+          "error_fp": "8c891586766a84e7",
+          "outcome": "fail",
+          "receipt_id": null,
+          "seq": 2,
+          "ts": "2026-12-23T15:41:41+00:00"
+        },
+        {
+          "agent": "pi-worker",
+          "diff_sha256": "a0fb0d6116d2aba50fdcfabeacce96edcde16905a71056fe8bedb815bd613c0b",
+          "error_fp": "8c891586766a84e7",
+          "outcome": "fail",
+          "receipt_id": null,
+          "seq": 3,
+          "ts": "2026-12-23T15:41:41+00:00"
+        }
+      ],
+      "wish": "",
+      "ttl_seconds": 604800,
+      "created": "2026-12-23T15:41:41+00:00",
+      "scrubbed": []
+    },
+    {
+      "schema": "c5t.handoff.v1",
+      "id": "43e172ce78181dcaea872eaf",
+      "kind": "WISHLIST",
+      "intent_id": "FX-RC/energy",
+      "from_agent": "codex-worker",
+      "text": "needs the measured step data",
+      "idempotency_key": "wish-energy-1",
+      "tried": [],
+      "wish": "the RC step log from the bench (CSV)",
+      "ttl_seconds": 604800,
+      "created": "2026-12-23T15:41:55+00:00",
+      "scrubbed": []
+    }
+  ]
+}

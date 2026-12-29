@@ -1,0 +1,24 @@
+# Made by c5t.verification.packs.writing.human.vale_rules from human/lexicon.toml. Do not edit by hand.
+extends: existence
+message: '''%s'' claims importance; show it with the facts instead.'
+level: error
+ignorecase: true
+tokens:
+  - 'testament'
+  - 'pivotal'
+  - 'crucial'
+  - 'vital'
+  - 'vibrant'
+  - 'tapestry'
+  - 'enduring'
+  - 'indelible'
+  - 'groundbreaking'
+  - 'deep dive'
+  - 'focal point'
+  - 'deeply rooted'
+  - 'turning point'
+  - 'evolving landscape'
+  - 'lasting legacy'
+  - 'rich history'
+  - 'profound impact'
+  - 'profound'

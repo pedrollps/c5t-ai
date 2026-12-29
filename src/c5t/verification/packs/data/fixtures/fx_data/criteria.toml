@@ -1,0 +1,46 @@
+# FX-DATA criteria. STAND-IN written in the cloud; the real ones are locked in Base B.
+# The residual tolerances are placeholders until the decision cycle (stage 8) sets them.
+
+[data]
+provenance = "SYNTHETIC"
+
+[schema.MOTOR_STATUS]
+signals = ["speed", "current"]
+min_rows = 400
+max_dt = 0.002
+
+[schema.SUPPLY]
+signals = ["voltage"]
+min_rows = 40
+max_dt = 0.02
+
+[limits.speed]
+unit = "rad/s"
+min = -10.0
+max = 400.0
+max_rate = 20000.0
+
+[limits.current]
+unit = "A"
+min = -1.0
+max = 8.0
+max_rate = 5000.0
+
+[limits.voltage]
+unit = "V"
+min = -0.5
+max = 13.0
+
+[[residual]]
+signal = "speed"
+unit = "rad/s"
+model_output = "omega"
+rms_tol = 1.0
+max_abs_tol = 5.0
+
+[[residual]]
+signal = "current"
+unit = "A"
+model_output = "i"
+rms_tol = 0.1
+max_abs_tol = 0.5

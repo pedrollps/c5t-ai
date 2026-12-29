@@ -1,0 +1,17 @@
+[metadata]
+title = "FX-WRITE stand-in: RC circuit and mass-spring-damper"
+author = "c5t writing pack (stand-in fixture)"
+revision = "Rev 0.1"
+date = "2026-12-23"
+
+[content]
+claims = "../claims.toml"
+receipts = "../receipts"
+equations = "../equations.toml"
+annex = true
+sections = [
+    { title = "Introduction", file = "../body/introduction.tex" },
+    { title = "Method", file = "../body/method.tex" },
+    { title = "Results", file = "results-hand-number.tex" },
+    { title = "Conclusion", file = "../body/conclusion.tex" },
+]

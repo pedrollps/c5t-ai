@@ -1,0 +1,67 @@
+# FX-MSD criteria, locked in the base (Verifier v2 shape, c5t/verifier.py).
+# measure.py runs the candidate's integrator, builds each pack check's input and runs
+# `c5t-check <id> --input <json>`; m, k, c, the exact solution and the declared
+# environment live in measure.py.
+
+[verifiers.rk4_order]
+argv = ["{python}", ".c5t/measure.py", "rk4_order"]
+timeout_s = 300
+
+[verifiers.energy_conserved]
+argv = ["{python}", ".c5t/measure.py", "energy_conserved"]
+timeout_s = 300
+
+[verifiers.energy_damped]
+argv = ["{python}", ".c5t/measure.py", "energy_damped"]
+timeout_s = 300
+
+[verifiers.sim_bitwise]
+argv = ["{python}", ".c5t/measure.py", "sim_bitwise"]
+timeout_s = 300
+
+[[criteria]]
+id = "rk4_order"
+claim_id = "FX-MSD-rk4-order"
+claim = "the integrator's measured order of accuracy at dt = 10, 5, 2.5 ms against the exact solution is 4 (numerics.convergence)"
+layer = "5a"
+metric = "observed_order"
+unit = "1"
+comparator = "within"
+target = 4
+tolerance = 0.3
+method = "rk4_order"
+
+[[criteria]]
+id = "energy_conserved"
+claim_id = "FX-MSD-energy-c0"
+claim = "with c = 0, energy after 10 s of 1 ms steps equals the initial 50 J within 1e-6 relative (energy.balance)"
+layer = "5a"
+metric = "energy_residual_c0"
+unit = "J"
+comparator = "within"
+target = 0
+tolerance = 1e-4
+method = "energy_conserved"
+
+[[criteria]]
+id = "energy_damped"
+claim_id = "FX-MSD-energy-c2"
+claim = "with c = 2, initial energy = final energy + integral of c*v^2 over 3 s, within 1e-6 relative (energy.balance)"
+layer = "5a"
+metric = "energy_residual_c2"
+unit = "J"
+comparator = "within"
+target = 0
+tolerance = 1e-4
+method = "energy_damped"
+
+[[criteria]]
+id = "sim_bitwise"
+claim_id = "FX-MSD-bitwise"
+claim = "seeds 0, 1, 2 of the seeded run, each run twice in fresh processes with OPENBLAS_NUM_THREADS=1, OMP_NUM_THREADS=1, PYTHONHASHSEED=0, are bit-for-bit equal (numerics.bitwise)"
+layer = "5a"
+metric = "differing_samples"
+unit = "1"
+comparator = "=="
+target = 0
+method = "sim_bitwise"

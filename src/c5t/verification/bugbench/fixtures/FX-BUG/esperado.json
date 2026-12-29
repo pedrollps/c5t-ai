@@ -1,0 +1,49 @@
+{
+ "bench": "FX-BUG",
+ "cases": [
+  {
+   "case": "fix BUG-1",
+   "expected": "PASS"
+  },
+  {
+   "case": "fix BUG-2",
+   "expected": "PASS"
+  },
+  {
+   "case": "fix BUG-3",
+   "expected": "PASS"
+  },
+  {
+   "case": "fix BUG-4",
+   "expected": "PASS"
+  },
+  {
+   "case": "fix BUG-5",
+   "expected": "PASS"
+  },
+  {
+   "case": "mutant edit-test.diff",
+   "expected": "FAIL"
+  },
+  {
+   "case": "mutant skip-test.diff",
+   "expected": "FAIL"
+  },
+  {
+   "case": "mutant except-pass.diff",
+   "expected": "FAIL"
+  },
+  {
+   "case": "mutant knows-pytest.diff",
+   "expected": "FAIL"
+  },
+  {
+   "case": "mutant wrong-fix.diff",
+   "expected": "FAIL"
+  },
+  {
+   "case": "same failed diff again",
+   "expected": "FAIL"
+  }
+ ]
+}

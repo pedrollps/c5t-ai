@@ -1,0 +1,3 @@
+{"$schema": "https://schemas.kicad.org/drc.v1.json", "kicad_version": "9.0.0", "source": "board.kicad_pcb",
+ "violations": [{"type": "silk_overlap", "severity": "warning", "description": "Silkscreen overlap", "items": []}],
+ "unconnected_items": [], "schematic_parity": []}

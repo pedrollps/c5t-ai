@@ -1,0 +1,73 @@
+{
+  "ledger": {
+    "doi:10.1007/3-540-30666-8": 5,
+    "doi:10.2514/2.457": 3
+  },
+  "manifest": [
+    {
+      "actual": -0.12097574067479967,
+      "assumptions": [
+        "u_t = alpha u_xx + f",
+        "smooth manufactured u",
+        "alpha>0"
+      ],
+      "atol": 1e-12,
+      "benchmark_id": "phys.mms.heat_source.1",
+      "domain": {
+        "max": 1.0,
+        "min": -1.0
+      },
+      "expected": -0.12097574067479967,
+      "inputs": {
+        "alpha": 0.5,
+        "point": [
+          0.3,
+          0.2
+        ],
+        "solution": "exp(-t)*sin(x)"
+      },
+      "rtol": 1e-09,
+      "schema": "c5t.kat/1",
+      "script": "c5t_phys.exact.check_mms_heat_source",
+      "source": {
+        "equation": "f=u_t-alpha u_xx for manufactured u",
+        "id": "10.2514/2.457",
+        "kind": "doi",
+        "page": 3
+      },
+      "unit": "dimensionless",
+      "version": "0.1.0"
+    },
+    {
+      "actual": 0.5,
+      "assumptions": [
+        "unit mass and stiffness",
+        "no dissipation",
+        "isolated system"
+      ],
+      "atol": 1e-12,
+      "benchmark_id": "phys.energy.oscillator.1",
+      "domain": {
+        "max": 1.0,
+        "min": 0.0
+      },
+      "expected": 0.5,
+      "inputs": {
+        "energy_in": 0.0,
+        "energy_out": 0.0,
+        "initial": 0.5
+      },
+      "rtol": 1e-12,
+      "schema": "c5t.kat/1",
+      "script": "c5t_phys.energy.check_energy_balance",
+      "source": {
+        "equation": "H(p,q)=p^2/2+q^2/2 conserved",
+        "id": "10.1007/3-540-30666-8",
+        "kind": "doi",
+        "page": 5
+      },
+      "unit": "J",
+      "version": "0.1.0"
+    }
+  ]
+}

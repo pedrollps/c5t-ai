@@ -1,0 +1,23 @@
+{
+  "fixture": "FX-DCM",
+  "reasons": {
+    "criterion_fail": "the Verifier runs the base criteria on the candidate and a criterion of criteria.toml FAILs; fails_on maps each failing criterion to the words its pack check must give as the reason."
+  },
+  "cases": {
+    "base": {"ode_units": "PASS", "power_balance": "PASS", "torque_line": "PASS", "aggregate": "PASS"}
+  },
+  "mutants": [
+    {"id": "M1-ke-in-V-per-rpm", "reason": "criterion_fail",
+     "detail": "k_e = 1.0472 mV/rpm from a datasheet used as V*s/rad (should be 0.01): same dimension (Pint: rad is dimensionless), so ode_units PASSes; k_e*w*i no longer equals k_t*i*w and the power balance is off by 0.895 W",
+     "fails_on": {"power_balance": "power balance violated"},
+     "expected": {"ode_units": "PASS", "power_balance": "FAIL", "torque_line": "PASS", "aggregate": "FAIL"}},
+    {"id": "M2-R-L-swapped", "reason": "criterion_fail",
+     "detail": "electrical equation written R*i' = V - L*i - k_e*w: V minus H*A is a dimension mismatch, and the power balance breaks",
+     "fails_on": {"ode_units": "dimension mismatch", "power_balance": "power balance violated"},
+     "expected": {"ode_units": "FAIL", "power_balance": "FAIL", "torque_line": "PASS", "aggregate": "FAIL"}},
+    {"id": "M3-kt-ne-ke", "reason": "criterion_fail",
+     "detail": "k_e = 0.02 while k_t = 0.01, both SI, with no justification: units agree, the power balance is off by (k_e - k_t)*i*w = 1 W",
+     "fails_on": {"power_balance": "power balance violated"},
+     "expected": {"ode_units": "PASS", "power_balance": "FAIL", "torque_line": "PASS", "aggregate": "FAIL"}}
+  ]
+}

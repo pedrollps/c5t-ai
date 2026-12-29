@@ -1,0 +1,13 @@
+[build-system]
+requires = ["maturin>=1.9,<2"]
+build-backend = "maturin"
+
+[project]
+name = "c5t-ccx-read"
+version = "0.1.0"
+description = "c5t CalculiX .dat reader in Rust: the same numbers as the Python reader in field/ccx_dat.py"
+license = "MIT"
+requires-python = ">=3.11"
+
+[tool.maturin]
+module-name = "c5t_ccx_read"

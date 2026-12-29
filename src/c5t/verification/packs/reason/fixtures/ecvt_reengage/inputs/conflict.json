@@ -1,0 +1,6 @@
+{
+  "requirements": "../requirements.toml",
+  "requirements_sha256": "sha256:78bb8f5b5b9310fa14350e9beb307510d7507d2c701a0f3adc8f676323b27509",
+  "bound": {"var": "t_engage", "relax": ["R-RE1"], "sense": "min"},
+  "reference": "practice requirements in requirements.toml (invented numbers)"
+}

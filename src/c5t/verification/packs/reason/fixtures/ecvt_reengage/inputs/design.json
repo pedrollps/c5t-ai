@@ -1,0 +1,6 @@
+{
+  "requirements": "../requirements-fixed.toml",
+  "requirements_sha256": "sha256:0e368717a22ebdd2c3cd73fbb4b6fd1dd013e0b197cdcf353a8af41b0387c7b1",
+  "design": "../design.toml",
+  "reference": "practice requirements in requirements-fixed.toml (invented numbers)"
+}

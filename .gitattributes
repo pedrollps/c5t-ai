@@ -1,0 +1,3 @@
+# Same bytes on Windows and Pop: c5t checks many files by sha256,
+# so Git never converts line endings here, whatever core.autocrlf says.
+* -text

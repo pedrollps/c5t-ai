@@ -1,0 +1,17 @@
+{
+  "evidence": {
+    "argmax_pair": [
+      0,
+      1
+    ],
+    "declared_bound": 2.0,
+    "estimate": 2.0,
+    "estimate_is_lower_bound": true,
+    "n": 3,
+    "pairs_compared": 3
+  },
+  "reason": null,
+  "status": "PASS",
+  "unit": "1",
+  "value": 2.0
+}

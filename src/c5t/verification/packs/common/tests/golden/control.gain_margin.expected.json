@@ -1,0 +1,59 @@
+{
+  "evidence": {
+    "closed_loop_poles": [
+      [
+        -2.2599210498948645,
+        0.0
+      ],
+      [
+        -0.3700394750525635,
+        -1.091123635971721
+      ],
+      [
+        -0.3700394750525635,
+        1.091123635971721
+      ]
+    ],
+    "closed_loop_stable": true,
+    "comparison": "gain_margin_db >= required_db",
+    "denominator": [
+      1.0,
+      3.0,
+      3.0,
+      1.0
+    ],
+    "denominator_degree": 3,
+    "denominator_length": 4,
+    "domain": "continuous",
+    "dt": 0.0,
+    "gain_margin_db": 12.041199826559252,
+    "gain_margin_ratio": 4.000000000000002,
+    "imag_tolerance": {
+      "abs": 1e-12
+    },
+    "infinite_gain_margin": false,
+    "margins": {
+      "gain_crossover_frequency": 1.7320508075688776,
+      "gain_linear": 4.000000000000002,
+      "phase_crossover_frequency": 0.7664209365408796,
+      "phase_deg": 67.59806636719094
+    },
+    "numerator": [
+      2.0
+    ],
+    "numerator_degree": 0,
+    "numerator_length": 1,
+    "required_db": 10.0,
+    "stability_criterion": "Re(p) < 0 for every closed-loop pole p of feedback(L, 1)",
+    "stability_tolerance": {
+      "abs": 1e-09
+    },
+    "tolerance": {
+      "abs": 1e-09
+    }
+  },
+  "reason": null,
+  "status": "PASS",
+  "unit": "dB",
+  "value": 12.041199826559252
+}

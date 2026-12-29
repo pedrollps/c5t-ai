@@ -1,0 +1,9 @@
+# Made by c5t.verification.packs.writing.human.vale_rules from human/lexicon.toml. Do not edit by hand.
+extends: existence
+message: 'A list in prose; write it as sentences.'
+level: error
+ignorecase: true
+nonword: true
+scope: raw
+tokens:
+  - '(?m)^\s*(?:[-*+]|\d+\.)\s+\S'

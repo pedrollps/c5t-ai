@@ -1,0 +1,48 @@
+{
+  "allow_numeric": false,
+  "atol": 1e-12,
+  "expected_expr": "a*m",
+  "n_points": 5,
+  "rtol": 1e-09,
+  "seed": 7,
+  "spec": {
+    "expr": "m*a",
+    "schema": "c5t.equation/2",
+    "source": {
+      "latex_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "ledger_id": "eq-1",
+      "spec_srepr_sha256": "9e1f135b2a3fe5296ac1f2beb0208a6c18065d71ee85150ba510a559bd7c3495"
+    },
+    "symbols": {
+      "F": {
+        "assumptions": [
+          "real"
+        ],
+        "domain": [
+          -10.0,
+          10.0
+        ]
+      },
+      "a": {
+        "assumptions": [
+          "real"
+        ],
+        "domain": [
+          -1.0,
+          1.0
+        ]
+      },
+      "m": {
+        "assumptions": [
+          "real",
+          "positive"
+        ],
+        "domain": [
+          0.5,
+          2.0
+        ]
+      }
+    },
+    "target": "F"
+  }
+}

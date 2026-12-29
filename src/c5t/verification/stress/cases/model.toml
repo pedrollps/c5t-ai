@@ -1,0 +1,111 @@
+# Stress cases for the model pack, written by stress/tools/make_cases.py.
+
+[[case]]
+id = "model.reference.ke-rpm"
+stage = "mutant"
+tool = "model"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.model.cli:main", "model.reference", "--input", "{input}"]
+expect = ["FAIL"]
+pythonpath = ["model/src"]
+input = { "path" = "python", "solver" = { "t_end" = 5, "n_points" = 2001, "rtol" = 1e-09, "atol" = 1e-11 }, "output" = "w", "reference" = { "name" = "dcm_step", "abs_tol" = 1e-06, "rel_tol" = 1e-06, "params" = { "R" = [1, "ohm"], "L" = [0.5, "H"], "k_e" = [0.0105, "V/rpm"], "k_t" = [0.10026761414789406, "N*m/A"], "J" = [0.01, "kg*m^2"], "b" = [0.1, "N*m*s/rad"], "V" = [12, "V"], "tau_load" = [0, "N*m"] } }, "model" = "dcm_ke_rpm" }
+
+[[case]]
+id = "model.units.ke-rpm"
+stage = "mutant"
+tool = "model"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.model.cli:main", "model.units", "--input", "{input}"]
+expect = ["FAIL"]
+pythonpath = ["model/src"]
+input = { "solver" = { "t_end" = 5, "n_points" = 2001, "rtol" = 1e-09, "atol" = 1e-11 }, "locked" = { "R" = [1, "ohm"], "L" = [0.5, "H"], "k_e" = [0.0105, "V/rpm"], "k_t" = [0.10026761414789406, "N*m/A"], "J" = [0.01, "kg*m^2"], "b" = [0.1, "N*m*s/rad"], "V" = [12, "V"], "tau_load" = [0, "N*m"] }, "model" = "dcm_ke_rpm" }
+reason_has = "k_e"
+
+[[case]]
+id = "model.energy.kt-ke"
+stage = "mutant"
+tool = "model"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.model.cli:main", "model.energy_balance", "--input", "{input}"]
+expect = ["FAIL"]
+pythonpath = ["model/src"]
+input = { "solver" = { "t_end" = 5, "n_points" = 2001, "rtol" = 1e-09, "atol" = 1e-11 }, "terms" = { "in" = ["p_in"], "out" = ["p_r", "p_b", "p_load"], "stored" = ["e_store"] }, "model" = "dcm_kt_ke", "rel_tol" = 0.0001 }
+reason_has = "does not balance"
+
+[[case]]
+id = "model.reference.none"
+stage = "known_bad"
+tool = "model"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.model.cli:main", "model.reference", "--input", "{input}"]
+expect = ["INDETERMINATE"]
+pythonpath = ["model/src"]
+input = { "model" = "dcm", "solver" = { "t_end" = 5, "n_points" = 2001, "rtol" = 1e-09, "atol" = 1e-11 }, "output" = "w" }
+
+[[case]]
+id = "model.energy.no-tolerance"
+stage = "known_bad"
+tool = "model"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.model.cli:main", "model.energy_balance", "--input", "{input}"]
+expect = ["INDETERMINATE"]
+pythonpath = ["model/src"]
+input = { "solver" = { "t_end" = 5, "n_points" = 2001, "rtol" = 1e-09, "atol" = 1e-11 }, "terms" = { "in" = ["p_in"], "out" = ["p_r", "p_b", "p_load"], "stored" = ["e_store"] }, "model" = "dcm" }
+
+[[case]]
+id = "model.requirements.draft-only"
+stage = "known_bad"
+tool = "model"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.model.cli:main", "model.requirements", "--input", "{input}"]
+expect = ["INDETERMINATE"]
+pythonpath = ["model/src"]
+input = { "solver" = { "t_end" = 5, "n_points" = 2001, "rtol" = 1e-09, "atol" = 1e-11 }, "model" = "dcm", "requirements" = [{ "name" = "current_limit", "output" = "i", "op" = "<=", "bound" = 11.5, "state" = "DRAFT" }] }
+needs = ["module:rtamt"]
+
+[[case]]
+id = "model.requirements.ke-rpm"
+stage = "mutant"
+tool = "model"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.model.cli:main", "model.requirements", "--input", "{input}"]
+expect = ["FAIL"]
+pythonpath = ["model/src"]
+input = { "solver" = { "t_end" = 5, "n_points" = 2001, "rtol" = 1e-09, "atol" = 1e-11 }, "model" = "dcm_ke_rpm", "requirements" = [{ "name" = "current_limit", "output" = "i", "op" = "<=", "bound" = 11.5, "state" = "LOCKED" }] }
+needs = ["module:rtamt"]
+
+[[case]]
+id = "model.units.hide-pint"
+stage = "plumbing"
+tool = "model"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.model.cli:main", "model.units", "--input", "{input}"]
+expect = ["SKIPPED"]
+pythonpath = ["model/src"]
+input = { "solver" = { "t_end" = 5, "n_points" = 2001, "rtol" = 1e-09, "atol" = 1e-11 }, "locked" = { "R" = [1, "ohm"], "L" = [0.5, "H"], "k_e" = [0.0105, "V/rpm"], "k_t" = [0.10026761414789406, "N*m/A"], "J" = [0.01, "kg*m^2"], "b" = [0.1, "N*m*s/rad"], "V" = [12, "V"], "tau_load" = [0, "N*m"] }, "model" = "dcm", "optional" = true }
+fault = "hide_module"
+fault_target = "pint"
+
+[[case]]
+id = "model.requirements.hide-rtamt"
+stage = "plumbing"
+tool = "model"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.model.cli:main", "model.requirements", "--input", "{input}"]
+expect = ["FAIL", "SKIPPED"]
+pythonpath = ["model/src"]
+input = { "solver" = { "t_end" = 5, "n_points" = 2001, "rtol" = 1e-09, "atol" = 1e-11 }, "model" = "dcm", "requirements" = [{ "name" = "current_limit", "output" = "i", "op" = "<=", "bound" = 11.5, "state" = "LOCKED" }] }
+fault = "hide_module"
+fault_target = "rtamt"
+
+[[case]]
+id = "model.reference.dcm"
+stage = "repeat"
+tool = "model"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.model.cli:main", "model.reference", "--input", "{input}"]
+expect = ["PASS"]
+pythonpath = ["model/src"]
+input = { "path" = "python", "solver" = { "t_end" = 5, "n_points" = 2001, "rtol" = 1e-09, "atol" = 1e-11 }, "output" = "w", "reference" = { "name" = "dcm_step", "abs_tol" = 1e-06, "rel_tol" = 1e-06, "params" = { "R" = [1, "ohm"], "L" = [0.5, "H"], "k_e" = [0.0105, "V/rpm"], "k_t" = [0.10026761414789406, "N*m/A"], "J" = [0.01, "kg*m^2"], "b" = [0.1, "N*m*s/rad"], "V" = [12, "V"], "tau_load" = [0, "N*m"] } }, "model" = "dcm" }
+repeat = 2
+
+[[case]]
+id = "model.energy.dcm"
+stage = "repeat"
+tool = "model"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.model.cli:main", "model.energy_balance", "--input", "{input}"]
+expect = ["PASS"]
+pythonpath = ["model/src"]
+input = { "solver" = { "t_end" = 5, "n_points" = 2001, "rtol" = 1e-09, "atol" = 1e-11 }, "terms" = { "in" = ["p_in"], "out" = ["p_r", "p_b", "p_load"], "stored" = ["e_store"] }, "model" = "dcm", "rel_tol" = 0.0001 }
+repeat = 2
+

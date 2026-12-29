@@ -1,0 +1,17 @@
+{
+  "adr": "ADR-0037",
+  "branch": "h1b-d1",
+  "kind": "fix",
+  "intent_id": "CI-0bd2ef4cd6a7",
+  "reason": "D1 muda o contrato do juiz (conftest vira superf\u00edcie do juiz/INDETERMINATE; _base_probe_source sem c5t vira BaseProbeMissing); os testes existentes listados codificam esse novo contrato.",
+  "approved_by": [
+    "Owner",
+    "Agent"
+  ],
+  "allowed_paths": {
+    "tests/test_h1a_judge.py": "673aa8021bf77f17836d2d3926f590345ded10d3c458de8c7479f19853510ea9",
+    "tests/test_intent.py": "5063426b1b12a32ee886ae88efcc55383c8265f688f90cca3172dbff64d4e47e",
+    "tests/test_h1a2_judge.py": "d4b41d63ce3811f9d0b8c8a42c9e7c215e78f1189b26e71de82182d13a624336"
+  },
+  "status": "consumed"
+}

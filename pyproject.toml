@@ -1,0 +1,249 @@
+[project]
+name = "c5t"
+version = "0.1.0"
+description = "c5t: an agent harness for physical engineering, where an independent judge checks every claim"
+requires-python = ">=3.12"
+dependencies = ["jsonschema>=4.26,<5"]
+
+[project.optional-dependencies]
+book = ["pypdfium2>=5"]
+codemode = ["mcp>=2.0"]
+control = ["control>=0.10", "cvxpy==1.9.4", "filterpy>=1.4.5", "numpy", "pint>=0.23", "scipy>=1.11", "z3-solver==5.4.2.0"]
+core-pdf = ["pypdfium2>=5"]
+core-rerun = ["rerun-sdk>=0.24"]
+data = ["canopen>=2.3", "cantools>=40", "numpy>=2.0", "pandas>=2.2", "pandera>=0.24", "pint>=0.24", "python-can>=4.4"]
+ecvt-units = ["Pint>=0.24"]
+field-fem = ["numpy>=2", "scikit-fem>=12,<13", "scipy>=1.14"]
+gateway = ["httpx>=0.29,<1", "starlette>=1.11,<2", "uvicorn>=0.58,<1"]
+lean-leaninteract = ["lean-interact>=0.11.6"]
+model = ["numpy>=2.0", "scipy>=1.13"]
+model-fmu = ["fmpy>=0.3.20"]
+model-modelica = ["OMPython>=4.1,<5"]
+model-stl = ["rtamt>=0.3.5; python_version < '3.13'"]
+model-units = ["pint>=0.24"]
+notebooks = ["marimo>=0.20", "matplotlib"]
+optimization = ["cma>=4.0,<5", "numpy>=2.0", "SALib>=1.5,<2", "scipy>=1.13"]
+oracle = ["httpx>=0.27"]
+reason-reason = ["clipspy>=1.0", "z3-solver>=4.13"]
+search = ["defusedxml>=0.7.1", "arxiv>=4.1,<5", "habanero>=2.9,<3", "pyalex>=0.21,<1", "semanticscholar>=0.12,<1"]
+sense-sense = ["pint>=0.24"]
+workerbench = ["inspect-ai>=0.3.150"]
+writing-human = ["dslop==0.2.2", "textstat==0.7.13"]
+dev = ["distlib>=0.4", "httpx2>=2.13,<3", "import-linter>=2.18", "jsonschema>=4.26,<5", "lizard>=1.26", "pytest-cov>=7", "pytest-xdist>=3.9", "pytest>=8", "ruff>=0.17", "vulture>=2.16"]
+
+common = ["pint>=0.23"]
+paper = ["defusedxml>=0.7.1", "latex2sympy2>=1.9.1", "matplotlib>=3.11", "numpy>=2", "pillow>=12", "pint>=0.26", "pypdfium2>=5.15", "sympy>=1.14.0"]
+phys = ["pint>=0.24", "sympy>=1.14.0"]
+[project.scripts]
+"c5t-book" = "c5t.search.book.cli:main"
+"c5t-bugbench" = "c5t.verification.bugbench.cli:main"
+"c5t-check" = "c5t.verification.checkrun.cli:main"
+"c5t-circuit-check" = "c5t.verification.packs.circuit.cli:main"
+"c5t-codemode-server" = "c5t.execution.codemode.server:main"
+"c5t-control-check" = "c5t.verification.packs.control.options.cli:main"
+"c5t-core" = "c5t.core.cli:main"
+"c5t-data-check" = "c5t.verification.packs.data.cli:main"
+"c5t-decisions" = "c5t.decisions.meeting.cli:main"
+"c5t-ecvt-check" = "c5t.verification.packs.ecvt.cli:main"
+"c5t-field-check" = "c5t.verification.packs.field.cli:main"
+"c5t-firmware-check" = "c5t.verification.packs.firmware.cli:main"
+"c5t-flows" = "c5t.flows.cli:main"
+"c5t-gateway" = "c5t.execution.gateway.cli:main"
+"c5t-graph" = "c5t.memory.store.graph_cli:main"
+"c5t-harness" = "c5t.execution.harness.cli:main"
+"c5t-hook-shim" = "c5t.execution.harness.hook_shim:main"
+"c5t-index" = "c5t.search.index.cli:main"
+"c5t-lean-check" = "c5t.verification.packs.lean.cli:check_main"
+"c5t-lean-locks" = "c5t.verification.packs.lean.cli:locks_main"
+"c5t-lean-propose" = "c5t.verification.packs.lean.propose_cli:main"
+"c5t-map" = "c5t.verification.gate.map.cli:main"
+"c5t-memory" = "c5t.memory.store.cli:main"
+"c5t-model-check" = "c5t.verification.packs.model.cli:main"
+"c5t-notebooks" = "c5t.visuals.notebooks.cli:main"
+"c5t-offload" = "c5t.execution.offload.cli:main"
+"c5t-optimization-check" = "c5t.verification.packs.optimization.cli:main"
+"c5t-oracle" = "c5t.execution.oracle.cli:main"
+"c5t-paging" = "c5t.memory.paging.cli:main"
+"c5t-pop" = "c5t.execution.pop.cli:main"
+"c5t-reason-check" = "c5t.verification.packs.reason.cli:main"
+"c5t-sched" = "c5t.execution.scheduler.cli:main"
+"c5t-search" = "c5t.search.sources.cli:main"
+"c5t-sense-check" = "c5t.verification.packs.sense.cli:main"
+"c5t-session" = "c5t.memory.store.session_cli:main"
+"c5t-stress" = "c5t.verification.stress.cli:main"
+"c5t-trace" = "c5t.visuals.trace.cli:main"
+"c5t-workerbench" = "c5t.verification.workerbench.cli:main"
+"c5t-writing" = "c5t.verification.packs.writing.cli:main"
+"c5t-writing-check" = "c5t.verification.packs.writing.cli:check_main"
+"c5t-writing-human" = "c5t.verification.packs.writing.human.cli:main"
+
+"c5t-paper" = "c5t.verification.packs.paper.cli:main"
+"c5t-candidates" = "c5t.search.candidates.cli:main"
+"c5t" = "c5t.verification.loop.cli:main"
+"c5t-loop" = "c5t.verification.loop.cli:main"
+
+[project.entry-points."c5t.checks"]
+"control.cbf" = "c5t.verification.packs.control:check_cbf"
+"control.gain_margin" = "c5t.verification.packs.control:check_gain_margin"
+"control.interlock" = "c5t.verification.packs.control:check_interlock"
+"control.kalman_parity" = "c5t.verification.packs.control:check_kalman_parity"
+"control.lyapunov_discrete" = "c5t.verification.packs.control:check_lyapunov_discrete"
+"control.lyapunov_lmi" = "c5t.verification.packs.control:check_lyapunov_lmi"
+"control.phase_margin" = "c5t.verification.packs.control:check_phase_margin"
+"control.rank" = "c5t.verification.packs.control:check_rank"
+"control.stl" = "c5t.verification.packs.control:check_stl"
+"energy.balance" = "c5t.verification.packs.phys:check_energy_balance"
+"energy.power_balance" = "c5t.verification.packs.phys:check_power_balance"
+"equations.equivalent" = "c5t.verification.packs.phys:check_equation_equivalent"
+"equations.limits" = "c5t.verification.packs.phys:check_limits"
+"equations.spec" = "c5t.verification.packs.phys:check_equation_spec"
+"equations.two_derivations" = "c5t.verification.packs.phys:check_two_derivations"
+"exact.arithmetic" = "c5t.verification.packs.phys:check_arithmetic"
+"exact.heat_mode" = "c5t.verification.packs.phys:check_heat_mode"
+"exact.mms_heat_source" = "c5t.verification.packs.phys:check_mms_heat_source"
+"exact.msd" = "c5t.verification.packs.phys:check_msd_response"
+"exact.rc" = "c5t.verification.packs.phys:check_rc_response"
+"kat.phys" = "c5t.verification.packs.phys:check_kat_manifest"
+"numerics.bitwise" = "c5t.verification.packs.phys:check_bitwise"
+"numerics.convergence" = "c5t.verification.packs.phys:check_convergence"
+"numerics.lipschitz" = "c5t.verification.packs.phys:check_lipschitz"
+"numerics.well_posed" = "c5t.verification.packs.phys:check_well_posed"
+"provenance.origin" = "c5t.verification.packs.phys:check_origin"
+"units.dimensions" = "c5t.verification.packs.phys:check_dimensions"
+"data.hash" = "c5t.verification.packs.entrypoints:data_hash"
+"data.limits" = "c5t.verification.packs.entrypoints:data_limits"
+"data.residual" = "c5t.verification.packs.entrypoints:data_residual"
+"data.schema" = "c5t.verification.packs.entrypoints:data_schema"
+"firmware.back_to_back" = "c5t.verification.packs.entrypoints:firmware_back_to_back"
+"firmware.board" = "c5t.verification.packs.entrypoints:firmware_board"
+"firmware.renode" = "c5t.verification.packs.entrypoints:firmware_renode"
+"model.paths_agree" = "c5t.verification.packs.entrypoints:model_paths_agree"
+"model.reference" = "c5t.verification.packs.entrypoints:model_reference"
+"optimization.cma" = "c5t.verification.packs.entrypoints:optimization_cma"
+"optimization.morris" = "c5t.verification.packs.entrypoints:optimization_morris"
+
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/c5t"]
+
+[tool.pytest.ini_options]
+testpaths = ["src", "tests"]
+norecursedirs = ["fixtures", "target", ".git", "*.egg-info"]
+markers = ["lean: needs the real Lean toolchain and Mathlib (skipped without them)", "network: talks to the real APIs; skipped unless --run-network is given"]
+filterwarnings = ["error::DeprecationWarning:c5t.*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["**/fixtures/**"]  # practice data, checked as data, not as our code
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "C90", "SIM", "RUF"]
+# rules some pieces name in their noqa comments but the one repo does not turn on
+external = ["BLE001", "PLC0415", "PLW0603", "PLW1509", "S404"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S101"]
+"**/vulture_whitelist.py" = ["B018", "F821"]
+"src/c5t/core/tests/**" = ["S101", "S603"]
+"src/c5t/core/tools/vulture_whitelist.py" = ["B018", "F821"]
+"src/c5t/decisions/meeting/tests/**" = ["S101"]
+"src/c5t/decisions/meeting/tools/vulture_whitelist.py" = ["B018", "F821"]
+"src/c5t/execution/codemode/tests/**" = ["S101", "S603"]
+"src/c5t/execution/codemode/tools/vulture_whitelist.py" = ["B018", "F821"]
+"src/c5t/execution/gateway/tests/**" = ["S101", "S603"]
+"src/c5t/execution/gateway/tools/vulture_whitelist.py" = ["B018", "F821"]
+"src/c5t/execution/harness/tests/**" = ["S101", "S603"]
+"src/c5t/execution/harness/tools/vulture_whitelist.py" = ["B018", "F821"]
+"src/c5t/execution/offload/tests/**" = ["S101", "S603"]
+"src/c5t/execution/offload/tools/vulture_whitelist.py" = ["B018", "F821"]
+"src/c5t/execution/oracle/tests/**" = ["S101", "S603"]
+"src/c5t/execution/oracle/tools/vulture_whitelist.py" = ["B018", "F821"]
+"src/c5t/execution/pop/limits.py" = ["S603", "S607"]
+"src/c5t/execution/pop/sandbox.py" = ["S108", "S603"]
+"src/c5t/execution/pop/tests/**" = ["S603", "S606", "S607"]
+"src/c5t/execution/pop/tools/vulture_whitelist.py" = ["B018"]
+"src/c5t/execution/scheduler/tests/**" = ["S101"]
+"src/c5t/flows/tests/**" = ["S101", "S603"]
+"src/c5t/flows/tools/vulture_whitelist.py" = ["B018", "F821"]
+"src/c5t/memory/paging/tests/**" = ["S101"]
+"src/c5t/memory/store/tests/**" = ["S101"]
+"src/c5t/memory/store/tools/vulture_whitelist.py" = ["B018", "F821"]
+"src/c5t/memory/store/tools/workflow_source.py" = ["E401", "E501", "S311"]
+"src/c5t/search/book/tests/**" = ["S101", "S603", "S607"]
+"src/c5t/search/book/tools/vulture_whitelist.py" = ["B018", "F821"]
+"src/c5t/search/index/tests/**" = ["S101", "S603", "S607"]
+"src/c5t/search/index/tools/vulture_whitelist.py" = ["B018", "F821"]
+"src/c5t/search/sources/tests/**" = ["S101"]
+"src/c5t/search/sources/tools/vulture_whitelist.py" = ["B018", "F821"]
+"src/c5t/verification/bugbench/tests/**" = ["S101", "S603"]
+"src/c5t/verification/checkrun/tests/**" = ["S101", "S603"]
+"src/c5t/verification/gate/map/tests/**" = ["S101", "S603"]
+"src/c5t/verification/gate/map/tools/vulture_whitelist.py" = ["B018", "F821"]
+"src/c5t/verification/packs/circuit/tools/vulture_whitelist.py" = ["B018"]
+"src/c5t/verification/packs/control/options/tools/vulture_whitelist.py" = ["B018"]
+"src/c5t/verification/packs/data/tests/**" = ["S101"]
+"src/c5t/verification/packs/data/tools/vulture_whitelist.py" = ["B018", "F821"]
+"src/c5t/verification/packs/ecvt/tools/vulture_whitelist.py" = ["B018"]
+"src/c5t/verification/packs/field/tests/**" = ["S101", "S603"]
+"src/c5t/verification/packs/field/tools/vulture_whitelist.py" = ["B018", "F821"]
+"src/c5t/verification/packs/firmware/build.py" = ["S603"]
+"src/c5t/verification/packs/firmware/misra.py" = ["S603"]
+"src/c5t/verification/packs/firmware/renode_run.py" = ["S603"]
+"src/c5t/verification/packs/firmware/tools/vulture_whitelist.py" = ["B018"]
+"src/c5t/verification/packs/firmware/unit_tests.py" = ["S603"]
+"src/c5t/verification/packs/lean/result.py" = ["S105"]
+"src/c5t/verification/packs/lean/tests/**" = ["B005", "RUF001", "S101", "S603"]
+"src/c5t/verification/packs/lean/tools/vulture_whitelist.py" = ["B018", "F821"]
+"src/c5t/verification/packs/model/tools/vulture_whitelist.py" = ["B018"]
+"src/c5t/verification/packs/optimization/tests/**" = ["S603"]
+"src/c5t/verification/packs/optimization/tools/vulture_whitelist.py" = ["B018"]
+"src/c5t/verification/packs/reason/tests/**" = ["S101"]
+"src/c5t/verification/packs/sense/tests/**" = ["S101", "S603"]
+"src/c5t/verification/packs/writing/tests/**" = ["S101"]
+"src/c5t/verification/packs/writing/tools/vulture_whitelist.py" = ["B018", "F821"]
+"src/c5t/verification/stress/loop.py" = ["S603"]
+"src/c5t/verification/stress/run.py" = ["S603"]
+"src/c5t/verification/stress/tests/**" = ["S101"]
+"src/c5t/verification/workerbench/tests/**" = ["S101", "S603", "S607"]
+"src/c5t/verification/workerbench/tools/vulture_whitelist.py" = ["B018", "F821"]
+"src/c5t/visuals/notebooks/pages/*.py" = ["B018"]
+"src/c5t/visuals/notebooks/tests/**" = ["S101", "S603"]
+"src/c5t/visuals/notebooks/tools/vulture_whitelist.py" = ["B018", "F821"]
+"src/c5t/visuals/trace/tests/**" = ["S101", "S603"]
+"src/c5t/visuals/trace/tools/vulture_whitelist.py" = ["B018", "F821"]
+
+[tool.coverage.run]
+branch = true
+source = ["c5t"]
+
+[tool.coverage.report]
+fail_under = 85
+show_missing = true
+
+[tool.uv]
+conflicts = [[{extra="model-stl"}, {extra="paper"}]]
+
+[dependency-groups]
+pc-dev = [
+    "dirty-equals>=0.11",
+    "pytest-testmon>=2.4.1",
+    "pyright>=1.1",
+    "complexipy>=9",
+    "coverage>=7",
+    "diff-cover>=9",
+    "pylint>=3",
+    "pre-commit>=3",
+    "pyyaml>=6",
+    "mutmut>=3; sys_platform != 'win32'",
+    "pytest-xdist>=3.6,<4",
+    "hypothesis>=6.100",
+    "pip-audit>=2.10.1",
+    "pymupdf>=2.2"
+]

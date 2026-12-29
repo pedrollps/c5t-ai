@@ -1,0 +1,9 @@
+{
+  "design": {"tau": 1.0, "dt": 0.01},
+  "reference": {"name": "FX-RC", "kind": "closed form, zero-order hold"},
+  "signals": ["step", "impulse", "sine", "noise", "saturation"],
+  "y0": 0,
+  "sanitize": "auto",
+  "timeout_s": 30,
+  "optional": false
+}

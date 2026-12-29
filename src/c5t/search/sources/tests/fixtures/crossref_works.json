@@ -1,0 +1,43 @@
+{
+  "status": "ok",
+  "message-type": "work-list",
+  "message-version": "1.0.0",
+  "message": {
+    "facets": {},
+    "total-results": 4,
+    "items-per-page": 4,
+    "query": {"start-index": 0, "search-terms": "pendulum period"},
+    "items": [
+      {
+        "DOI": "10.5555/PENDULUM.2024",
+        "type": "journal-article",
+        "title": ["Large-amplitude corrections to the period of a simple pendulum"],
+        "author": [
+          {"given": "Ana", "family": "Example", "sequence": "first", "affiliation": []},
+          {"given": "Bruno", "family": "Sample", "sequence": "additional", "affiliation": []}
+        ],
+        "container-title": ["Test Journal of Mechanics"],
+        "issued": {"date-parts": [[2024, 3]]}
+      },
+      {
+        "DOI": "10.5555/locked.source.1999",
+        "type": "book-chapter",
+        "title": ["The pendulum as a timekeeper"],
+        "author": [{"name": "Test Consortium", "sequence": "first", "affiliation": []}],
+        "container-title": ["Test Handbook of Clocks"],
+        "issued": {"date-parts": [[null]]},
+        "published-print": {"date-parts": [[1999, 5, 1]]}
+      },
+      {
+        "type": "journal-article",
+        "title": ["Record without a DOI is ignored"],
+        "issued": {"date-parts": [[2020]]}
+      },
+      {
+        "DOI": "10.5555/no.title",
+        "type": "journal-article",
+        "issued": {"date-parts": [[2020]]}
+      }
+    ]
+  }
+}

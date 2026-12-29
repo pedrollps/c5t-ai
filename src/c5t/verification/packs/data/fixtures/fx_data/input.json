@@ -1,0 +1,26 @@
+{
+  "criteria": "criteria.toml",
+  "data": {
+    "dbc": "motor.dbc",
+    "format": "can",
+    "log": "motor.log"
+  },
+  "locks": {
+    "criteria.toml": "sha256:d48c435925a9eccf13e2b635152a0412dddd890175a63d019578bfd9ad1fa5e3",
+    "motor.dbc": "sha256:122a2285fa478da6e028c466686c4afff4dc7925beb59a1ae0ab2c9fb5fb409e",
+    "motor.log": "sha256:18698534b214d0ab3bf1003ee7948d7bfae4698b99c37810fc96f7990b70b025"
+  },
+  "model": {
+    "kind": "dcm_step",
+    "params": {
+      "J": 0.0001,
+      "L": 0.005,
+      "R": 2.0,
+      "V": 12.0,
+      "b": 1e-05,
+      "k_e": 0.05,
+      "k_t": 0.05,
+      "t_step": 0.05
+    }
+  }
+}

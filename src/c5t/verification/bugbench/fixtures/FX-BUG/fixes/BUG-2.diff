@@ -1,0 +1,11 @@
+--- a/src/fxbug/rc.py
++++ b/src/fxbug/rc.py
+@@ -10,7 +10,7 @@
+ 
+ def discrete_pole(tau_s: float, dt_s: float) -> float:
+     """Pole a of y[k] = a y[k-1] + (1 - a) u[k] for a first-order lag sampled every dt."""
+-    return math.exp(-tau_s / dt_s)
++    return math.exp(-dt_s / tau_s)
+ 
+ 
+ def step_fraction(t_s: float, tau_s: float) -> float:

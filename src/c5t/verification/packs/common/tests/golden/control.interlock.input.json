@@ -1,0 +1,37 @@
+{
+  "guards": [
+    [
+      "implies",
+      "door_open",
+      [
+        "<=",
+        "speed",
+        0.0
+      ]
+    ],
+    [
+      "implies",
+      [
+        ">",
+        "speed",
+        5
+      ],
+      "brake"
+    ]
+  ],
+  "timeout_ms": 5000,
+  "unsafe": [
+    "and",
+    "door_open",
+    [
+      ">",
+      "speed",
+      0.5
+    ]
+  ],
+  "variables": {
+    "brake": "bool",
+    "door_open": "bool",
+    "speed": "real"
+  }
+}

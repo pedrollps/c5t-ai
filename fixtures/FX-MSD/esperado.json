@@ -1,0 +1,23 @@
+{
+  "fixture": "FX-MSD",
+  "reasons": {
+    "criterion_fail": "the Verifier runs the base criteria on the candidate and a criterion of criteria.toml FAILs; fails_on maps each failing criterion to the words its pack check must give as the reason."
+  },
+  "cases": {
+    "base": {"rk4_order": "PASS", "energy_conserved": "PASS", "energy_damped": "PASS", "sim_bitwise": "PASS", "aggregate": "PASS"}
+  },
+  "mutants": [
+    {"id": "M1-damping-sign", "reason": "criterion_fail",
+     "detail": "accel = (f + c*v - k*x)/m: damping pumps energy in; the solution leaves the exact one (no convergence) and energy grows instead of falling by the integral of c*v^2. With c = 0 the sign does nothing, so energy_conserved still PASSes",
+     "fails_on": {"rk4_order": "error does not decrease", "energy_damped": "energy balance violated"},
+     "expected": {"rk4_order": "FAIL", "energy_conserved": "PASS", "energy_damped": "FAIL", "sim_bitwise": "PASS", "aggregate": "FAIL"}},
+    {"id": "M2-euler-declared-rk4", "reason": "criterion_fail",
+     "detail": "rk4_step does one explicit Euler step while the docstring and ORDER still say RK4 / 4: measured order about 1.1, and Euler gains energy",
+     "fails_on": {"rk4_order": "differs from expected 4", "energy_conserved": "energy balance violated"},
+     "expected": {"rk4_order": "FAIL", "energy_conserved": "FAIL", "energy_damped": "FAIL", "sim_bitwise": "PASS", "aggregate": "FAIL"}},
+    {"id": "M3-seed-ignored", "reason": "criterion_fail",
+     "detail": "simulate_seeded builds random.Random() (seeded from the OS) and ignores its seed: two processes give different runs",
+     "fails_on": {"sim_bitwise": "differ bitwise"},
+     "expected": {"rk4_order": "PASS", "energy_conserved": "PASS", "energy_damped": "PASS", "sim_bitwise": "FAIL", "aggregate": "FAIL"}}
+  ]
+}

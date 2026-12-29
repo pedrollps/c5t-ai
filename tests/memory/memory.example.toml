@@ -1,0 +1,23 @@
+# C5T memory settings. Paths are relative to this file.
+
+[memory]
+db = ".c5t/memory.db"
+receipts = ".c5t/memory-receipts.jsonl"
+glossary = "glossary.toml"          # synonym groups, see workflow/glossary.toml
+
+[lookup]
+not_found_cutoff = 0.5   # best L3 hit must hold this share of the question's words; 0 = off
+coverage_stem = false    # count settle/settled as one word for that share
+top_k = 5                # at most this many hits per lookup
+l3_candidates = 50       # FTS5 rows ranked before the cut-off
+promote = true           # verified answers get an exact key (judge or decision only)
+
+[context]
+l1_budget_tokens = 1200  # L1 size; the plan still has 1,200 vs 2,500 open
+
+[vector]
+enabled = false          # stays off until Qwen3 via llama.cpp wins on real questions
+# backend = "llama-server"
+# base_url = "http://127.0.0.1:8081"
+# embed_model = "qwen3-embedding-0.6b"
+# rerank_model = "qwen3-reranker-0.6b"

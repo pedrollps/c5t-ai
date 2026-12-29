@@ -1,0 +1,26 @@
+{
+  "status": "ok",
+  "message-type": "work-list",
+  "message-version": "1.0.0",
+  "message": {
+    "total-results": 2,
+    "items-per-page": 2,
+    "items": [
+      {
+        "DOI": "10.1109/TAC.2016.2638961",
+        "title": ["Control Barrier Function Based Quadratic Programs"],
+        "author": [{"given": "Aaron D.", "family": "Ames", "sequence": "first"}, {"name": "CBF Consortium"}],
+        "issued": {"date-parts": [[2017, 8]]},
+        "URL": "http://dx.doi.org/10.1109/tac.2016.2638961",
+        "type": "journal-article"
+      },
+      {
+        "DOI": "10.1000/no-year",
+        "title": [],
+        "author": [],
+        "issued": {"date-parts": [[null]]},
+        "type": "journal-article"
+      }
+    ]
+  }
+}

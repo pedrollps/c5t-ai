@@ -1,0 +1,13 @@
+[build-system]
+requires = ["maturin>=1.9,<2"]
+build-backend = "maturin"
+
+[project]
+name = "c5t-index-words"
+version = "0.1.0"
+description = "c5t index word counting in Rust: same top keywords as the Python keywords()"
+license = "MIT"
+requires-python = ">=3.11"
+
+[tool.maturin]
+module-name = "c5t_index_words"

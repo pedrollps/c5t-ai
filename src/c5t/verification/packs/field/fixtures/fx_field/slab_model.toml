@@ -1,0 +1,11 @@
+# The model under test for the slab: right values, four meshes.
+[model]
+case = "slab"
+levels = [4, 8, 16, 32]
+element = "P1"
+[model.values]
+left = 300.0
+right = 350.0
+[model.material]
+c = 50.0
+s = 1.0e6

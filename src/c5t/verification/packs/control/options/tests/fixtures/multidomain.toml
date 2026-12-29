@@ -1,0 +1,95 @@
+# Values printed in the saved outputs of Richard Okello's notebooks
+# "Multi-Domain Dynamic Systems Modeling, Simulation and Control" (MIT,
+# github.com/RichWOkello/MultiDomain-Dynamic-Systems-Modeling-Simulation-and-Control, read 2026-12-26).
+# Each case names the notebook and its code cell (0-based). The tests check each value
+# against the textbook closed form, worked independently (Ogata, Modern Control Engineering).
+
+[msd_poles]
+notebook = "01 Mechanical, cell 4"
+plant = [10.0, 8.0, 100.0]          # m s^2 + b s + k
+poles = [-0.4, 3.13687743]           # real part, imaginary part
+
+[msd_bandwidth]
+notebook = "01 Mechanical, cell 4"
+plant = [10.0, 8.0, 100.0]
+bandwidth = 4.855993222974377
+
+[msd_type0_errors]
+notebook = "01 Mechanical, cell 5"
+loop_gain = 50.0                     # L = 50 / (10 s^2 + 8 s + 100)
+Kp = 0.49999999599999956
+step_error = 0.6666666684444446
+ramp_error = 20000000.160000023      # textbook: infinite for a type-0 loop
+
+[routh_cubic]
+notebook = "01 Mechanical, cell 6"
+coeffs = [1.0, 6.0, 11.0, 6.0]
+table = [[1.0, 11.0], [6.0, 6.0], [10.0, 0.0], [6.0, 0.0]]
+rhp = 0
+
+[pole_placement]
+notebook = "01 Mechanical, cell 12"
+K = [20.0, 62.0]
+Nbar = 119.99999999999993
+L = [17.2, 56.24]
+
+[lqr]
+notebook = "01 Mechanical, cell 13"
+K = [0.09995005, 0.18529175]
+
+[zoh_mech]
+notebook = "01 Mechanical, cell 14"
+plant = [10.0, 8.0, 100.0]
+Ts = 0.05
+pole = [0.96816693, 0.1531086]
+
+[reflected_inertia]
+notebook = "01 Mechanical, cell 16"
+J_motor = 0.08
+J_load = 0.2
+ratios = [0.5, 1.0, 2.0, 5.0]
+printed = [0.88, 0.28, 0.13, 0.088]
+
+[two_dof]
+notebook = "01 Mechanical, cell 16"
+M = [5.0, 3.0]
+K = [[130.0, -50.0], [-50.0, 110.0]]
+wn = [4.16714716, 6.73064271]
+
+[peak_sensitivity]
+notebook = "01 Mechanical, cell 9"
+plant = [10.0, 8.0, 100.0]
+pid = [40.0, 250.0, 50.0]            # (Kd s^2 + Kp s + Ki) / s
+Ms = 1.143037047010656
+
+[rlc_poles]
+notebook = "02 Electrical, cell 3"
+plant = [0.005, 0.1, 1.0]            # L C s^2 + R C s + 1, R = 10, L = 0.5, C = 0.01
+poles = [-10.0, 10.0]
+bandwidth = 14.125355536132572
+
+[zoh_rlc]
+notebook = "02 Electrical, cell 12"
+plant = [0.005, 0.1, 1.0]
+Ts = 0.001
+pole = [0.99000033, 0.00990033]
+
+[motor_poles]
+notebook = "02 Electrical, cell 5"
+den = [1.0, 5.0, 5.0]
+poles = [-3.61803399, -1.38196601]
+
+[transformer]
+notebook = "02 Electrical, cell 8 (code, no saved output)"
+V1 = 11000.0
+N1 = 1000.0
+N2 = 100.0
+I2 = 100.0
+apparent_power_formula = "sqrt(3) * V1 * I1"   # three-phase, though the cell doesn't say so
+
+[pneumatic_routh]
+notebook = "03 Pneumatic, cell 2"
+table_first_column = [1.0, 12.66666667, 165.92105263, 83.33333333]
+table_first_row = [1.0, 172.5]
+poles = [[-0.50077845, 0.0], [-6.08294411, 11.37564839]]
+zeta = 0.4715494759700479

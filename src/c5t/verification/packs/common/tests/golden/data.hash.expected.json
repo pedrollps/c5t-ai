@@ -1,0 +1,43 @@
+{
+  "evidence": {
+    "content_sha256": "sha256:8f343c3a1fc4986076d2388bff790c9c836fc81b8d7627e1753ba19c8db0de62",
+    "data": {
+      "notes": {
+        "bad_frames": 0,
+        "frames": 550,
+        "unknown_ids": 0
+      },
+      "source": "can",
+      "tables": {
+        "MOTOR_STATUS": 500,
+        "SUPPLY": 50
+      },
+      "units": {
+        "counter": "1",
+        "current": "A",
+        "speed": "rpm",
+        "voltage": "V"
+      }
+    },
+    "locks": {
+      "motor.dbc": {
+        "actual": "sha256:122a2285fa478da6e028c466686c4afff4dc7925beb59a1ae0ab2c9fb5fb409e",
+        "locked": "sha256:122a2285fa478da6e028c466686c4afff4dc7925beb59a1ae0ab2c9fb5fb409e",
+        "state": "ok"
+      },
+      "motor.log": {
+        "actual": "sha256:18698534b214d0ab3bf1003ee7948d7bfae4698b99c37810fc96f7990b70b025",
+        "locked": "sha256:18698534b214d0ab3bf1003ee7948d7bfae4698b99c37810fc96f7990b70b025",
+        "state": "ok"
+      }
+    },
+    "reference": {
+      "motor.dbc": "sha256:122a2285fa478da6e028c466686c4afff4dc7925beb59a1ae0ab2c9fb5fb409e",
+      "motor.log": "sha256:18698534b214d0ab3bf1003ee7948d7bfae4698b99c37810fc96f7990b70b025"
+    }
+  },
+  "reason": "data files hashed; matches the locked motor.log, motor.dbc",
+  "status": "PASS",
+  "unit": "1",
+  "value": 0.0
+}

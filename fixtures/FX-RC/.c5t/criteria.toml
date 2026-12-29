@@ -1,0 +1,48 @@
+# FX-RC criteria, locked in the base (Verifier v2 shape, c5t/verifier.py).
+# measure.py builds each pack check's input from the candidate's src/ and runs
+# `c5t-check <id> --input <json>`; the known values (R, C, t) live in measure.py.
+
+[verifiers.tau_units]
+argv = ["{python}", ".c5t/measure.py", "tau_units"]
+timeout_s = 300
+
+[verifiers.charge_exact]
+argv = ["{python}", ".c5t/measure.py", "charge_exact"]
+timeout_s = 300
+
+[verifiers.filter_exact]
+argv = ["{python}", ".c5t/measure.py", "filter_exact"]
+timeout_s = 300
+
+[[criteria]]
+id = "tau_units"
+claim_id = "FX-RC-tau-units"
+claim = "tau(R, C) with R in ohm and C in F has the dimension of time (units.dimensions)"
+layer = "1"
+metric = "tau_dimension_ok"
+unit = "bool"
+comparator = "=="
+target = 1
+method = "tau_units"
+
+[[criteria]]
+id = "charge_exact"
+claim_id = "FX-RC-charge"
+claim = "v_charge(t = 1 s) for R = 10 kOhm, C = 100 uF, Vs = 1 V is 1 - 1/e = 0.632 V (exact.rc)"
+layer = "5a"
+metric = "charge_residual"
+unit = "V"
+comparator = "<="
+target = 1e-9
+method = "charge_exact"
+
+[[criteria]]
+id = "filter_exact"
+claim_id = "FX-RC-filter"
+claim = "100 steps of the discrete low-pass (dt = 10 ms, a = exp(-dt/tau)) land on the exact charge at t = 1 s (exact.rc)"
+layer = "5a"
+metric = "filter_residual"
+unit = "V"
+comparator = "<="
+target = 1e-9
+method = "filter_exact"

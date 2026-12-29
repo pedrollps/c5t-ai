@@ -1,0 +1,22 @@
+{
+  "schema": "c5t.receipt.v2",
+  "claim_id": "RC-A",
+  "layer": "5a",
+  "method": "numerical sampling vs closed form",
+  "verdict": "PASS",
+  "tool": {
+    "name": "phys",
+    "version": "0.1.0",
+    "licence": "stand-in"
+  },
+  "hashes": {
+    "input": "sha256:c43313f5443665e7e6ee454a52237297257b6e3eeb48b426f5a0eeef4a7da3f9",
+    "criterion": "sha256:534494552cf692d607f1b7be24097b8d67354ae4c8c71aad78604c1e372e417f",
+    "toolchain": "sha256:10a30a0e937d66bd23b96f5ad8702453c76bd4729fdf4fba9ca4c88e676d0a50"
+  },
+  "reproduce": "c5t verify fixtures/FX-WRITE --claim RC-A",
+  "origin": "COMPUTED",
+  "limit": "dt = 10 ms only",
+  "value": "0.99005",
+  "unit": "1"
+}

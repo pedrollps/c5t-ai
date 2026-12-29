@@ -1,0 +1,55 @@
+{
+  "evidence": {
+    "a_shape": [
+      2,
+      2
+    ],
+    "b_shape": [
+      2,
+      1
+    ],
+    "controllability_matrix_shape": [
+      2,
+      2
+    ],
+    "gap": 3819660112.501051,
+    "gap_definition": "sigma_r / sigma_(r+1), sigma_(n+1) = rtol * sigma_max",
+    "kind": "controllability",
+    "kind_repr": "'controllability'",
+    "pbh": [
+      {
+        "eigenvalue": [
+          -0.5,
+          0.8660254037844385
+        ],
+        "rank": 2
+      },
+      {
+        "eigenvalue": [
+          -0.5,
+          -0.8660254037844385
+        ],
+        "rank": 2
+      }
+    ],
+    "pbh_full_rank": true,
+    "rank": 2,
+    "rank_deficit": 0,
+    "required_rank": 2,
+    "sigma_max": 1.618033988749895,
+    "singular_values": [
+      1.618033988749895,
+      0.6180339887498948
+    ],
+    "system_order": 2,
+    "threshold": 1.618033988749895e-10,
+    "tolerance": {
+      "min_gap": 1000.0,
+      "rtol": 1e-10
+    }
+  },
+  "reason": null,
+  "status": "PASS",
+  "unit": "1",
+  "value": 2
+}

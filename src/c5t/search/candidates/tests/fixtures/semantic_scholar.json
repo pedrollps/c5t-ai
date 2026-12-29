@@ -1,0 +1,20 @@
+{
+  "total": 2,
+  "offset": 0,
+  "data": [
+    {
+      "paperId": "649def34f8be52c8b66281af98ae884c09aef38b",
+      "externalIds": {"DOI": "10.1000/S2.PAPER", "ArXiv": "2404.03647", "CorpusId": 1},
+      "title": "Explicit Control Barrier Functions",
+      "year": 2024,
+      "authors": [{"authorId": "1", "name": "Ada Author"}]
+    },
+    {
+      "paperId": "aaaabbbbccccddddeeeeffff0000111122223333",
+      "externalIds": {"CorpusId": 2},
+      "title": "Unresolved Workshop Note",
+      "year": null,
+      "authors": []
+    }
+  ]
+}

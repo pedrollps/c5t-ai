@@ -1,0 +1,113 @@
+{
+  "evidence": {
+    "agree": {
+      "abs_tol": 1e-05,
+      "rel_tol": 0.0
+    },
+    "claim": {
+      "abs_tol": 0.0005,
+      "rel_tol": 0.0,
+      "value": [
+        0.69
+      ]
+    },
+    "cma": {
+      "converged": true,
+      "evaluations": 208,
+      "f": 1.4083676662423345e-20,
+      "iterations": 52,
+      "residual": 1.1867466731541043e-10,
+      "stop": {
+        "tolfunhist": 1e-12
+      },
+      "warnings": [],
+      "x": [
+        0.6901067302686527
+      ]
+    },
+    "cma_options": {
+      "bounds": [
+        [
+          0.01
+        ],
+        [
+          0.99
+        ]
+      ],
+      "max_evals": 3000,
+      "residual_tol": 1e-07,
+      "seed": 1,
+      "sigma0": 0.2,
+      "x0": [
+        0.5
+      ]
+    },
+    "cma_tightened": {
+      "converged": true,
+      "evaluations": 208,
+      "f": 1.4514708341879272e-20,
+      "iterations": 52,
+      "residual": 1.204770033735869e-10,
+      "stop": {
+        "tolfunhist": 1e-12
+      },
+      "warnings": [],
+      "x": [
+        0.6901067302686527
+      ]
+    },
+    "determinism": {
+      "all_set": true,
+      "env": {
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "PYTHONHASHSEED": "0"
+      }
+    },
+    "error": [
+      -2.911690888396379e-10
+    ],
+    "exact": [
+      0.6901067305598217
+    ],
+    "input_hash": "sha256:e93db3a1a8513a796b6a525f1e9829e06055a276978ecf81e8e13b3463e80e66",
+    "param_units": {
+      "overshoot": "1",
+      "w_n": "rad/s"
+    },
+    "params": {
+      "overshoot": 0.05,
+      "w_n": 10.0
+    },
+    "problem": {
+      "name": "zeta_for_overshoot",
+      "units": [
+        "1"
+      ],
+      "variables": [
+        "zeta"
+      ]
+    },
+    "solver": {
+      "atol": 1e-12,
+      "method": "DOP853",
+      "rtol": 1e-10
+    },
+    "tools": [
+      {
+        "licence": "BSD-3-Clause",
+        "name": "cma",
+        "version": "4.6.0"
+      },
+      {
+        "licence": "BSD-3-Clause",
+        "name": "scipy",
+        "version": "1.18.1"
+      }
+    ]
+  },
+  "reason": "CMA-ES answer within tolerance of the exact answer at the requested and tightened settings",
+  "status": "PASS",
+  "unit": "1",
+  "value": 0.6901067302686527
+}

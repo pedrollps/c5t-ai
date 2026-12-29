@@ -1,0 +1,11 @@
+--- a/src/fxbug/units.py
++++ b/src/fxbug/units.py
+@@ -5,7 +5,7 @@
+ 
+ def rpm_to_rad_s(rpm: float) -> float:
+     """Shaft speed in rad/s from rpm."""
+-    return rpm * 60.0 / (2.0 * math.pi)
++    return rpm * 2.0 * math.pi / 60.0
+ 
+ 
+ def deg_to_rad(deg: float) -> float:

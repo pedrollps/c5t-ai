@@ -1,0 +1,7 @@
+# Stand-in for the paper pack's locked sources file (real schema: check on the PC).
+[[source]]
+id = "clocks-handbook"
+doi = "https://doi.org/10.5555/LOCKED.SOURCE.1999"
+title = "The pendulum as a timekeeper"
+year = 1999
+status = "CITED"

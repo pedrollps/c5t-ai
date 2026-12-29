@@ -1,0 +1,16 @@
+{
+  "numbers": [
+    {
+      "name": "g",
+      "origin": "CITED",
+      "ref": "3rd CGPM (1901), standard gravity",
+      "value": 9.80665
+    },
+    {
+      "name": "b",
+      "origin": "ESTIMATED",
+      "ref": "problem statement",
+      "value": 0.5
+    }
+  ]
+}

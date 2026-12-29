@@ -1,0 +1,28 @@
+# Made by c5t.verification.packs.writing.human.vale_rules from human/lexicon.toml. Do not edit by hand.
+extends: existence
+message: '''%s'' points at the thing; use a verb that does the work.'
+level: error
+ignorecase: true
+tokens:
+  - 'delve'
+  - 'delves'
+  - 'delved'
+  - 'showcase'
+  - 'showcases'
+  - 'showcased'
+  - 'underscore'
+  - 'underscores'
+  - 'underscored'
+  - 'foster'
+  - 'fosters'
+  - 'fostered'
+  - 'garner'
+  - 'garnered'
+  - 'bolster'
+  - 'bolstered'
+  - 'enhance'
+  - 'enhanced'
+  - 'leverage'
+  - 'leveraged'
+  - 'spearhead'
+  - 'spearheaded'

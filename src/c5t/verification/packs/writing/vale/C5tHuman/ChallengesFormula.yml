@@ -1,0 +1,8 @@
+# Made by c5t.verification.packs.writing.human.vale_rules from human/lexicon.toml. Do not edit by hand.
+extends: existence
+message: 'the ''despite ..., it faces challenges'' formula; say what the problem is.'
+level: error
+ignorecase: true
+nonword: true
+tokens:
+  - '[Dd]espite (?:its|their|his|her) [^,.]{1,60}, [^.]{0,40}\bfaces? (?:several |many |significant )?challenges'

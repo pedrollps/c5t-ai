@@ -1,0 +1,10 @@
+# Mutant: current density from the diameter (I / (pi d^2)) instead of the radius. Expected FAIL.
+[model]
+case = "wire"
+levels = [4, 8, 16, 32]
+element = "P1"
+[model.values]
+outer = 0.0
+[model.material]
+c = 795774.715
+s = 497359.197

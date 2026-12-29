@@ -1,0 +1,1 @@
+{"path": "python", "model": "msd", "params": {"m": 1.0, "k": 100.0, "c": 2.0, "x0": 1.0}, "solver": {"t_end": 3.0}, "output": "x", "reference": {"name": "msd_free_underdamped", "abs_tol": 1e-6}}

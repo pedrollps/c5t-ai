@@ -1,0 +1,14 @@
+{
+  "input": {
+    "tool": "edit",
+    "sessionID": "capture-session",
+    "callID": "capture-call"
+  },
+  "output": {
+    "args": {
+      "filePath": "C:/capture-repo/note.txt",
+      "oldString": "capture-ok",
+      "newString": "capture-edit"
+    }
+  }
+}

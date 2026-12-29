@@ -1,0 +1,139 @@
+{
+  "evidence": {
+    "data": {
+      "notes": {
+        "bad_frames": 0,
+        "frames": 550,
+        "unknown_ids": 0
+      },
+      "source": "can",
+      "tables": {
+        "MOTOR_STATUS": 500,
+        "SUPPLY": 50
+      },
+      "units": {
+        "counter": "1",
+        "current": "A",
+        "speed": "rpm",
+        "voltage": "V"
+      }
+    },
+    "locks": {
+      "criteria.toml": {
+        "actual": "sha256:d48c435925a9eccf13e2b635152a0412dddd890175a63d019578bfd9ad1fa5e3",
+        "locked": "sha256:d48c435925a9eccf13e2b635152a0412dddd890175a63d019578bfd9ad1fa5e3",
+        "state": "ok"
+      }
+    },
+    "reference": {
+      "criteria.toml": "sha256:d48c435925a9eccf13e2b635152a0412dddd890175a63d019578bfd9ad1fa5e3"
+    },
+    "signals": {
+      "current": {
+        "checks": [
+          {
+            "at_time_s": 0.006,
+            "kind": "min",
+            "limit": -1.0,
+            "margin": 0.958,
+            "ok": true,
+            "unit": "A",
+            "violations": 0,
+            "worst_value": -0.042
+          },
+          {
+            "at_time_s": 0.059,
+            "kind": "max",
+            "limit": 8.0,
+            "margin": 0.3095,
+            "ok": true,
+            "unit": "A",
+            "violations": 0,
+            "worst_value": 5.524
+          },
+          {
+            "at_time_s": 0.051,
+            "kind": "max_rate",
+            "limit": 5000.0,
+            "margin": 0.6019999999999976,
+            "ok": true,
+            "unit": "(A)/s",
+            "violations": 0,
+            "worst_value": 1990.000000000012
+          }
+        ],
+        "ok": true,
+        "unit": "A",
+        "worst_margin": 0.3095
+      },
+      "speed": {
+        "checks": [
+          {
+            "at_time_s": 0.008,
+            "kind": "min",
+            "limit": -10.0,
+            "margin": 0.963348085708119,
+            "ok": true,
+            "unit": "rad/s",
+            "violations": 0,
+            "worst_value": -0.36651914291880916
+          },
+          {
+            "at_time_s": 0.497,
+            "kind": "max",
+            "limit": 400.0,
+            "margin": 0.4063698881654287,
+            "ok": true,
+            "unit": "rad/s",
+            "violations": 0,
+            "worst_value": 237.45204473382853
+          },
+          {
+            "at_time_s": 0.061,
+            "kind": "max_rate",
+            "limit": 20000.0,
+            "margin": 0.8560103367104681,
+            "ok": true,
+            "unit": "(rad/s)/s",
+            "violations": 0,
+            "worst_value": 2879.7932657906395
+          }
+        ],
+        "ok": true,
+        "unit": "rad/s",
+        "worst_margin": 0.4063698881654287
+      },
+      "voltage": {
+        "checks": [
+          {
+            "at_time_s": 0.0,
+            "kind": "min",
+            "limit": -0.5,
+            "margin": 1.0,
+            "ok": true,
+            "unit": "V",
+            "violations": 0,
+            "worst_value": 0.0
+          },
+          {
+            "at_time_s": 0.1,
+            "kind": "max",
+            "limit": 13.0,
+            "margin": 0.0756923076923077,
+            "ok": true,
+            "unit": "V",
+            "violations": 0,
+            "worst_value": 12.016
+          }
+        ],
+        "ok": true,
+        "unit": "V",
+        "worst_margin": 0.0756923076923077
+      }
+    }
+  },
+  "reason": "all signals inside their limits; matches the locked criteria.toml",
+  "status": "PASS",
+  "unit": "1",
+  "value": 0.0756923076923077
+}

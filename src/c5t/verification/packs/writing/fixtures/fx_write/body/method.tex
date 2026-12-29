@@ -1,0 +1,27 @@
+\subsection{RC circuit}
+After a step of the source, the charge on the capacitor follows
+% EQ: rc-charge
+\begin{equation}
+  q(t) = C\mathcal{E}\left(1 - e^{-t/RC}\right)
+  \label{eq:rc-charge}
+\end{equation}
+with time constant $\tau = RC$. Sampled with a fixed step $\Delta t$, the discrete pole is
+% EQ: rc-pole
+\begin{equation}
+  a = e^{-\Delta t/\tau}
+  \label{eq:rc-pole}
+\end{equation}
+
+\subsection{Mass-spring-damper}
+The free motion from an initial displacement follows
+% EQ: msd-motion
+\begin{equation}
+  m\ddot{x} + c\dot{x} + kx = 0
+  \label{eq:msd-motion}
+\end{equation}
+and, for an underdamped system, the first overshoot is
+% EQ: msd-overshoot
+\begin{equation}
+  M_p = e^{-\pi\zeta/\sqrt{1-\zeta^2}}
+  \label{eq:msd-overshoot}
+\end{equation}

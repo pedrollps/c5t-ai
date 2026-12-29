@@ -1,0 +1,103 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\pdftrailerid{c5t-writing}
+\newcommand{\receiptvalue}[3]{#2#3}
+\newcommand{\reportrevision}{Rev 0.1}
+\title{FX-WRITE stand-in: RC circuit and mass-spring-damper}
+\author{c5t writing pack (stand-in fixture)}
+\date{\reportrevision{} --- 2026-12-23}
+\begin{document}
+\maketitle
+\section{Introduction}
+This note checks two small systems used as c5t fixtures: a series RC circuit and a
+mass-spring-damper (MSD). Every result number below is taken from a judge receipt, and
+every display equation is anchored to a locked equation. Anexo A lists each claim of
+Base B with its result.
+\section{Method}
+\subsection{RC circuit}
+After a step of the source, the charge on the capacitor follows
+% EQ: rc-charge
+\begin{equation}
+  q(t) = C\mathcal{E}\left(1 - e^{-t/RC}\right)
+  \label{eq:rc-charge}
+\end{equation}
+with time constant $\tau = RC$. Sampled with a fixed step $\Delta t$, the discrete pole is
+% EQ: rc-pole
+\begin{equation}
+  a = e^{-\Delta t/\tau}
+  \label{eq:rc-pole}
+\end{equation}
+
+\subsection{Mass-spring-damper}
+The free motion from an initial displacement follows
+% EQ: msd-motion
+\begin{equation}
+  m\ddot{x} + c\dot{x} + kx = 0
+  \label{eq:msd-motion}
+\end{equation}
+and, for an underdamped system, the first overshoot is
+% EQ: msd-overshoot
+\begin{equation}
+  M_p = e^{-\pi\zeta/\sqrt{1-\zeta^2}}
+  \label{eq:msd-overshoot}
+\end{equation}
+\section{Results}
+For the RC circuit the time constant is \receiptvalue{RC-TAU}{1.000}{\,s}, and after one time
+constant the capacitor voltage reaches \receiptvalue{RC-VTAU}{0.632}{} of the source voltage.
+With the sampling step of the fixture, the discrete pole of
+equation~\eqref{eq:rc-pole} is \receiptvalue{RC-A}{0.99005}{}.
+
+For the MSD the natural frequency is \receiptvalue{MSD-WN}{10.0}{\,rad/s} and the damping ratio is
+\receiptvalue{MSD-ZETA}{0.100}{}. Equation~\eqref{eq:msd-overshoot} then gives a first overshoot
+of \receiptvalue{MSD-OS}{72.9}{\,\%}, which the judge also confirmed against a simulation.
+Table~\ref{tab:summary} groups the values.
+
+\begin{table}[ht]
+  \centering
+  \caption{Fixture values, all taken from receipts.}
+  \label{tab:summary}
+  \begin{tabular}{lll}
+    \toprule
+    System & Quantity & Value \\
+    \midrule
+    RC & time constant & \receiptvalue{RC-TAU}{1.000}{\,s} \\
+    RC & discrete pole & \receiptvalue{RC-A}{0.99005}{} \\
+    MSD & first overshoot & \receiptvalue{MSD-OS}{72.9}{\,\%} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+\section{Conclusion}
+Both systems behave as the closed forms predict. The energy claim for the undamped MSD
+has no receipt yet, so Anexo A shows it as a hypothesis until the judge checks it.
+\clearpage
+% Anexo A: generated from judge receipts by c5t-writing. Do not edit.
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{lp{3.0cm}cp{2.4cm}lp{2.8cm}l}
+\caption*{Anexo A}\\
+\toprule
+ID & Afirmação & Camada & Método & Resultado & Limite & Hash \\
+\midrule
+\endhead
+\texttt{RC-TAU} & Series RC with R = 10 kOhm and C = 100 uF has time constant tau = RC = 1 s. & 1 & units and closed form (phys 0.1.0) & PASS & tau = RC only; ideal parts & \texttt{3a23d090} \\
+\texttt{RC-VTAU} & After one time constant the capacitor voltage is 1 - 1/e of the step. & 2 & symbolic equivalence (sympy 1.14.0) & PASS & first-order RC step; 3 decimals & \texttt{fcb1bd71} \\
+\texttt{RC-A} & With a 10 ms step the discrete pole is a = exp(-dt/tau). & 5a & numerical sampling vs closed form (phys 0.1.0) & PASS & dt = 10 ms only & \texttt{ee6e6a1b} \\
+\texttt{MSD-WN} & MSD with m = 1 kg and k = 100 N/m has natural frequency 10 rad/s. & 1 & units and closed form (pint 0.26.2) & PASS & linear spring only & \texttt{4ce455a5} \\
+\texttt{MSD-ZETA} & MSD with c = 2 N s/m has damping ratio 0.1. & 2 & symbolic equivalence (sympy 1.14.0) & PASS & viscous damping only & \texttt{78c84d2b} \\
+\texttt{MSD-OS} & The first overshoot of the MSD release is 72.9 \%. & 5a & simulation vs closed form (scipy 1.18.1) & PASS & zeta = 0.1; DOP853 rtol 1e-10 & \texttt{70e06fdc} \\
+\texttt{MSD-ENERGY} & With c = 0 the MSD conserves energy. & 3 & - & HYPOTHESIS & - & \texttt{-} \\
+\bottomrule
+\end{longtable}
+\endgroup
+\end{document}

@@ -1,0 +1,104 @@
+name = "physics-to-decision"
+about = "Physics checks, then control options, then a meeting, then the owner locks a choice (practice data)"
+
+[paths]
+ecvt = "src/c5t/verification/packs/ecvt/fixtures/fx_ecvt"
+control = "src/c5t/verification/packs/control/options/fixtures/fx_2nd"
+meeting = "src/c5t/decisions/meeting/fixtures/zeta_meeting"
+
+[params]
+adr_number = "1"
+
+[[step]]
+id = "copy-ecvt"
+kind = "copy"
+machine = "setup"
+about = "work on a copy of the eCVT practice data"
+source = "{path.ecvt}"
+dest = "ecvt"
+
+[[step]]
+id = "units"
+machine = "verification"
+about = "every hardware number has a unit and a source"
+run = ["{python}", "-m", "c5t.verification.packs.ecvt", "ecvt.units", "--input", "{run}/ecvt/inputs/units.json"]
+go_on = ["PASS", "INDETERMINATE"]   # practice belt mass has no source yet: shown, not hidden
+
+[[step]]
+id = "equations"
+machine = "verification"
+about = "each equation line recomputed; receipts written"
+run = ["{python}", "-m", "c5t.verification.packs.ecvt", "ecvt.equations", "--input", "{run}/ecvt/inputs/equations.json"]
+
+[[step]]
+id = "copy-control"
+kind = "copy"
+machine = "setup"
+about = "work on a copy of the control practice plant"
+source = "{path.control}"
+dest = "control"
+
+[[step]]
+id = "options"
+machine = "decision"
+about = "simulate the three damping options against the locked requirement"
+run = ["{python}", "-m", "c5t.verification.packs.control.options", "control.options", "--input", "-"]
+stdin = "{flow}/options.json"
+cwd = "{run}/control"
+
+[[step]]
+id = "recording"
+machine = "visuals"
+about = "Rerun recording of the three step responses"
+run = ["{python}", "-m", "c5t.visuals.trace", "from-result", "{out.options}", "--rrd", "{run}/options.rrd", "--base", "{run}/control"]
+needs_module = "rerun"
+
+[[step]]
+id = "receipts"
+machine = "verification"
+about = "carry each option's check result over to the meeting's receipt ids"
+run = ["{python}", "{flow}/receipt_index.py", "{out.options}", "{flow}/option-ids.toml", "{run}/receipt-index.json"]
+
+[[step]]
+id = "meeting"
+machine = "decision"
+about = "open the meeting on the overshoot question"
+run = ["{python}", "-m", "c5t.decisions.meeting", "--root", "{run}/meeting", "open", "--id", "M1",
+       "--question", "What damping keeps the step overshoot at or under 5 %?",
+       "--seats", "{path.meeting}/seats.json", "--requirement", "R-OS"]
+
+[[step]]
+id = "draft"
+machine = "decision"
+about = "the overshoot requirement as a draft"
+run = ["{python}", "-m", "c5t.decisions.meeting", "--root", "{run}/meeting", "draft", "R-OS", "--criterion-file", "{path.meeting}/R-OS.toml"]
+go_on = ["DRAFT"]
+
+[[step]]
+id = "proposals"
+machine = "decision"
+about = "the seats' proposals (practice envelopes), each tied to its receipt"
+run = ["{python}", "-m", "c5t.decisions.meeting", "--root", "{run}/meeting", "post", "M1", "{path.meeting}/envelopes.json",
+       "--receipt-index", "{run}/receipt-index.json"]
+
+[[step]]
+id = "pick"
+kind = "human"
+machine = "decision"
+about = "The owner picks the option to lock"
+ask = "Which option should be locked? O1 zeta 0.69, O2 zeta 0.72, O3 zeta 0.80, or defer. The options step shows which meet the requirement."
+choices = ["O1", "O2", "O3", "defer"]
+
+[[step]]
+id = "decide"
+machine = "decision"
+about = "record the owner's choice, lock the requirement, write the decision record (signed with their key)"
+run = ["{python}", "-m", "c5t.decisions.meeting", "--root", "{run}/meeting", "decide", "M1", "--choice", "{answer.pick}",
+       "--name", "{by.pick}", "--reason", "{note.pick}", "--adr-number", "{param.adr_number}",
+       "--lock", "R-OS", "--key-env", "C5T_DECISION_KEY"]
+
+[[step]]
+id = "remember"
+machine = "memory"
+about = "the decision as memory items, for the next session"
+run = ["{python}", "-m", "c5t.decisions.meeting", "--root", "{run}/meeting", "export-memory", "M1", "--out", "{run}/memory-items.json"]

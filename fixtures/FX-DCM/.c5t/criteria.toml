@@ -1,0 +1,49 @@
+# FX-DCM criteria, locked in the base (Verifier v2 shape, c5t/verifier.py).
+# measure.py builds each pack check's input from the candidate's src/ and runs
+# `c5t-check <id> --input <json>`; state, input and their units live in measure.py.
+
+[verifiers.ode_units]
+argv = ["{python}", ".c5t/measure.py", "ode_units"]
+timeout_s = 300
+
+[verifiers.power_balance]
+argv = ["{python}", ".c5t/measure.py", "power_balance"]
+timeout_s = 300
+
+[verifiers.torque_line]
+argv = ["{python}", ".c5t/measure.py", "torque_line"]
+timeout_s = 300
+
+[[criteria]]
+id = "ode_units"
+claim_id = "FX-DCM-ode-units"
+claim = "with the declared parameter units, every sum in L*i' = V - R*i - ke*w and J*w' = kt*i - b*w shares one dimension and i', w' come out in A/s and rad/s^2 (units.dimensions)"
+layer = "1"
+metric = "ode_dimensions_ok"
+unit = "bool"
+comparator = "=="
+target = 1
+method = "ode_units"
+
+[[criteria]]
+id = "power_balance"
+claim_id = "FX-DCM-power"
+claim = "with the code's parameter numbers, V*i = R*i^2 + b*w^2 + d/dt(L*i^2/2 + J*w^2/2) at i = 2 A, w = 50 rad/s, V = 12 V; holds only if kt = ke in SI (energy.power_balance)"
+layer = "5a"
+metric = "power_residual"
+unit = "W"
+comparator = "within"
+target = 0
+tolerance = 1e-6
+method = "power_balance"
+
+[[criteria]]
+id = "torque_line"
+claim_id = "FX-DCM-torque-line"
+claim = "the code's torque line T_stall*(1 - w/w0) equals kt*(V - ke*w)/R for all positive values (equations.equivalent, symbolic)"
+layer = "2"
+metric = "torque_line_equivalent"
+unit = "bool"
+comparator = "=="
+target = 1
+method = "torque_line"

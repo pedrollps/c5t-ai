@@ -1,0 +1,12 @@
+{
+  "alpha": 1.0,
+  "amplitude": 1.0,
+  "atol": 1e-09,
+  "length": 1.0,
+  "mode": 1,
+  "observed": 0.0,
+  "rtol": 0.0,
+  "t": 0.1,
+  "unit": "K",
+  "x": 0.0
+}

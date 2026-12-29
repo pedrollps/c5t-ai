@@ -1,0 +1,23 @@
+{
+  "fixture": "FX-DERIV",
+  "reasons": {
+    "criterion_fail": "the Verifier runs the base criteria on the candidate and a criterion of criteria.toml FAILs; fails_on maps each failing criterion to the words its pack check must give as the reason."
+  },
+  "cases": {
+    "base": {"derivation_steps": "PASS", "period_units": "PASS", "period_formula": "PASS", "aggregate": "PASS"}
+  },
+  "mutants": [
+    {"id": "M1-approx-as-equivalence", "reason": "criterion_fail",
+     "detail": "D2 (sin(theta) ~ theta) marked as an equivalence: it is then checked on |theta| <= pi with no tolerance and sin(theta) != theta there",
+     "fails_on": {"derivation_steps": "expressions differ"},
+     "expected": {"derivation_steps": "FAIL", "period_units": "PASS", "period_formula": "PASS", "aggregate": "FAIL"}},
+    {"id": "M2-approx-domain-1-rad", "reason": "criterion_fail",
+     "detail": "D2 still an approximation, but claimed on |theta| <= 1 rad, where sin(theta) ~ theta is off by up to 16 %, beyond the 0.2 % allowed",
+     "fails_on": {"derivation_steps": "expressions differ"},
+     "expected": {"derivation_steps": "FAIL", "period_units": "PASS", "period_formula": "PASS", "aggregate": "FAIL"}},
+    {"id": "M3-L-over-g-inverted", "reason": "criterion_fail",
+     "detail": "period = 2*pi*sqrt(g/L): 1/s instead of s, and not the textbook formula",
+     "fails_on": {"period_units": "dimension mismatch", "period_formula": "expressions differ"},
+     "expected": {"derivation_steps": "PASS", "period_units": "FAIL", "period_formula": "FAIL", "aggregate": "FAIL"}}
+  ]
+}

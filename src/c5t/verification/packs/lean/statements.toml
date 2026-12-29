@@ -1,0 +1,75 @@
+# Claim registry for the Lean pack (stand-in for Base B).
+# Each claim's statement_sha256 locks the theorem's statement (binders and type, up to
+# ":=") together with the definitions it uses, whitespace collapsed and comments removed.
+# Changing a lock is a change to the judge's references: it needs the owner's signature.
+# Recompute with: c5t-lean-locks
+
+[[claim]]
+id = "LEAN-RC-BOUNDED"
+fixture = "FX-RC"
+claim = "The discrete RC low-pass y[n+1] = a y[n] + (1 - a) x[n] with a = exp(-dt/tau), tau > 0, dt > 0, keeps |y[n]| <= M whenever |y[0]| <= M and every |x[n]| <= M."
+file = "C5tProofs/RcFilter.lean"
+theorem = "C5t.RcFilter.filter_bounded"
+defs = ["step", "output"]
+limit = "Real numbers only; says nothing about floating point or the Q15 C code."
+statement_sha256 = "sha256:f0f9ebc5614e9df1f2896d5d28bae8ed31ae45ace3dabfa4d8faad4f0e1933fe"
+
+[[claim]]
+id = "LEAN-2ND-STABLE"
+fixture = "FX-2ND"
+claim = "For zeta > 0 and omega > 0, every root of s^2 + 2 zeta omega s + omega^2 has a negative real part."
+file = "C5tProofs/SecondOrder.lean"
+theorem = "C5t.SecondOrder.roots_left_half_plane"
+defs = []
+limit = "Standard second-order system only; says nothing about the PI zero or overshoot values."
+statement_sha256 = "sha256:fd757b28f652f651b71c550a91df354a99d36ad823d810d86ea2900a909e5de7"
+
+[[claim]]
+id = "LEAN-MSD-RATE"
+fixture = "FX-MSD"
+claim = "For m x'' + c x' + k x = 0, the energy m v^2/2 + k x^2/2 changes at the rate -c v^2."
+file = "C5tProofs/MsdEnergy.lean"
+theorem = "C5t.MsdEnergy.energy_rate"
+defs = ["energy"]
+limit = "Exact solutions of the ODE; says nothing about RK4 or Euler steps."
+statement_sha256 = "sha256:623d0c04cd53b7a0bfca8b5c8b7264ed4db0130619f846be01ea35f2e6919282"
+
+[[claim]]
+id = "LEAN-MSD-ENERGY"
+fixture = "FX-MSD"
+claim = "With c = 0 the mass-spring energy m v^2/2 + k x^2/2 is the same at every time."
+file = "C5tProofs/MsdEnergy.lean"
+theorem = "C5t.MsdEnergy.energy_conserved"
+defs = ["energy"]
+limit = "Exact solutions of the ODE; a numerical method may still drift."
+statement_sha256 = "sha256:68d7b57528572a0567226b5194795cb3ef135356b94bde9efab47a12557f7969"
+
+[[claim]]
+id = "LEAN-DCM-STEADY"
+fixture = "FX-DCM"
+claim = "With no load torque, omega_ss = k_t V / (R b + k_t k_e) and i_ss = b V / (R b + k_t k_e) satisfy V = R i + k_e omega and k_t i = b omega."
+file = "C5tProofs/DcMotor.lean"
+theorem = "C5t.DcMotor.steady_state"
+defs = []
+limit = "Algebra only; SI units are assumed, not checked (the units layer checks them)."
+statement_sha256 = "sha256:86011d62511724f45d008140dfa0cd2209caeefbab5aac710375d39dc5d15a71"
+
+[[claim]]
+id = "LEAN-DCM-LINE"
+fixture = "FX-DCM"
+claim = "The torque-speed line T(omega) = k_t (V - k_e omega) / R gives T(0) = k_t V / R (stall torque), T(V / k_e) = 0 (no-load speed) and falls with slope k_t k_e / R."
+file = "C5tProofs/DcMotor.lean"
+theorem = "C5t.DcMotor.torque_speed_line"
+defs = ["torque"]
+limit = "Steady state, no inductance; SI units assumed."
+statement_sha256 = "sha256:7e200b1bee01b05f19e5de969b51bdd5a442705ac373ed110ca170f804f2c723"
+
+[[claim]]
+id = "LEAN-DERIV-SMALL-ANGLE"
+fixture = "FX-DERIV"
+claim = "For |theta| <= 0.1 rad, |sin theta - theta| <= |theta| / 400: sin theta = theta is an approximation with this bound, not an equivalence."
+file = "C5tProofs/Pendulum.lean"
+theorem = "C5t.Pendulum.small_angle_within_tenth"
+defs = []
+limit = "Bounds the small-angle error only; the period 2.006 s is a number for the phys pack."
+statement_sha256 = "sha256:c8e75d05e3d6473a9f3bec3df524608651b542a0077627e9a63b7c6b8efed83e"

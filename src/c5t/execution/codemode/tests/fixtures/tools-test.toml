@@ -1,0 +1,31 @@
+[[tool]]
+name = "control_options"
+description = "Simulate each option of a decision against locked requirements. Never picks."
+argv = ["{python}", "-m", "c5t.verification.packs.control.options", "control.options", "--input", "-"]
+pythonpath = ["control/src"]
+schema = { type = "object", required = ["plant", "requirements", "options"], properties = { plant = { type = "string" }, requirements = { type = "string" }, options = { type = "object" } } }
+
+[[tool]]
+name = "say_text"
+description = "Prints text, not JSON."
+argv = ["{python}", "-c", "print('not json')"]
+stdin = false
+
+[[tool]]
+name = "say_list"
+description = "Prints a JSON list."
+argv = ["{python}", "-c", "print('[1, 2]')"]
+stdin = false
+
+[[tool]]
+name = "slow"
+description = "Takes too long."
+argv = ["{python}", "-c", "import time; time.sleep(5)"]
+stdin = false
+timeout_s = 0.5
+
+[[tool]]
+name = "missing"
+description = "A program that isn't there."
+argv = ["/no/such/program"]
+stdin = false

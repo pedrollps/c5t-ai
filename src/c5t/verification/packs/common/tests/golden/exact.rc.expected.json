@@ -1,0 +1,26 @@
+{
+  "evidence": {
+    "actual": 0.0,
+    "expected": 3.1606027941427883,
+    "inputs": {
+      "capacitance": 0.001,
+      "observed": 0.0,
+      "resistance": 1000.0,
+      "t": 1.0,
+      "v0": 0.0,
+      "v_source": 5.0
+    },
+    "method": "closed_form_rc",
+    "residual": -3.1606027941427883,
+    "tau": 1.0,
+    "tolerance": {
+      "atol": 1e-12,
+      "bound": 3.1616027941427882e-09,
+      "rtol": 1e-09
+    }
+  },
+  "reason": "|residual| 3.1606 exceeds tolerance for closed_form_rc",
+  "status": "FAIL",
+  "unit": "V",
+  "value": 3.1606027941427883
+}

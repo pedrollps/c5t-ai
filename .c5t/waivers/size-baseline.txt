@@ -1,0 +1,6 @@
+# Files in c5t/ already over the 800-line block (file_lines in HARNESS_GATES.yaml).
+# <path> <lines as counted by pylint too-many-lines>. They only warn while at or under
+# this length; growing past it blocks. Shrink the number as files are split; never raise it.
+# intent.py after the F0 4A split: what stays calls a function the tests monkeypatch on it.
+c5t/gate.py 1076
+c5t/intent.py 883

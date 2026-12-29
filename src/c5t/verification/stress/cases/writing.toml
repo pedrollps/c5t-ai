@@ -1,0 +1,335 @@
+# Stress cases for the writing pack, written by stress/tools/make_cases.py.
+
+[[case]]
+id = "writing.style.content_invariant.input-second"
+stage = "repeat"
+tool = "writing"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.writing.cli:check_main", "style.content_invariant", "--input", "src/c5t/verification/packs/writing/fixtures/fx_write/input-second.json"]
+expect = ["PASS"]
+pythonpath = ["writing/src"]
+repeat = 2
+
+[[case]]
+id = "writing.style.contract.input-second"
+stage = "repeat"
+tool = "writing"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.writing.cli:check_main", "style.contract", "--input", "src/c5t/verification/packs/writing/fixtures/fx_write/input-second.json"]
+expect = ["PASS"]
+pythonpath = ["writing/src"]
+repeat = 2
+
+[[case]]
+id = "writing.style.parity.input-second"
+stage = "repeat"
+tool = "writing"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.writing.cli:check_main", "style.parity", "--input", "src/c5t/verification/packs/writing/fixtures/fx_write/input-second.json"]
+expect = ["PASS"]
+pythonpath = ["writing/src"]
+needs = ["which:pdflatex"]
+repeat = 2
+
+[[case]]
+id = "writing.style.reproducible.input-second"
+stage = "repeat"
+tool = "writing"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.writing.cli:check_main", "style.reproducible", "--input", "src/c5t/verification/packs/writing/fixtures/fx_write/input-second.json"]
+expect = ["PASS"]
+pythonpath = ["writing/src"]
+needs = ["which:pdflatex"]
+repeat = 2
+
+[[case]]
+id = "writing.writing.equations.input-second"
+stage = "repeat"
+tool = "writing"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.writing.cli:check_main", "writing.equations", "--input", "src/c5t/verification/packs/writing/fixtures/fx_write/input-second.json"]
+expect = ["PASS"]
+pythonpath = ["writing/src"]
+repeat = 2
+
+[[case]]
+id = "writing.writing.markers.input-second"
+stage = "repeat"
+tool = "writing"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.writing.cli:check_main", "writing.markers", "--input", "src/c5t/verification/packs/writing/fixtures/fx_write/input-second.json"]
+expect = ["PASS"]
+pythonpath = ["writing/src"]
+repeat = 2
+
+[[case]]
+id = "writing.writing.numbers.input-second"
+stage = "repeat"
+tool = "writing"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.writing.cli:check_main", "writing.numbers", "--input", "src/c5t/verification/packs/writing/fixtures/fx_write/input-second.json"]
+expect = ["PASS"]
+pythonpath = ["writing/src"]
+repeat = 2
+
+[[case]]
+id = "writing.writing.prose.input-second"
+stage = "repeat"
+tool = "writing"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.writing.cli:check_main", "writing.prose", "--input", "src/c5t/verification/packs/writing/fixtures/fx_write/input-second.json"]
+expect = ["PASS"]
+pythonpath = ["writing/src"]
+needs = ["which:vale"]
+repeat = 2
+
+[[case]]
+id = "writing.style.content_invariant.input-unlocked"
+stage = "repeat"
+tool = "writing"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.writing.cli:check_main", "style.content_invariant", "--input", "src/c5t/verification/packs/writing/fixtures/fx_write/input-unlocked.json"]
+expect = ["PASS"]
+pythonpath = ["writing/src"]
+repeat = 2
+
+[[case]]
+id = "writing.style.contract.input-unlocked"
+stage = "repeat"
+tool = "writing"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.writing.cli:check_main", "style.contract", "--input", "src/c5t/verification/packs/writing/fixtures/fx_write/input-unlocked.json"]
+expect = ["PASS"]
+pythonpath = ["writing/src"]
+repeat = 2
+
+[[case]]
+id = "writing.style.parity.input-unlocked"
+stage = "known_bad"
+tool = "writing"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.writing.cli:check_main", "style.parity", "--input", "src/c5t/verification/packs/writing/fixtures/fx_write/input-unlocked.json"]
+expect = ["INDETERMINATE"]
+pythonpath = ["writing/src"]
+needs = ["which:pdflatex"]
+
+[[case]]
+id = "writing.style.reproducible.input-unlocked"
+stage = "repeat"
+tool = "writing"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.writing.cli:check_main", "style.reproducible", "--input", "src/c5t/verification/packs/writing/fixtures/fx_write/input-unlocked.json"]
+expect = ["PASS"]
+pythonpath = ["writing/src"]
+needs = ["which:pdflatex"]
+repeat = 2
+
+[[case]]
+id = "writing.writing.equations.input-unlocked"
+stage = "known_bad"
+tool = "writing"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.writing.cli:check_main", "writing.equations", "--input", "src/c5t/verification/packs/writing/fixtures/fx_write/input-unlocked.json"]
+expect = ["INDETERMINATE"]
+pythonpath = ["writing/src"]
+
+[[case]]
+id = "writing.writing.markers.input-unlocked"
+stage = "repeat"
+tool = "writing"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.writing.cli:check_main", "writing.markers", "--input", "src/c5t/verification/packs/writing/fixtures/fx_write/input-unlocked.json"]
+expect = ["PASS"]
+pythonpath = ["writing/src"]
+repeat = 2
+
+[[case]]
+id = "writing.writing.numbers.input-unlocked"
+stage = "repeat"
+tool = "writing"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.writing.cli:check_main", "writing.numbers", "--input", "src/c5t/verification/packs/writing/fixtures/fx_write/input-unlocked.json"]
+expect = ["PASS"]
+pythonpath = ["writing/src"]
+repeat = 2
+
+[[case]]
+id = "writing.writing.prose.input-unlocked"
+stage = "repeat"
+tool = "writing"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.writing.cli:check_main", "writing.prose", "--input", "src/c5t/verification/packs/writing/fixtures/fx_write/input-unlocked.json"]
+expect = ["PASS"]
+pythonpath = ["writing/src"]
+needs = ["which:vale"]
+repeat = 2
+
+[[case]]
+id = "writing.style.content_invariant.input"
+stage = "repeat"
+tool = "writing"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.writing.cli:check_main", "style.content_invariant", "--input", "src/c5t/verification/packs/writing/fixtures/fx_write/input.json"]
+expect = ["PASS"]
+pythonpath = ["writing/src"]
+repeat = 2
+
+[[case]]
+id = "writing.style.contract.input"
+stage = "repeat"
+tool = "writing"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.writing.cli:check_main", "style.contract", "--input", "src/c5t/verification/packs/writing/fixtures/fx_write/input.json"]
+expect = ["PASS"]
+pythonpath = ["writing/src"]
+repeat = 2
+
+[[case]]
+id = "writing.style.parity.input"
+stage = "repeat"
+tool = "writing"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.writing.cli:check_main", "style.parity", "--input", "src/c5t/verification/packs/writing/fixtures/fx_write/input.json"]
+expect = ["PASS"]
+pythonpath = ["writing/src"]
+needs = ["which:pdflatex"]
+repeat = 2
+
+[[case]]
+id = "writing.style.reproducible.input"
+stage = "repeat"
+tool = "writing"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.writing.cli:check_main", "style.reproducible", "--input", "src/c5t/verification/packs/writing/fixtures/fx_write/input.json"]
+expect = ["PASS"]
+pythonpath = ["writing/src"]
+needs = ["which:pdflatex"]
+repeat = 2
+
+[[case]]
+id = "writing.writing.equations.input"
+stage = "repeat"
+tool = "writing"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.writing.cli:check_main", "writing.equations", "--input", "src/c5t/verification/packs/writing/fixtures/fx_write/input.json"]
+expect = ["PASS"]
+pythonpath = ["writing/src"]
+repeat = 2
+
+[[case]]
+id = "writing.writing.markers.input"
+stage = "repeat"
+tool = "writing"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.writing.cli:check_main", "writing.markers", "--input", "src/c5t/verification/packs/writing/fixtures/fx_write/input.json"]
+expect = ["PASS"]
+pythonpath = ["writing/src"]
+repeat = 2
+
+[[case]]
+id = "writing.writing.numbers.input"
+stage = "repeat"
+tool = "writing"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.writing.cli:check_main", "writing.numbers", "--input", "src/c5t/verification/packs/writing/fixtures/fx_write/input.json"]
+expect = ["PASS"]
+pythonpath = ["writing/src"]
+repeat = 2
+
+[[case]]
+id = "writing.writing.prose.input"
+stage = "repeat"
+tool = "writing"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.writing.cli:check_main", "writing.prose", "--input", "src/c5t/verification/packs/writing/fixtures/fx_write/input.json"]
+expect = ["PASS"]
+pythonpath = ["writing/src"]
+needs = ["which:vale"]
+repeat = 2
+
+[[case]]
+id = "writing.writing.equations.equation-divergent"
+stage = "known_bad"
+tool = "writing"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.writing.cli:check_main", "writing.equations", "--input", "src/c5t/verification/packs/writing/fixtures/fx_write/mutants/equation-divergent.json"]
+expect = ["FAIL"]
+pythonpath = ["writing/src"]
+
+[[case]]
+id = "writing.style.content_invariant.failed-receipt"
+stage = "known_bad"
+tool = "writing"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.writing.cli:check_main", "style.content_invariant", "--input", "src/c5t/verification/packs/writing/fixtures/fx_write/mutants/failed-receipt.json"]
+expect = ["FAIL"]
+pythonpath = ["writing/src"]
+
+[[case]]
+id = "writing.style.contract.failed-receipt"
+stage = "known_bad"
+tool = "writing"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.writing.cli:check_main", "style.contract", "--input", "src/c5t/verification/packs/writing/fixtures/fx_write/mutants/failed-receipt.json"]
+expect = ["FAIL"]
+pythonpath = ["writing/src"]
+
+[[case]]
+id = "writing.style.parity.failed-receipt"
+stage = "known_bad"
+tool = "writing"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.writing.cli:check_main", "style.parity", "--input", "src/c5t/verification/packs/writing/fixtures/fx_write/mutants/failed-receipt.json"]
+expect = ["FAIL"]
+pythonpath = ["writing/src"]
+needs = ["which:pdflatex"]
+
+[[case]]
+id = "writing.style.reproducible.failed-receipt"
+stage = "known_bad"
+tool = "writing"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.writing.cli:check_main", "style.reproducible", "--input", "src/c5t/verification/packs/writing/fixtures/fx_write/mutants/failed-receipt.json"]
+expect = ["FAIL"]
+pythonpath = ["writing/src"]
+needs = ["which:pdflatex"]
+
+[[case]]
+id = "writing.writing.numbers.failed-receipt"
+stage = "known_bad"
+tool = "writing"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.writing.cli:check_main", "writing.numbers", "--input", "src/c5t/verification/packs/writing/fixtures/fx_write/mutants/failed-receipt.json"]
+expect = ["FAIL"]
+pythonpath = ["writing/src"]
+
+[[case]]
+id = "writing.writing.numbers.hand-number"
+stage = "known_bad"
+tool = "writing"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.writing.cli:check_main", "writing.numbers", "--input", "src/c5t/verification/packs/writing/fixtures/fx_write/mutants/hand-number.json"]
+expect = ["FAIL"]
+pythonpath = ["writing/src"]
+
+[[case]]
+id = "writing.style.parity.style-drift"
+stage = "known_bad"
+tool = "writing"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.writing.cli:check_main", "style.parity", "--input", "src/c5t/verification/packs/writing/fixtures/fx_write/mutants/style-drift.json"]
+expect = ["FAIL"]
+pythonpath = ["writing/src"]
+needs = ["which:pdflatex"]
+
+[[case]]
+id = "writing.style.content_invariant.style-rounds"
+stage = "known_bad"
+tool = "writing"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.writing.cli:check_main", "style.content_invariant", "--input", "src/c5t/verification/packs/writing/fixtures/fx_write/mutants/style-rounds.json"]
+expect = ["FAIL"]
+pythonpath = ["writing/src"]
+
+[[case]]
+id = "writing.writing.markers.todo"
+stage = "known_bad"
+tool = "writing"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.writing.cli:check_main", "writing.markers", "--input", "src/c5t/verification/packs/writing/fixtures/fx_write/mutants/todo.json"]
+expect = ["FAIL"]
+pythonpath = ["writing/src"]
+
+[[case]]
+id = "writing.writing.prose.todo"
+stage = "known_bad"
+tool = "writing"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.writing.cli:check_main", "writing.prose", "--input", "src/c5t/verification/packs/writing/fixtures/fx_write/mutants/todo.json"]
+expect = ["FAIL"]
+pythonpath = ["writing/src"]
+needs = ["which:vale"]
+
+[[case]]
+id = "writing.style.parity.unstable-hash"
+stage = "known_bad"
+tool = "writing"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.writing.cli:check_main", "style.parity", "--input", "src/c5t/verification/packs/writing/fixtures/fx_write/mutants/unstable-hash.json"]
+expect = ["FAIL"]
+pythonpath = ["writing/src"]
+needs = ["which:pdflatex"]
+
+[[case]]
+id = "writing.style.reproducible.unstable-hash"
+stage = "known_bad"
+tool = "writing"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.writing.cli:check_main", "style.reproducible", "--input", "src/c5t/verification/packs/writing/fixtures/fx_write/mutants/unstable-hash.json"]
+expect = ["FAIL"]
+pythonpath = ["writing/src"]
+needs = ["which:pdflatex"]
+

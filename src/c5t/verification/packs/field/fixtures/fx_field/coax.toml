@@ -1,0 +1,8 @@
+# Electrostatic case: coax cross-section, 1 mm inner and 4 mm outer radius, PTFE, 100 V to 0 V.
+[case]
+kind = "coax"
+r_inner = 0.001
+r_outer = 0.004
+eps = 1.859e-11
+v_inner = 100.0
+v_outer = 0.0

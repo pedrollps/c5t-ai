@@ -1,0 +1,59 @@
+version: 1
+
+default_profile: c5t-core
+
+judge:
+  # Branches a fix may be judged from (the owner, 13/12). Only main's copy counts; one flow list.
+  trusted_bases: [main, f0-integration]
+
+profiles:
+  c5t-core:
+    root: src/c5t
+    mode: absolute
+    tests: true
+    coverage_branch: main
+    thresholds:
+      cyclomatic:
+        warn: 10
+        block: 15
+      cognitive:
+        warn: 15
+        block: 25
+      crap:
+        warn: 12
+        block: 20
+      params:
+        warn: 5
+        block: 7
+      function_nloc:
+        warn: 80
+        block: 150
+      diff_coverage:
+        warn: null
+        block: 85
+      total_coverage:
+        warn: 80
+        block: null
+      file_lines:
+        warn: 500
+        block: 800
+    size_paths:
+      - src/c5t
+    size_baseline: .c5t/waivers/size-baseline.txt
+    tools:
+      required:
+        - ruff
+        - pyright
+        - lizard
+        - complexipy
+        - coverage
+        - diff-cover
+        - lint-imports
+        - gitleaks
+      optional:
+        - pylint
+        - vulture
+    advisory:
+      - total_coverage
+      - dead_code
+      - duplication

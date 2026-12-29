@@ -1,0 +1,10 @@
+# The model under test for the wire: c = 1/mu, s = J = I / (pi a^2), four meshes.
+[model]
+case = "wire"
+levels = [4, 8, 16, 32]
+element = "P1"
+[model.values]
+outer = 0.0
+[model.material]
+c = 795774.715
+s = 1989436.789

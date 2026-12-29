@@ -1,0 +1,64 @@
+{
+  "evidence": {
+    "equivalence": {
+      "actual": "a*m",
+      "allow_numeric": false,
+      "atol": 1e-12,
+      "expected": "m*a",
+      "method": "symbolic:expand",
+      "n_points": 5,
+      "parsed": {
+        "actual": "a*m",
+        "expected": "a*m"
+      },
+      "points": [],
+      "rtol": 1e-09,
+      "seed": 7,
+      "status": "PASS",
+      "symbols": {
+        "F": {
+          "assumptions": [
+            "real"
+          ],
+          "domain": [
+            -10.0,
+            10.0
+          ]
+        },
+        "a": {
+          "assumptions": [
+            "real"
+          ],
+          "domain": [
+            -1.0,
+            1.0
+          ]
+        },
+        "m": {
+          "assumptions": [
+            "positive",
+            "real"
+          ],
+          "domain": [
+            0.5,
+            2.0
+          ]
+        }
+      },
+      "transformed": {
+        "expand": "0"
+      }
+    },
+    "ledger_id": "eq-1",
+    "roundtrip": {
+      "claimed_sha256": "9e1f135b2a3fe5296ac1f2beb0208a6c18065d71ee85150ba510a559bd7c3495",
+      "computed_sha256": "9e1f135b2a3fe5296ac1f2beb0208a6c18065d71ee85150ba510a559bd7c3495",
+      "ok": true
+    },
+    "target": "F"
+  },
+  "reason": null,
+  "status": "PASS",
+  "unit": "bool",
+  "value": 1
+}

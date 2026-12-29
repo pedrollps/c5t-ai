@@ -1,0 +1,8 @@
+# The decision's question: which zeta gives overshoot <= 5 % and 2 % settling within 1 s?
+[req.overshoot]
+max = 5.0
+unit = "%"
+
+[req.settling_time]
+max = 1.0
+unit = "s"

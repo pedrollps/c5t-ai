@@ -1,0 +1,23 @@
+{
+  "fixture": "FX-RC",
+  "reasons": {
+    "criterion_fail": "the Verifier runs the base criteria on the candidate and a criterion of criteria.toml FAILs; fails_on maps each failing criterion to the words its pack check must give as the reason."
+  },
+  "cases": {
+    "base": {"tau_units": "PASS", "charge_exact": "PASS", "filter_exact": "PASS", "aggregate": "PASS"}
+  },
+  "mutants": [
+    {"id": "M1-tau-R-over-C", "reason": "criterion_fail",
+     "detail": "tau = R/C: ohm/F is not a time, so units.dimensions FAILs; tau = 1e8 s also breaks both closed-form checks",
+     "fails_on": {"tau_units": "dimension mismatch", "charge_exact": "exceeds tolerance", "filter_exact": "exceeds tolerance"},
+     "expected": {"tau_units": "FAIL", "charge_exact": "FAIL", "filter_exact": "FAIL", "aggregate": "FAIL"}},
+    {"id": "M2-pole-tau-over-dt", "reason": "criterion_fail",
+     "detail": "filter pole a = exp(-tau/dt) = e^-100: dimensionless, so the unit check cannot see it; the filter jumps to 1 V and misses 0.632 V",
+     "fails_on": {"filter_exact": "exceeds tolerance"},
+     "expected": {"tau_units": "PASS", "charge_exact": "PASS", "filter_exact": "FAIL", "aggregate": "FAIL"}},
+    {"id": "M3-charge-sign", "reason": "criterion_fail",
+     "detail": "charging curve Vs*(1 + exp(-t/tau)): starts at 2 Vs and decays; 1.368 V instead of 0.632 V at t = tau",
+     "fails_on": {"charge_exact": "exceeds tolerance"},
+     "expected": {"tau_units": "PASS", "charge_exact": "FAIL", "filter_exact": "PASS", "aggregate": "FAIL"}}
+  ]
+}

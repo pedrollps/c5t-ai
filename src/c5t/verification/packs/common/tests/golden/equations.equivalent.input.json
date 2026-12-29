@@ -1,0 +1,32 @@
+{
+  "actual": "x + y",
+  "allow_numeric": false,
+  "atol": 1e-12,
+  "expected": "y + x",
+  "n_points": 5,
+  "rtol": 1e-09,
+  "seed": 7,
+  "symbols": {
+    "x": {
+      "assumptions": [
+        "real",
+        "positive"
+      ],
+      "domain": [
+        0.5,
+        2.0
+      ],
+      "unit": "m"
+    },
+    "y": {
+      "assumptions": [
+        "real"
+      ],
+      "domain": [
+        -1.0,
+        1.0
+      ],
+      "unit": "m"
+    }
+  }
+}

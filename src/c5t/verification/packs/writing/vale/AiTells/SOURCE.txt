@@ -1,0 +1,1 @@
+vale-ai-tells by Krishna Sunkam, MIT licence, from https://github.com/krishnasunkam/vale-ai-tells at commit d4a2f64fa5cbe14b5b9ff52b6e65015c0dc14459 (copied unchanged).

@@ -1,0 +1,7 @@
+{
+  "rules": "../reengage.clp",
+  "rules_sha256": "sha256:dd8fcd4a836a18954218964ec2ff098aa46320bd42021d3bb5c1347898e6c302",
+  "trace": "../trace.csv",
+  "limits": {"deadline_s": 0.5, "belt_max_c": 90},
+  "reference": "practice rules in reengage.clp (invented limits)"
+}

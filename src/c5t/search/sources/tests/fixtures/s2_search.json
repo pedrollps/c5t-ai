@@ -1,0 +1,27 @@
+{
+  "total": 2,
+  "offset": 0,
+  "next": 2,
+  "data": [
+    {
+      "paperId": "0123456789abcdef0123456789abcdef01234567",
+      "externalIds": {"DOI": "10.5555/pendulum.2024", "ArXiv": "2401.01234", "CorpusId": 1},
+      "url": "https://www.semanticscholar.org/paper/0123456789abcdef0123456789abcdef01234567",
+      "title": "Large-amplitude corrections to the period of a simple pendulum",
+      "venue": "Test Journal of Mechanics",
+      "year": 2024,
+      "openAccessPdf": {"url": "https://arxiv.org/pdf/2401.01234", "status": "GREEN"},
+      "authors": [{"authorId": "1", "name": "Ana Example"}, {"authorId": "2", "name": "Bruno Sample"}]
+    },
+    {
+      "paperId": "fedcba9876543210fedcba9876543210fedcba98",
+      "externalIds": {"CorpusId": 2},
+      "url": "https://www.semanticscholar.org/paper/fedcba9876543210fedcba9876543210fedcba98",
+      "title": "Pendulum clocks and temperature",
+      "venue": "",
+      "year": 2010,
+      "openAccessPdf": null,
+      "authors": []
+    }
+  ]
+}

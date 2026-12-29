@@ -1,0 +1,4 @@
+# FX-2ND standard second-order plant: wn^2 / (s^2 + 2 zeta wn s + wn^2), wn = 10 rad/s.
+[plant]
+kind = "second_order"
+wn = 10.0

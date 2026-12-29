@@ -1,0 +1,6 @@
+{
+  "trace": "../out/trace.csv",
+  "criteria": "../criteria/reengage.toml",
+  "criteria_sha256": "sha256:0d317441a62531f8b2b97d2257d02d1dc454847e4ba2e7afa37a51b11e68c957",
+  "reference": "practice rule in criteria/reengage.toml"
+}

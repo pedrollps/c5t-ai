@@ -1,0 +1,17 @@
+VERSION ""
+
+NS_ :
+
+BS_:
+
+BU_: MOTOR LOGGER
+
+BO_ 257 MOTOR_STATUS: 8 MOTOR
+ SG_ speed : 0|16@1- (0.5,0) [-16384|16383.5] "rpm" LOGGER
+ SG_ current : 16|16@1- (0.001,0) [-32.768|32.767] "A" LOGGER
+ SG_ counter : 32|8@1+ (1,0) [0|255] "" LOGGER
+
+BO_ 258 SUPPLY: 2 MOTOR
+ SG_ voltage : 0|16@1+ (0.001,0) [0|65.535] "V" LOGGER
+
+CM_ BO_ 257 "SYNTHETIC stand-in for FX-DATA: DC motor step, seed 20261222";

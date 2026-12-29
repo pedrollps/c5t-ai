@@ -1,0 +1,51 @@
+{
+  "evidence": {
+    "guards": [
+      [
+        "implies",
+        "door_open",
+        [
+          "<=",
+          "speed",
+          0.0
+        ]
+      ],
+      [
+        "implies",
+        [
+          ">",
+          "speed",
+          5
+        ],
+        "brake"
+      ]
+    ],
+    "guards_sat": "sat",
+    "query": "guards AND unsafe",
+    "random_seed": 0,
+    "semantics": "real_arithmetic",
+    "smt2": "; benchmark generated from python API\n(set-info :status unknown)\n(declare-fun speed () Real)\n(declare-fun door_open () Bool)\n(declare-fun brake () Bool)\n(assert\n (=> door_open (>= 0.0 speed)))\n(assert\n (=> (< (to_real 5) speed) brake))\n(assert\n (and door_open (< (/ 1.0 2.0) speed)))\n(check-sat)\n",
+    "solver_result": "unsat",
+    "timeout_ms": 5000,
+    "unsafe": [
+      "and",
+      "door_open",
+      [
+        ">",
+        "speed",
+        0.5
+      ]
+    ],
+    "unsafe_sat": "sat",
+    "variables": {
+      "brake": "bool",
+      "door_open": "bool",
+      "speed": "real"
+    },
+    "z3_version": "5.4.2"
+  },
+  "reason": null,
+  "status": "PASS",
+  "unit": "bool",
+  "value": 1
+}

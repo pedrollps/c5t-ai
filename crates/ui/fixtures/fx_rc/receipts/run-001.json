@@ -1,0 +1,52 @@
+{
+ "note": "SYNTHETIC test data made up for the tests (2026-12-23); not real judge output.",
+ "receipts": [
+  {
+   "claim_id": "FX-RC/q-units",
+   "claim": "q(t) has units of coulomb",
+   "layer": "units",
+   "method": "pint",
+   "verdict": "PASS",
+   "reason": "dimension check matched",
+   "tool": "pint",
+   "tool_version": "0.0-synthetic",
+   "input_sha256": "cd96f2a6498b2c42ad7478346479d76791d50c3ff8d997b56c2c27f29c02ea95",
+   "criterion_sha256": "d266ef5d9a38fe52b2befe8f28394e475eb868ab69f58f276ff67ed576eadedf",
+   "toolchain_sha256": "bd314e830a7834d38e8a6e184ae6ef41def0cd99513e3e3ff2188d21e4d5de70",
+   "reproduce": "c5t verify fixtures/FX-RC --claim FX-RC/q-units --layer units",
+   "number_origin": "receipt",
+   "limit": "units only, not the value"
+  },
+  {
+   "claim_id": "FX-RC/q-closed-form",
+   "claim": "q(t) = C V (1 - exp(-t/RC)) (book eq. 10.8)",
+   "layer": "symbolic",
+   "method": "sympy-equivalence",
+   "verdict": "PASS",
+   "reason": "simplify(lhs - rhs) == 0",
+   "tool": "sympy",
+   "tool_version": "0.0-synthetic",
+   "input_sha256": "34373f3220f4f594535cfbe1dac330e13baf27cc6e000d06b4f64723ad72494a",
+   "criterion_sha256": "bb5830ae3c53459de97c166be21588c34bdcb7b8f7d890c869082e57e31b86c1",
+   "toolchain_sha256": "14cc180dfc47ce8ab72239e8d4852f4a6de6bfb6b62ff0aec2f71ab1c9ef1019",
+   "reproduce": "c5t verify fixtures/FX-RC --claim FX-RC/q-closed-form --layer symbolic",
+   "number_origin": "receipt",
+   "limit": "for R, C > 0 and t >= 0 only"
+  },
+  {
+   "claim_id": "FX-RC/q-closed-form",
+   "claim": "q(t) = C V (1 - exp(-t/RC)) (book eq. 10.8)",
+   "layer": "units",
+   "method": "pint",
+   "verdict": "PASS",
+   "reason": "dimension check matched",
+   "tool": "pint",
+   "tool_version": "0.0-synthetic",
+   "input_sha256": "a23d64dbea88cf39604da9e4cdfec87a9f9b4c8370a0d08c95c72e34b465d89a",
+   "criterion_sha256": "bb5830ae3c53459de97c166be21588c34bdcb7b8f7d890c869082e57e31b86c1",
+   "toolchain_sha256": "bd314e830a7834d38e8a6e184ae6ef41def0cd99513e3e3ff2188d21e4d5de70",
+   "reproduce": "c5t verify fixtures/FX-RC --claim FX-RC/q-closed-form --layer units",
+   "number_origin": "receipt"
+  }
+ ]
+}

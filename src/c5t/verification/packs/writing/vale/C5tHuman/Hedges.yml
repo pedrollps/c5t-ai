@@ -1,0 +1,9 @@
+# Made by c5t.verification.packs.writing.human.vale_rules from human/lexicon.toml. Do not edit by hand.
+extends: existence
+message: '''%s'' hedges; state the opinion directly.'
+level: error
+ignorecase: true
+tokens:
+  - 'some might argue'
+  - 'it could be said that'
+  - 'there is a case to be made'

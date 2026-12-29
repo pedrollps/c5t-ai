@@ -1,0 +1,113 @@
+{
+  "evidence": {
+    "agreement": [
+      {
+        "allowed": 0.0001,
+        "at_time": 0.0,
+        "max_abs_error": 0.0,
+        "peak_reference": 0.9932620528891064,
+        "within": true
+      }
+    ],
+    "reference": {
+      "name": "rc_step_charge",
+      "statement": "v_c(t) = V (1 - exp(-t / (R C)))",
+      "tolerance": {
+        "abs_tol": 1e-06,
+        "rel_tol": 0.0
+      }
+    },
+    "reference_comparison": [
+      {
+        "allowed": 1e-06,
+        "at_time": 2.74,
+        "max_abs_error": 3.73699460265442e-09,
+        "peak_reference": 0.9932620530009145,
+        "within": true
+      },
+      {
+        "allowed": 1e-06,
+        "at_time": 2.74,
+        "max_abs_error": 3.73699460265442e-09,
+        "peak_reference": 0.9932620530009145,
+        "within": true
+      }
+    ],
+    "runs": [
+      {
+        "final_value": 0.9932620528891064,
+        "meta": {
+          "licence": "BSD-3-Clause",
+          "model_hash": "sha256:4afc3a099749a388f5c965e1b7ebd23c355944adf2f28a40cc79d4508cb9bce3",
+          "model_name": "rc",
+          "param_units": {
+            "C": "F",
+            "R": "ohm",
+            "V": "V"
+          },
+          "params": {
+            "C": 0.0001,
+            "R": 10000.0,
+            "V": 1.0
+          },
+          "params_hash": "sha256:6d0d18732bc9efc552396446d99f605e5bfe0d0f2baea7e238455aecd43b0858",
+          "path": "python",
+          "solver": {
+            "atol": 1e-10,
+            "max_step": 0.0,
+            "method": "DOP853",
+            "n_points": 1001,
+            "nfev": 179,
+            "rtol": 1e-08,
+            "t_end": 5.0
+          },
+          "tool": "scipy.integrate.solve_ivp",
+          "tool_version": "1.18.1"
+        },
+        "n_points": 1001,
+        "output": "v_c",
+        "t_end": 5.0,
+        "unit": "V"
+      },
+      {
+        "final_value": 0.9932620528891064,
+        "meta": {
+          "licence": "BSD-3-Clause",
+          "model_hash": "sha256:4afc3a099749a388f5c965e1b7ebd23c355944adf2f28a40cc79d4508cb9bce3",
+          "model_name": "rc",
+          "param_units": {
+            "C": "F",
+            "R": "ohm",
+            "V": "V"
+          },
+          "params": {
+            "C": 0.0001,
+            "R": 10000.0,
+            "V": 1.0
+          },
+          "params_hash": "sha256:6d0d18732bc9efc552396446d99f605e5bfe0d0f2baea7e238455aecd43b0858",
+          "path": "python",
+          "solver": {
+            "atol": 1e-10,
+            "max_step": 0.0,
+            "method": "DOP853",
+            "n_points": 1001,
+            "nfev": 179,
+            "rtol": 1e-08,
+            "t_end": 5.0
+          },
+          "tool": "scipy.integrate.solve_ivp",
+          "tool_version": "1.18.1"
+        },
+        "n_points": 1001,
+        "output": "v_c",
+        "t_end": 5.0,
+        "unit": "V"
+      }
+    ]
+  },
+  "reason": "paths agree and match the reference",
+  "status": "PASS",
+  "unit": "V",
+  "value": 0.0
+}

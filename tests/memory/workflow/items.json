@@ -1,0 +1,3081 @@
+{
+ "note": "SYNTHETIC work-style set made up for the tests (2026-12-22); not real project data.",
+ "items": [
+  {
+   "id": "ADR-0101",
+   "kind": "decision",
+   "scope": "ratio_control",
+   "text": "ADR-0101: Use a PI controller for the CVT ratio loop; derivative action was dropped because the ratio sensor is too noisy.",
+   "status": "verified",
+   "source": "decision"
+  },
+  {
+   "id": "ADR-0102",
+   "kind": "decision",
+   "scope": "ratio_control",
+   "text": "ADR-0102: Maximum percent overshoot of the ratio controller step response is 8 percent.",
+   "status": "verified",
+   "source": "decision"
+  },
+  {
+   "id": "ADR-0103",
+   "kind": "decision",
+   "scope": "ratio_control",
+   "text": "ADR-0103: The ratio loop runs at 1 kHz on the STM32 timer interrupt.",
+   "status": "verified",
+   "source": "decision"
+  },
+  {
+   "id": "ADR-0104",
+   "kind": "decision",
+   "scope": "ratio_control",
+   "text": "ADR-0104: Target damping ratio zeta of the closed ratio loop is 0.7.",
+   "status": "verified",
+   "source": "decision"
+  },
+  {
+   "id": "ADR-0105",
+   "kind": "decision",
+   "scope": "clutch",
+   "text": "ADR-0105: Engagement speed of the centrifugal clutch is set to 1800 rpm.",
+   "status": "verified",
+   "source": "decision"
+  },
+  {
+   "id": "ADR-0106",
+   "kind": "decision",
+   "scope": "clutch",
+   "text": "ADR-0106: Clutch shoe material is sintered bronze instead of organic lining because organic lining glazed in the hill test.",
+   "status": "verified",
+   "source": "decision"
+  },
+  {
+   "id": "ADR-0107",
+   "kind": "decision",
+   "scope": "clutch",
+   "text": "ADR-0107: Clutch spring preload is measured with the bench jig, never estimated from the datasheet.",
+   "status": "verified",
+   "source": "decision"
+  },
+  {
+   "id": "ADR-0108",
+   "kind": "decision",
+   "scope": "battery",
+   "text": "ADR-0108: Battery pack is 4S LiFePO4, 20 Ah, chosen over Li-ion for thermal safety.",
+   "status": "verified",
+   "source": "decision"
+  },
+  {
+   "id": "ADR-0109",
+   "kind": "decision",
+   "scope": "battery",
+   "text": "ADR-0109: Minimum state of charge before a run is 40 percent.",
+   "status": "verified",
+   "source": "decision"
+  },
+  {
+   "id": "ADR-0110",
+   "kind": "decision",
+   "scope": "battery",
+   "text": "ADR-0110: The BMS cuts the motor drive when any cell exceeds 60 degrees Celsius.",
+   "status": "verified",
+   "source": "decision"
+  },
+  {
+   "id": "ADR-0111",
+   "kind": "decision",
+   "scope": "sensors",
+   "text": "ADR-0111: Ratio is estimated from primary and secondary pulley hall sensors, not from the linear potentiometer.",
+   "status": "verified",
+   "source": "decision"
+  },
+  {
+   "id": "ADR-0112",
+   "kind": "decision",
+   "scope": "sensors",
+   "text": "ADR-0112: Hall sensor signals are filtered with a 4-sample moving average.",
+   "status": "verified",
+   "source": "decision"
+  },
+  {
+   "id": "ADR-0113",
+   "kind": "decision",
+   "scope": "sensors",
+   "text": "ADR-0113: CAN bus runs at 500 kbit/s with 11-bit identifiers.",
+   "status": "verified",
+   "source": "decision"
+  },
+  {
+   "id": "ADR-0114",
+   "kind": "decision",
+   "scope": "motor_drive",
+   "text": "ADR-0114: The actuator motor is driven by a DRV8701 H-bridge with current limit at 12 A.",
+   "status": "verified",
+   "source": "decision"
+  },
+  {
+   "id": "ADR-0115",
+   "kind": "decision",
+   "scope": "motor_drive",
+   "text": "ADR-0115: PWM frequency of the actuator drive is 20 kHz to stay above audible noise.",
+   "status": "verified",
+   "source": "decision"
+  },
+  {
+   "id": "ADR-0116",
+   "kind": "decision",
+   "scope": "motor_drive",
+   "text": "ADR-0116: Actuator position loop uses the encoder, with a homing routine at power up.",
+   "status": "verified",
+   "source": "decision"
+  },
+  {
+   "id": "ADR-0117",
+   "kind": "decision",
+   "scope": "thermal",
+   "text": "ADR-0117: Belt temperature limit is 95 degrees Celsius measured by the IR sensor.",
+   "status": "verified",
+   "source": "decision"
+  },
+  {
+   "id": "ADR-0118",
+   "kind": "decision",
+   "scope": "thermal",
+   "text": "ADR-0118: CVT housing gets a 40 mm intake duct after the overheating in the endurance test.",
+   "status": "verified",
+   "source": "decision"
+  },
+  {
+   "id": "ADR-0119",
+   "kind": "decision",
+   "scope": "thermal",
+   "text": "ADR-0119: Thermal model uses a lumped two-node network fitted to the endurance data.",
+   "status": "verified",
+   "source": "decision"
+  },
+  {
+   "id": "ADR-0120",
+   "kind": "decision",
+   "scope": "ratio_control",
+   "text": "ADR-0120: Gain scheduling on vehicle speed was rejected; a single gain set is used.",
+   "status": "verified",
+   "source": "decision"
+  },
+  {
+   "id": "PARAM-00-v2",
+   "kind": "param",
+   "scope": "ratio_control",
+   "text": "Proportional gain Kp of the ratio loop is 1.6 after the oscillation fix.",
+   "status": "verified",
+   "source": "decision"
+  },
+  {
+   "id": "PARAM-00-v1",
+   "kind": "param",
+   "scope": "ratio_control",
+   "text": "Proportional gain Kp of the ratio loop is 2.5.",
+   "status": "superseded",
+   "source": "decision",
+   "superseded_by": "PARAM-00-v2"
+  },
+  {
+   "id": "PARAM-01-v2",
+   "kind": "param",
+   "scope": "ratio_control",
+   "text": "Integral gain Ki of the ratio loop is 0.6.",
+   "status": "verified",
+   "source": "decision"
+  },
+  {
+   "id": "PARAM-01-v1",
+   "kind": "param",
+   "scope": "ratio_control",
+   "text": "Integral gain Ki of the ratio loop is 0.9.",
+   "status": "superseded",
+   "source": "decision",
+   "superseded_by": "PARAM-01-v2"
+  },
+  {
+   "id": "PARAM-02-v2",
+   "kind": "param",
+   "scope": "clutch",
+   "text": "Clutch flyweight mass is 72 g per arm.",
+   "status": "verified",
+   "source": "decision"
+  },
+  {
+   "id": "PARAM-02-v1",
+   "kind": "param",
+   "scope": "clutch",
+   "text": "Clutch flyweight mass is 85 g per arm.",
+   "status": "superseded",
+   "source": "decision",
+   "superseded_by": "PARAM-02-v2"
+  },
+  {
+   "id": "PARAM-03-v2",
+   "kind": "param",
+   "scope": "battery",
+   "text": "Pack fuse rating is 40 A.",
+   "status": "verified",
+   "source": "decision"
+  },
+  {
+   "id": "PARAM-03-v1",
+   "kind": "param",
+   "scope": "battery",
+   "text": "Pack fuse rating is 30 A.",
+   "status": "superseded",
+   "source": "decision",
+   "superseded_by": "PARAM-03-v2"
+  },
+  {
+   "id": "PARAM-04-v2",
+   "kind": "param",
+   "scope": "sensors",
+   "text": "Hall sensor sample rate is 5 kHz.",
+   "status": "verified",
+   "source": "decision"
+  },
+  {
+   "id": "PARAM-04-v1",
+   "kind": "param",
+   "scope": "sensors",
+   "text": "Hall sensor sample rate is 2 kHz.",
+   "status": "superseded",
+   "source": "decision",
+   "superseded_by": "PARAM-04-v2"
+  },
+  {
+   "id": "PARAM-05-v2",
+   "kind": "param",
+   "scope": "motor_drive",
+   "text": "Actuator current limit is 12 A after the stall test.",
+   "status": "verified",
+   "source": "decision"
+  },
+  {
+   "id": "PARAM-05-v1",
+   "kind": "param",
+   "scope": "motor_drive",
+   "text": "Actuator current limit is 8 A.",
+   "status": "superseded",
+   "source": "decision",
+   "superseded_by": "PARAM-05-v2"
+  },
+  {
+   "id": "PARAM-06-v2",
+   "kind": "param",
+   "scope": "thermal",
+   "text": "IR sensor emissivity setting is 0.90 for the rubber belt.",
+   "status": "verified",
+   "source": "decision"
+  },
+  {
+   "id": "PARAM-06-v1",
+   "kind": "param",
+   "scope": "thermal",
+   "text": "IR sensor emissivity setting is 0.95.",
+   "status": "superseded",
+   "source": "decision",
+   "superseded_by": "PARAM-06-v2"
+  },
+  {
+   "id": "PARAM-07-v2",
+   "kind": "param",
+   "scope": "clutch",
+   "text": "Secondary spring rate is 11 N/mm.",
+   "status": "verified",
+   "source": "decision"
+  },
+  {
+   "id": "PARAM-07-v1",
+   "kind": "param",
+   "scope": "clutch",
+   "text": "Secondary spring rate is 9 N/mm.",
+   "status": "superseded",
+   "source": "decision",
+   "superseded_by": "PARAM-07-v2"
+  },
+  {
+   "id": "EQ-01",
+   "kind": "equation",
+   "scope": "ratio_control",
+   "text": "EQ-01: CVT ratio i = r_secondary / r_primary, the ratio of effective pulley radii.",
+   "status": "verified",
+   "source": "decision"
+  },
+  {
+   "id": "EQ-02",
+   "kind": "equation",
+   "scope": "ratio_control",
+   "text": "EQ-02: Closed-loop bandwidth estimate omega_b = omega_n * sqrt(1 - 2 zeta^2 + sqrt(4 zeta^4 - 4 zeta^2 + 2)).",
+   "status": "verified",
+   "source": "decision"
+  },
+  {
+   "id": "EQ-03",
+   "kind": "equation",
+   "scope": "clutch",
+   "text": "EQ-03: Centrifugal force on the flyweight F = m * omega^2 * r.",
+   "status": "verified",
+   "source": "decision"
+  },
+  {
+   "id": "EQ-04",
+   "kind": "equation",
+   "scope": "clutch",
+   "text": "EQ-04: Clutch torque capacity T = mu * F_n * r_eff * n_shoes.",
+   "status": "verified",
+   "source": "decision"
+  },
+  {
+   "id": "EQ-05",
+   "kind": "equation",
+   "scope": "battery",
+   "text": "EQ-05: Pack energy E = V_nominal * C_Ah, 12.8 V * 20 Ah = 256 Wh.",
+   "status": "verified",
+   "source": "decision"
+  },
+  {
+   "id": "EQ-06",
+   "kind": "equation",
+   "scope": "thermal",
+   "text": "EQ-06: Belt heat input Q = (1 - eta) * P_engine.",
+   "status": "verified",
+   "source": "decision"
+  },
+  {
+   "id": "EQ-07",
+   "kind": "equation",
+   "scope": "thermal",
+   "text": "EQ-07: Lumped thermal node: C dT/dt = Q - (T - T_amb) / R_th.",
+   "status": "verified",
+   "source": "decision"
+  },
+  {
+   "id": "EQ-08",
+   "kind": "equation",
+   "scope": "motor_drive",
+   "text": "EQ-08: Motor torque T_m = k_t * I.",
+   "status": "verified",
+   "source": "decision"
+  },
+  {
+   "id": "EQ-09",
+   "kind": "equation",
+   "scope": "sensors",
+   "text": "EQ-09: Shaft speed n = 60 * f_pulse / pulses_per_rev.",
+   "status": "verified",
+   "source": "decision"
+  },
+  {
+   "id": "EQ-10",
+   "kind": "equation",
+   "scope": "ratio_control",
+   "text": "EQ-10: Discrete PI: u[k] = u[k-1] + Kp (e[k] - e[k-1]) + Ki Ts e[k].",
+   "status": "verified",
+   "source": "decision"
+  },
+  {
+   "id": "DEAD-00",
+   "kind": "dead_end",
+   "scope": "ratio_control",
+   "text": "Dead end: raising Kp above 2.5 made the ratio oscillate at 6 Hz. error_fp=84432ab0 diff=8dd1d1035074",
+   "status": "verified",
+   "source": "judge",
+   "error_fp": "84432ab0",
+   "diff": "8dd1d1035074"
+  },
+  {
+   "id": "DEAD-01",
+   "kind": "dead_end",
+   "scope": "ratio_control",
+   "text": "Dead end: adding a derivative term amplified hall sensor noise. error_fp=a3788d9f diff=6e187f35a2a6",
+   "status": "verified",
+   "source": "judge",
+   "error_fp": "a3788d9f",
+   "diff": "6e187f35a2a6"
+  },
+  {
+   "id": "DEAD-02",
+   "kind": "dead_end",
+   "scope": "ratio_control",
+   "text": "Dead end: anti-windup by clamping the integrator caused a ratio jump at launch. error_fp=66dbc56d diff=f191b2e6c409",
+   "status": "verified",
+   "source": "judge",
+   "error_fp": "66dbc56d",
+   "diff": "f191b2e6c409"
+  },
+  {
+   "id": "DEAD-03",
+   "kind": "dead_end",
+   "scope": "ratio_control",
+   "text": "Dead end: feedforward from throttle position overshot on tip-in. error_fp=77c1e35e diff=d0d534d7e08f",
+   "status": "verified",
+   "source": "judge",
+   "error_fp": "77c1e35e",
+   "diff": "d0d534d7e08f"
+  },
+  {
+   "id": "DEAD-04",
+   "kind": "dead_end",
+   "scope": "ratio_control",
+   "text": "Dead end: running the loop at 200 Hz caused aliasing of the belt slip. error_fp=6cf61a76 diff=972fc588cacb",
+   "status": "verified",
+   "source": "judge",
+   "error_fp": "6cf61a76",
+   "diff": "972fc588cacb"
+  },
+  {
+   "id": "DEAD-05",
+   "kind": "dead_end",
+   "scope": "clutch",
+   "text": "Dead end: lighter 60 g flyweights engaged too late on the hill. error_fp=7df7df37 diff=636058926039",
+   "status": "verified",
+   "source": "judge",
+   "error_fp": "7df7df37",
+   "diff": "636058926039"
+  },
+  {
+   "id": "DEAD-06",
+   "kind": "dead_end",
+   "scope": "clutch",
+   "text": "Dead end: organic lining glazed after three hill runs. error_fp=96ad14e1 diff=13970d02f383",
+   "status": "verified",
+   "source": "judge",
+   "error_fp": "96ad14e1",
+   "diff": "13970d02f383"
+  },
+  {
+   "id": "DEAD-07",
+   "kind": "dead_end",
+   "scope": "clutch",
+   "text": "Dead end: stiffer engagement spring stalled the engine at launch. error_fp=29144c3f diff=42992e385302",
+   "status": "verified",
+   "source": "judge",
+   "error_fp": "29144c3f",
+   "diff": "42992e385302"
+  },
+  {
+   "id": "DEAD-08",
+   "kind": "dead_end",
+   "scope": "clutch",
+   "text": "Dead end: greasing the clutch pivots contaminated the shoes. error_fp=1d6a7ea7 diff=28fd07138920",
+   "status": "verified",
+   "source": "judge",
+   "error_fp": "1d6a7ea7",
+   "diff": "28fd07138920"
+  },
+  {
+   "id": "DEAD-09",
+   "kind": "dead_end",
+   "scope": "clutch",
+   "text": "Dead end: estimating spring preload from the datasheet was 30 percent off. error_fp=26f7d552 diff=6da666f7acb8",
+   "status": "verified",
+   "source": "judge",
+   "error_fp": "26f7d552",
+   "diff": "6da666f7acb8"
+  },
+  {
+   "id": "DEAD-10",
+   "kind": "dead_end",
+   "scope": "battery",
+   "text": "Dead end: Li-ion pack exceeded 60 C in the endurance run. error_fp=1e577f35 diff=c2945f5749f2",
+   "status": "verified",
+   "source": "judge",
+   "error_fp": "1e577f35",
+   "diff": "c2945f5749f2"
+  },
+  {
+   "id": "DEAD-11",
+   "kind": "dead_end",
+   "scope": "battery",
+   "text": "Dead end: balancing at 10 mA could not keep cells together. error_fp=01ab0dda diff=42ddd474f3a4",
+   "status": "verified",
+   "source": "judge",
+   "error_fp": "01ab0dda",
+   "diff": "42ddd474f3a4"
+  },
+  {
+   "id": "DEAD-12",
+   "kind": "dead_end",
+   "scope": "battery",
+   "text": "Dead end: a 30 A fuse blew during actuator stall. error_fp=53967106 diff=f3443e3cccc2",
+   "status": "verified",
+   "source": "judge",
+   "error_fp": "53967106",
+   "diff": "f3443e3cccc2"
+  },
+  {
+   "id": "DEAD-13",
+   "kind": "dead_end",
+   "scope": "battery",
+   "text": "Dead end: sharing ground with the ignition caused BMS resets. error_fp=aefbadb4 diff=b668bebc829c",
+   "status": "verified",
+   "source": "judge",
+   "error_fp": "aefbadb4",
+   "diff": "b668bebc829c"
+  },
+  {
+   "id": "DEAD-14",
+   "kind": "dead_end",
+   "scope": "battery",
+   "text": "Dead end: charging at 1C warmed the pack too much in the box. error_fp=2af90b07 diff=8ba6573e85dc",
+   "status": "verified",
+   "source": "judge",
+   "error_fp": "2af90b07",
+   "diff": "8ba6573e85dc"
+  },
+  {
+   "id": "DEAD-15",
+   "kind": "dead_end",
+   "scope": "sensors",
+   "text": "Dead end: linear potentiometer wore out after 2 hours of vibration. error_fp=6a5aba41 diff=114aea261682",
+   "status": "verified",
+   "source": "judge",
+   "error_fp": "6a5aba41",
+   "diff": "114aea261682"
+  },
+  {
+   "id": "DEAD-16",
+   "kind": "dead_end",
+   "scope": "sensors",
+   "text": "Dead end: unshielded hall cable picked up ignition noise. error_fp=d706fed0 diff=c25b224a0887",
+   "status": "verified",
+   "source": "judge",
+   "error_fp": "d706fed0",
+   "diff": "c25b224a0887"
+  },
+  {
+   "id": "DEAD-17",
+   "kind": "dead_end",
+   "scope": "sensors",
+   "text": "Dead end: 8-sample filter added too much delay to the ratio estimate. error_fp=ff8348a6 diff=e6a7472dd320",
+   "status": "verified",
+   "source": "judge",
+   "error_fp": "ff8348a6",
+   "diff": "e6a7472dd320"
+  },
+  {
+   "id": "DEAD-18",
+   "kind": "dead_end",
+   "scope": "sensors",
+   "text": "Dead end: CAN at 1 Mbit/s had errors on the long harness. error_fp=c42e3638 diff=3175c1ac2f3f",
+   "status": "verified",
+   "source": "judge",
+   "error_fp": "c42e3638",
+   "diff": "3175c1ac2f3f"
+  },
+  {
+   "id": "DEAD-19",
+   "kind": "dead_end",
+   "scope": "sensors",
+   "text": "Dead end: sampling halls at 2 kHz missed pulses at top speed. error_fp=7ac85fef diff=7b624685fedc",
+   "status": "verified",
+   "source": "judge",
+   "error_fp": "7ac85fef",
+   "diff": "7b624685fedc"
+  },
+  {
+   "id": "DEAD-20",
+   "kind": "dead_end",
+   "scope": "motor_drive",
+   "text": "Dead end: PWM at 8 kHz was audible and annoyed the judges. error_fp=75233652 diff=88b98bcbde57",
+   "status": "verified",
+   "source": "judge",
+   "error_fp": "75233652",
+   "diff": "88b98bcbde57"
+  },
+  {
+   "id": "DEAD-21",
+   "kind": "dead_end",
+   "scope": "motor_drive",
+   "text": "Dead end: current limit of 8 A stalled the actuator under load. error_fp=b7b41b05 diff=7a1ab46fb847",
+   "status": "verified",
+   "source": "judge",
+   "error_fp": "b7b41b05",
+   "diff": "7a1ab46fb847"
+  },
+  {
+   "id": "DEAD-22",
+   "kind": "dead_end",
+   "scope": "motor_drive",
+   "text": "Dead end: homing against the hard stop bent the lead screw. error_fp=00c58275 diff=2a704c5944c4",
+   "status": "verified",
+   "source": "judge",
+   "error_fp": "00c58275",
+   "diff": "2a704c5944c4"
+  },
+  {
+   "id": "DEAD-23",
+   "kind": "dead_end",
+   "scope": "motor_drive",
+   "text": "Dead end: the L298 driver overheated at 5 A. error_fp=9078be51 diff=0fca00b53e48",
+   "status": "verified",
+   "source": "judge",
+   "error_fp": "9078be51",
+   "diff": "0fca00b53e48"
+  },
+  {
+   "id": "DEAD-24",
+   "kind": "dead_end",
+   "scope": "motor_drive",
+   "text": "Dead end: open-loop step counting lost position after vibration. error_fp=a801caca diff=877ed2ce71cc",
+   "status": "verified",
+   "source": "judge",
+   "error_fp": "a801caca",
+   "diff": "877ed2ce71cc"
+  },
+  {
+   "id": "DEAD-25",
+   "kind": "dead_end",
+   "scope": "thermal",
+   "text": "Dead end: the CVT cover without a duct reached 110 C on the belt. error_fp=cfd0a342 diff=858600b45715",
+   "status": "verified",
+   "source": "judge",
+   "error_fp": "cfd0a342",
+   "diff": "858600b45715"
+  },
+  {
+   "id": "DEAD-26",
+   "kind": "dead_end",
+   "scope": "thermal",
+   "text": "Dead end: a single-node thermal model missed the cover lag. error_fp=8d818d96 diff=a488ea4a7d33",
+   "status": "verified",
+   "source": "judge",
+   "error_fp": "8d818d96",
+   "diff": "a488ea4a7d33"
+  },
+  {
+   "id": "DEAD-27",
+   "kind": "dead_end",
+   "scope": "thermal",
+   "text": "Dead end: emissivity 0.95 read the rubber belt 6 C low. error_fp=2ed368ef diff=12828358a0ff",
+   "status": "verified",
+   "source": "judge",
+   "error_fp": "2ed368ef",
+   "diff": "12828358a0ff"
+  },
+  {
+   "id": "DEAD-28",
+   "kind": "dead_end",
+   "scope": "thermal",
+   "text": "Dead end: painting the housing black did not lower belt temperature. error_fp=d9f4b9b5 diff=ab74deb9634a",
+   "status": "verified",
+   "source": "judge",
+   "error_fp": "d9f4b9b5",
+   "diff": "ab74deb9634a"
+  },
+  {
+   "id": "DEAD-29",
+   "kind": "dead_end",
+   "scope": "thermal",
+   "text": "Dead end: a 25 mm duct moved too little air. error_fp=5d401b92 diff=ca211d33b5dd",
+   "status": "verified",
+   "source": "judge",
+   "error_fp": "5d401b92",
+   "diff": "ca211d33b5dd"
+  },
+  {
+   "id": "RUN-1000",
+   "kind": "run_log",
+   "scope": "clutch",
+   "text": "Run 1000: inspected hall sensors and ratio loop; reading 29.8; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1001",
+   "kind": "run_log",
+   "scope": "ratio_control",
+   "text": "Run 1001: tested hall sensors and IR sensor; reading 71.1; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1002",
+   "kind": "run_log",
+   "scope": "motor_drive",
+   "text": "Run 1002: retuned ratio loop and clutch; reading 28.3; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1003",
+   "kind": "run_log",
+   "scope": "thermal",
+   "text": "Run 1003: retuned ratio loop and flyweights; reading 86.1; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1004",
+   "kind": "run_log",
+   "scope": "ratio_control",
+   "text": "Run 1004: recorded BMS and hall sensors; reading 70.9; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1005",
+   "kind": "run_log",
+   "scope": "clutch",
+   "text": "Run 1005: measured belt and spring; reading 41.2; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1006",
+   "kind": "run_log",
+   "scope": "sensors",
+   "text": "Run 1006: re-ran CVT housing and duct; reading 12.7; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1007",
+   "kind": "run_log",
+   "scope": "ratio_control",
+   "text": "Run 1007: re-ran hall sensors and belt; reading 72.6; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1008",
+   "kind": "run_log",
+   "scope": "sensors",
+   "text": "Run 1008: tested encoder and flyweights; reading 116.8; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1009",
+   "kind": "run_log",
+   "scope": "motor_drive",
+   "text": "Run 1009: inspected pack and flyweights; reading 99.6; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1010",
+   "kind": "run_log",
+   "scope": "ratio_control",
+   "text": "Run 1010: retuned spring and CAN bus; reading 84.7; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1011",
+   "kind": "run_log",
+   "scope": "clutch",
+   "text": "Run 1011: inspected PI gains and duct; reading 118.2; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1012",
+   "kind": "run_log",
+   "scope": "battery",
+   "text": "Run 1012: inspected hall sensors and CVT housing; reading 54.7; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1013",
+   "kind": "run_log",
+   "scope": "battery",
+   "text": "Run 1013: re-ran belt and PWM; reading 25.5; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1014",
+   "kind": "run_log",
+   "scope": "clutch",
+   "text": "Run 1014: checked pack and CAN bus; reading 64.3; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1015",
+   "kind": "run_log",
+   "scope": "thermal",
+   "text": "Run 1015: measured belt and PI gains; reading 32.8; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1016",
+   "kind": "run_log",
+   "scope": "ratio_control",
+   "text": "Run 1016: re-ran PI gains and IR sensor; reading 101.2; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1017",
+   "kind": "run_log",
+   "scope": "sensors",
+   "text": "Run 1017: logged PI gains and BMS; reading 96.7; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1018",
+   "kind": "run_log",
+   "scope": "motor_drive",
+   "text": "Run 1018: retuned flyweights and clutch; reading 109.6; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1019",
+   "kind": "run_log",
+   "scope": "thermal",
+   "text": "Run 1019: recorded IR sensor and hall sensors; reading 47.8; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1020",
+   "kind": "run_log",
+   "scope": "thermal",
+   "text": "Run 1020: inspected encoder and pack; reading 17.2; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1021",
+   "kind": "run_log",
+   "scope": "sensors",
+   "text": "Run 1021: measured flyweights and spring; reading 107.8; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1022",
+   "kind": "run_log",
+   "scope": "ratio_control",
+   "text": "Run 1022: checked spring and hall sensors; reading 61.4; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1023",
+   "kind": "run_log",
+   "scope": "clutch",
+   "text": "Run 1023: tested clutch and BMS; reading 18.8; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1024",
+   "kind": "run_log",
+   "scope": "motor_drive",
+   "text": "Run 1024: tested BMS and CAN bus; reading 46.5; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1025",
+   "kind": "run_log",
+   "scope": "ratio_control",
+   "text": "Run 1025: inspected encoder and flyweights; reading 116.5; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1026",
+   "kind": "run_log",
+   "scope": "battery",
+   "text": "Run 1026: inspected hall sensors and IR sensor; reading 92.3; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1027",
+   "kind": "run_log",
+   "scope": "ratio_control",
+   "text": "Run 1027: measured hall sensors and actuator; reading 19.4; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1028",
+   "kind": "run_log",
+   "scope": "ratio_control",
+   "text": "Run 1028: checked flyweights and PWM; reading 61.2; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1029",
+   "kind": "run_log",
+   "scope": "clutch",
+   "text": "Run 1029: retuned CAN bus and BMS; reading 18.8; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1030",
+   "kind": "run_log",
+   "scope": "ratio_control",
+   "text": "Run 1030: re-ran ratio loop and CAN bus; reading 58.9; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1031",
+   "kind": "run_log",
+   "scope": "clutch",
+   "text": "Run 1031: inspected spring and encoder; reading 29.1; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1032",
+   "kind": "run_log",
+   "scope": "motor_drive",
+   "text": "Run 1032: recorded pack and clutch; reading 98.0; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1033",
+   "kind": "run_log",
+   "scope": "clutch",
+   "text": "Run 1033: recorded actuator and pack; reading 113.6; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1034",
+   "kind": "run_log",
+   "scope": "motor_drive",
+   "text": "Run 1034: measured flyweights and PWM; reading 115.7; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1035",
+   "kind": "run_log",
+   "scope": "thermal",
+   "text": "Run 1035: inspected CVT housing and spring; reading 48.2; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1036",
+   "kind": "run_log",
+   "scope": "clutch",
+   "text": "Run 1036: recorded spring and PI gains; reading 15.0; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1037",
+   "kind": "run_log",
+   "scope": "clutch",
+   "text": "Run 1037: logged pack and belt; reading 70.8; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1038",
+   "kind": "run_log",
+   "scope": "ratio_control",
+   "text": "Run 1038: tested PI gains and ratio loop; reading 85.1; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1039",
+   "kind": "run_log",
+   "scope": "ratio_control",
+   "text": "Run 1039: logged PI gains and clutch; reading 103.2; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1040",
+   "kind": "run_log",
+   "scope": "clutch",
+   "text": "Run 1040: recorded PI gains and actuator; reading 26.1; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1041",
+   "kind": "run_log",
+   "scope": "clutch",
+   "text": "Run 1041: recorded PWM and hall sensors; reading 97.0; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1042",
+   "kind": "run_log",
+   "scope": "sensors",
+   "text": "Run 1042: measured hall sensors and clutch; reading 42.8; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1043",
+   "kind": "run_log",
+   "scope": "thermal",
+   "text": "Run 1043: logged encoder and BMS; reading 81.0; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1044",
+   "kind": "run_log",
+   "scope": "ratio_control",
+   "text": "Run 1044: measured hall sensors and ratio loop; reading 87.5; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1045",
+   "kind": "run_log",
+   "scope": "clutch",
+   "text": "Run 1045: retuned PI gains and hall sensors; reading 64.6; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1046",
+   "kind": "run_log",
+   "scope": "ratio_control",
+   "text": "Run 1046: inspected BMS and pack; reading 55.8; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1047",
+   "kind": "run_log",
+   "scope": "motor_drive",
+   "text": "Run 1047: tested encoder and duct; reading 6.5; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1048",
+   "kind": "run_log",
+   "scope": "sensors",
+   "text": "Run 1048: retuned ratio loop and clutch; reading 20.4; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1049",
+   "kind": "run_log",
+   "scope": "clutch",
+   "text": "Run 1049: measured PWM and hall sensors; reading 108.3; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1050",
+   "kind": "run_log",
+   "scope": "sensors",
+   "text": "Run 1050: measured duct and ratio loop; reading 32.2; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1051",
+   "kind": "run_log",
+   "scope": "battery",
+   "text": "Run 1051: recorded CAN bus and CVT housing; reading 19.0; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1052",
+   "kind": "run_log",
+   "scope": "ratio_control",
+   "text": "Run 1052: logged CVT housing and ratio loop; reading 89.9; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1053",
+   "kind": "run_log",
+   "scope": "motor_drive",
+   "text": "Run 1053: recorded clutch and CAN bus; reading 60.6; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1054",
+   "kind": "run_log",
+   "scope": "ratio_control",
+   "text": "Run 1054: tested belt and ratio loop; reading 102.2; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1055",
+   "kind": "run_log",
+   "scope": "motor_drive",
+   "text": "Run 1055: retuned pack and IR sensor; reading 48.8; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1056",
+   "kind": "run_log",
+   "scope": "sensors",
+   "text": "Run 1056: logged PI gains and CAN bus; reading 74.5; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1057",
+   "kind": "run_log",
+   "scope": "thermal",
+   "text": "Run 1057: inspected IR sensor and encoder; reading 24.9; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1058",
+   "kind": "run_log",
+   "scope": "thermal",
+   "text": "Run 1058: inspected IR sensor and hall sensors; reading 47.8; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1059",
+   "kind": "run_log",
+   "scope": "ratio_control",
+   "text": "Run 1059: re-ran CAN bus and PI gains; reading 111.5; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1060",
+   "kind": "run_log",
+   "scope": "clutch",
+   "text": "Run 1060: tested ratio loop and PI gains; reading 9.3; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1061",
+   "kind": "run_log",
+   "scope": "clutch",
+   "text": "Run 1061: re-ran flyweights and pack; reading 105.8; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1062",
+   "kind": "run_log",
+   "scope": "motor_drive",
+   "text": "Run 1062: checked spring and actuator; reading 52.9; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1063",
+   "kind": "run_log",
+   "scope": "motor_drive",
+   "text": "Run 1063: logged CAN bus and PWM; reading 80.3; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1064",
+   "kind": "run_log",
+   "scope": "clutch",
+   "text": "Run 1064: tested CAN bus and encoder; reading 112.7; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1065",
+   "kind": "run_log",
+   "scope": "clutch",
+   "text": "Run 1065: tested flyweights and clutch; reading 89.2; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1066",
+   "kind": "run_log",
+   "scope": "clutch",
+   "text": "Run 1066: retuned flyweights and actuator; reading 86.3; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1067",
+   "kind": "run_log",
+   "scope": "ratio_control",
+   "text": "Run 1067: recorded flyweights and PWM; reading 30.5; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1068",
+   "kind": "run_log",
+   "scope": "ratio_control",
+   "text": "Run 1068: measured pack and IR sensor; reading 99.6; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1069",
+   "kind": "run_log",
+   "scope": "battery",
+   "text": "Run 1069: checked ratio loop and belt; reading 76.6; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1070",
+   "kind": "run_log",
+   "scope": "sensors",
+   "text": "Run 1070: recorded belt and spring; reading 66.4; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1071",
+   "kind": "run_log",
+   "scope": "thermal",
+   "text": "Run 1071: tested ratio loop and clutch; reading 113.4; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1072",
+   "kind": "run_log",
+   "scope": "motor_drive",
+   "text": "Run 1072: logged actuator and flyweights; reading 100.2; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1073",
+   "kind": "run_log",
+   "scope": "battery",
+   "text": "Run 1073: checked actuator and CVT housing; reading 5.5; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1074",
+   "kind": "run_log",
+   "scope": "clutch",
+   "text": "Run 1074: re-ran clutch and encoder; reading 25.6; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1075",
+   "kind": "run_log",
+   "scope": "thermal",
+   "text": "Run 1075: measured hall sensors and belt; reading 116.9; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1076",
+   "kind": "run_log",
+   "scope": "clutch",
+   "text": "Run 1076: retuned actuator and encoder; reading 103.8; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1077",
+   "kind": "run_log",
+   "scope": "battery",
+   "text": "Run 1077: checked BMS and ratio loop; reading 88.5; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1078",
+   "kind": "run_log",
+   "scope": "thermal",
+   "text": "Run 1078: retuned BMS and duct; reading 32.4; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1079",
+   "kind": "run_log",
+   "scope": "clutch",
+   "text": "Run 1079: logged hall sensors and CVT housing; reading 103.1; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1080",
+   "kind": "run_log",
+   "scope": "clutch",
+   "text": "Run 1080: recorded CVT housing and BMS; reading 42.3; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1081",
+   "kind": "run_log",
+   "scope": "battery",
+   "text": "Run 1081: retuned PI gains and ratio loop; reading 48.1; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1082",
+   "kind": "run_log",
+   "scope": "motor_drive",
+   "text": "Run 1082: inspected pack and duct; reading 42.5; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1083",
+   "kind": "run_log",
+   "scope": "ratio_control",
+   "text": "Run 1083: re-ran duct and IR sensor; reading 112.7; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1084",
+   "kind": "run_log",
+   "scope": "motor_drive",
+   "text": "Run 1084: inspected flyweights and pack; reading 5.1; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1085",
+   "kind": "run_log",
+   "scope": "motor_drive",
+   "text": "Run 1085: re-ran BMS and belt; reading 52.6; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1086",
+   "kind": "run_log",
+   "scope": "thermal",
+   "text": "Run 1086: retuned hall sensors and CVT housing; reading 30.9; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1087",
+   "kind": "run_log",
+   "scope": "ratio_control",
+   "text": "Run 1087: retuned BMS and ratio loop; reading 44.0; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1088",
+   "kind": "run_log",
+   "scope": "ratio_control",
+   "text": "Run 1088: re-ran IR sensor and CAN bus; reading 79.8; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1089",
+   "kind": "run_log",
+   "scope": "battery",
+   "text": "Run 1089: inspected CAN bus and flyweights; reading 80.2; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1090",
+   "kind": "run_log",
+   "scope": "clutch",
+   "text": "Run 1090: inspected duct and spring; reading 66.8; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1091",
+   "kind": "run_log",
+   "scope": "clutch",
+   "text": "Run 1091: measured BMS and IR sensor; reading 81.4; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1092",
+   "kind": "run_log",
+   "scope": "clutch",
+   "text": "Run 1092: logged CAN bus and CVT housing; reading 36.8; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1093",
+   "kind": "run_log",
+   "scope": "sensors",
+   "text": "Run 1093: re-ran BMS and duct; reading 56.1; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1094",
+   "kind": "run_log",
+   "scope": "thermal",
+   "text": "Run 1094: recorded CVT housing and flyweights; reading 95.4; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1095",
+   "kind": "run_log",
+   "scope": "thermal",
+   "text": "Run 1095: tested belt and IR sensor; reading 34.4; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1096",
+   "kind": "run_log",
+   "scope": "clutch",
+   "text": "Run 1096: retuned IR sensor and clutch; reading 80.9; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1097",
+   "kind": "run_log",
+   "scope": "sensors",
+   "text": "Run 1097: logged CVT housing and pack; reading 6.0; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1098",
+   "kind": "run_log",
+   "scope": "motor_drive",
+   "text": "Run 1098: measured pack and PI gains; reading 106.4; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1099",
+   "kind": "run_log",
+   "scope": "clutch",
+   "text": "Run 1099: measured CVT housing and spring; reading 59.6; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1100",
+   "kind": "run_log",
+   "scope": "ratio_control",
+   "text": "Run 1100: logged actuator and IR sensor; reading 107.2; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1101",
+   "kind": "run_log",
+   "scope": "thermal",
+   "text": "Run 1101: checked BMS and hall sensors; reading 96.6; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1102",
+   "kind": "run_log",
+   "scope": "ratio_control",
+   "text": "Run 1102: retuned encoder and ratio loop; reading 110.1; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1103",
+   "kind": "run_log",
+   "scope": "motor_drive",
+   "text": "Run 1103: recorded encoder and pack; reading 80.3; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1104",
+   "kind": "run_log",
+   "scope": "thermal",
+   "text": "Run 1104: recorded IR sensor and duct; reading 73.7; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1105",
+   "kind": "run_log",
+   "scope": "thermal",
+   "text": "Run 1105: recorded BMS and PWM; reading 107.7; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1106",
+   "kind": "run_log",
+   "scope": "thermal",
+   "text": "Run 1106: inspected PWM and PI gains; reading 90.3; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1107",
+   "kind": "run_log",
+   "scope": "battery",
+   "text": "Run 1107: recorded flyweights and duct; reading 75.4; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1108",
+   "kind": "run_log",
+   "scope": "battery",
+   "text": "Run 1108: inspected encoder and clutch; reading 28.5; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1109",
+   "kind": "run_log",
+   "scope": "clutch",
+   "text": "Run 1109: tested IR sensor and encoder; reading 17.0; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1110",
+   "kind": "run_log",
+   "scope": "ratio_control",
+   "text": "Run 1110: checked duct and spring; reading 84.9; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1111",
+   "kind": "run_log",
+   "scope": "sensors",
+   "text": "Run 1111: re-ran BMS and CVT housing; reading 65.3; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1112",
+   "kind": "run_log",
+   "scope": "motor_drive",
+   "text": "Run 1112: measured clutch and hall sensors; reading 47.0; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1113",
+   "kind": "run_log",
+   "scope": "battery",
+   "text": "Run 1113: measured ratio loop and BMS; reading 57.5; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1114",
+   "kind": "run_log",
+   "scope": "sensors",
+   "text": "Run 1114: measured CAN bus and duct; reading 102.5; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1115",
+   "kind": "run_log",
+   "scope": "sensors",
+   "text": "Run 1115: retuned PI gains and PWM; reading 33.1; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1116",
+   "kind": "run_log",
+   "scope": "sensors",
+   "text": "Run 1116: re-ran ratio loop and CVT housing; reading 80.4; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1117",
+   "kind": "run_log",
+   "scope": "motor_drive",
+   "text": "Run 1117: recorded belt and BMS; reading 110.4; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1118",
+   "kind": "run_log",
+   "scope": "thermal",
+   "text": "Run 1118: measured ratio loop and encoder; reading 71.2; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1119",
+   "kind": "run_log",
+   "scope": "sensors",
+   "text": "Run 1119: measured ratio loop and clutch; reading 16.7; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1120",
+   "kind": "run_log",
+   "scope": "clutch",
+   "text": "Run 1120: inspected belt and ratio loop; reading 45.8; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1121",
+   "kind": "run_log",
+   "scope": "sensors",
+   "text": "Run 1121: re-ran encoder and belt; reading 91.5; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1122",
+   "kind": "run_log",
+   "scope": "ratio_control",
+   "text": "Run 1122: measured flyweights and duct; reading 30.6; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1123",
+   "kind": "run_log",
+   "scope": "battery",
+   "text": "Run 1123: logged PWM and ratio loop; reading 120.0; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1124",
+   "kind": "run_log",
+   "scope": "thermal",
+   "text": "Run 1124: tested PI gains and IR sensor; reading 93.9; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1125",
+   "kind": "run_log",
+   "scope": "clutch",
+   "text": "Run 1125: logged clutch and duct; reading 114.0; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1126",
+   "kind": "run_log",
+   "scope": "sensors",
+   "text": "Run 1126: checked ratio loop and CAN bus; reading 29.0; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1127",
+   "kind": "run_log",
+   "scope": "battery",
+   "text": "Run 1127: retuned hall sensors and CAN bus; reading 56.1; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1128",
+   "kind": "run_log",
+   "scope": "clutch",
+   "text": "Run 1128: tested spring and pack; reading 93.4; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1129",
+   "kind": "run_log",
+   "scope": "motor_drive",
+   "text": "Run 1129: logged CAN bus and clutch; reading 111.5; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1130",
+   "kind": "run_log",
+   "scope": "thermal",
+   "text": "Run 1130: retuned duct and CVT housing; reading 9.6; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1131",
+   "kind": "run_log",
+   "scope": "motor_drive",
+   "text": "Run 1131: inspected PI gains and clutch; reading 102.1; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1132",
+   "kind": "run_log",
+   "scope": "sensors",
+   "text": "Run 1132: logged hall sensors and duct; reading 42.0; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1133",
+   "kind": "run_log",
+   "scope": "sensors",
+   "text": "Run 1133: re-ran spring and clutch; reading 2.0; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1134",
+   "kind": "run_log",
+   "scope": "thermal",
+   "text": "Run 1134: measured PWM and clutch; reading 115.3; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1135",
+   "kind": "run_log",
+   "scope": "thermal",
+   "text": "Run 1135: checked encoder and spring; reading 52.5; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1136",
+   "kind": "run_log",
+   "scope": "thermal",
+   "text": "Run 1136: recorded flyweights and CAN bus; reading 56.1; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1137",
+   "kind": "run_log",
+   "scope": "ratio_control",
+   "text": "Run 1137: retuned flyweights and belt; reading 99.8; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1138",
+   "kind": "run_log",
+   "scope": "sensors",
+   "text": "Run 1138: recorded flyweights and encoder; reading 29.6; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1139",
+   "kind": "run_log",
+   "scope": "battery",
+   "text": "Run 1139: logged duct and belt; reading 59.6; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1140",
+   "kind": "run_log",
+   "scope": "battery",
+   "text": "Run 1140: retuned belt and PI gains; reading 42.9; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1141",
+   "kind": "run_log",
+   "scope": "motor_drive",
+   "text": "Run 1141: inspected IR sensor and actuator; reading 66.9; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1142",
+   "kind": "run_log",
+   "scope": "sensors",
+   "text": "Run 1142: retuned CVT housing and clutch; reading 86.5; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1143",
+   "kind": "run_log",
+   "scope": "sensors",
+   "text": "Run 1143: recorded PI gains and spring; reading 77.7; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1144",
+   "kind": "run_log",
+   "scope": "clutch",
+   "text": "Run 1144: logged encoder and duct; reading 11.6; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1145",
+   "kind": "run_log",
+   "scope": "motor_drive",
+   "text": "Run 1145: retuned duct and spring; reading 37.1; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1146",
+   "kind": "run_log",
+   "scope": "thermal",
+   "text": "Run 1146: re-ran spring and PI gains; reading 51.3; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1147",
+   "kind": "run_log",
+   "scope": "battery",
+   "text": "Run 1147: recorded IR sensor and belt; reading 32.9; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1148",
+   "kind": "run_log",
+   "scope": "thermal",
+   "text": "Run 1148: retuned PI gains and clutch; reading 38.2; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1149",
+   "kind": "run_log",
+   "scope": "battery",
+   "text": "Run 1149: retuned belt and hall sensors; reading 88.8; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1150",
+   "kind": "run_log",
+   "scope": "battery",
+   "text": "Run 1150: retuned CAN bus and clutch; reading 35.9; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1151",
+   "kind": "run_log",
+   "scope": "clutch",
+   "text": "Run 1151: logged belt and actuator; reading 85.1; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1152",
+   "kind": "run_log",
+   "scope": "thermal",
+   "text": "Run 1152: logged flyweights and ratio loop; reading 66.6; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1153",
+   "kind": "run_log",
+   "scope": "ratio_control",
+   "text": "Run 1153: recorded actuator and IR sensor; reading 12.8; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1154",
+   "kind": "run_log",
+   "scope": "clutch",
+   "text": "Run 1154: recorded CAN bus and PI gains; reading 53.1; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1155",
+   "kind": "run_log",
+   "scope": "ratio_control",
+   "text": "Run 1155: recorded clutch and actuator; reading 14.1; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1156",
+   "kind": "run_log",
+   "scope": "thermal",
+   "text": "Run 1156: tested duct and PI gains; reading 69.5; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1157",
+   "kind": "run_log",
+   "scope": "battery",
+   "text": "Run 1157: checked clutch and pack; reading 97.4; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1158",
+   "kind": "run_log",
+   "scope": "sensors",
+   "text": "Run 1158: tested pack and hall sensors; reading 67.2; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1159",
+   "kind": "run_log",
+   "scope": "sensors",
+   "text": "Run 1159: measured PI gains and duct; reading 54.3; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1160",
+   "kind": "run_log",
+   "scope": "motor_drive",
+   "text": "Run 1160: measured CAN bus and BMS; reading 37.0; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1161",
+   "kind": "run_log",
+   "scope": "clutch",
+   "text": "Run 1161: tested clutch and CAN bus; reading 113.7; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1162",
+   "kind": "run_log",
+   "scope": "clutch",
+   "text": "Run 1162: tested CVT housing and actuator; reading 19.3; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1163",
+   "kind": "run_log",
+   "scope": "thermal",
+   "text": "Run 1163: logged pack and PWM; reading 49.3; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1164",
+   "kind": "run_log",
+   "scope": "thermal",
+   "text": "Run 1164: logged PWM and actuator; reading 28.2; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1165",
+   "kind": "run_log",
+   "scope": "clutch",
+   "text": "Run 1165: recorded CAN bus and spring; reading 9.0; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1166",
+   "kind": "run_log",
+   "scope": "motor_drive",
+   "text": "Run 1166: retuned flyweights and duct; reading 51.3; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1167",
+   "kind": "run_log",
+   "scope": "clutch",
+   "text": "Run 1167: checked PI gains and IR sensor; reading 109.1; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1168",
+   "kind": "run_log",
+   "scope": "motor_drive",
+   "text": "Run 1168: checked pack and ratio loop; reading 95.2; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1169",
+   "kind": "run_log",
+   "scope": "battery",
+   "text": "Run 1169: tested CAN bus and PI gains; reading 56.5; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1170",
+   "kind": "run_log",
+   "scope": "motor_drive",
+   "text": "Run 1170: recorded duct and actuator; reading 52.8; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1171",
+   "kind": "run_log",
+   "scope": "motor_drive",
+   "text": "Run 1171: measured clutch and encoder; reading 88.3; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1172",
+   "kind": "run_log",
+   "scope": "thermal",
+   "text": "Run 1172: tested flyweights and ratio loop; reading 27.9; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1173",
+   "kind": "run_log",
+   "scope": "clutch",
+   "text": "Run 1173: inspected ratio loop and duct; reading 69.4; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1174",
+   "kind": "run_log",
+   "scope": "clutch",
+   "text": "Run 1174: recorded PWM and flyweights; reading 110.0; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1175",
+   "kind": "run_log",
+   "scope": "sensors",
+   "text": "Run 1175: recorded BMS and IR sensor; reading 116.3; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1176",
+   "kind": "run_log",
+   "scope": "ratio_control",
+   "text": "Run 1176: re-ran spring and CVT housing; reading 38.9; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1177",
+   "kind": "run_log",
+   "scope": "battery",
+   "text": "Run 1177: measured belt and PWM; reading 83.4; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1178",
+   "kind": "run_log",
+   "scope": "battery",
+   "text": "Run 1178: logged duct and BMS; reading 54.9; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1179",
+   "kind": "run_log",
+   "scope": "sensors",
+   "text": "Run 1179: tested flyweights and belt; reading 116.4; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1180",
+   "kind": "run_log",
+   "scope": "clutch",
+   "text": "Run 1180: recorded ratio loop and IR sensor; reading 49.9; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1181",
+   "kind": "run_log",
+   "scope": "ratio_control",
+   "text": "Run 1181: recorded spring and CAN bus; reading 75.2; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1182",
+   "kind": "run_log",
+   "scope": "sensors",
+   "text": "Run 1182: checked CVT housing and actuator; reading 111.4; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1183",
+   "kind": "run_log",
+   "scope": "motor_drive",
+   "text": "Run 1183: logged PWM and clutch; reading 116.8; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1184",
+   "kind": "run_log",
+   "scope": "ratio_control",
+   "text": "Run 1184: checked PI gains and spring; reading 37.6; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1185",
+   "kind": "run_log",
+   "scope": "ratio_control",
+   "text": "Run 1185: retuned BMS and clutch; reading 119.1; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1186",
+   "kind": "run_log",
+   "scope": "thermal",
+   "text": "Run 1186: checked encoder and clutch; reading 60.1; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1187",
+   "kind": "run_log",
+   "scope": "sensors",
+   "text": "Run 1187: inspected CAN bus and flyweights; reading 50.2; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1188",
+   "kind": "run_log",
+   "scope": "sensors",
+   "text": "Run 1188: recorded PWM and hall sensors; reading 66.4; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1189",
+   "kind": "run_log",
+   "scope": "battery",
+   "text": "Run 1189: checked CVT housing and encoder; reading 103.8; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1190",
+   "kind": "run_log",
+   "scope": "battery",
+   "text": "Run 1190: inspected BMS and belt; reading 98.6; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1191",
+   "kind": "run_log",
+   "scope": "sensors",
+   "text": "Run 1191: recorded CAN bus and BMS; reading 103.9; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1192",
+   "kind": "run_log",
+   "scope": "motor_drive",
+   "text": "Run 1192: re-ran PWM and belt; reading 66.5; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1193",
+   "kind": "run_log",
+   "scope": "thermal",
+   "text": "Run 1193: re-ran duct and PI gains; reading 104.4; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1194",
+   "kind": "run_log",
+   "scope": "sensors",
+   "text": "Run 1194: measured PI gains and CAN bus; reading 28.4; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1195",
+   "kind": "run_log",
+   "scope": "sensors",
+   "text": "Run 1195: recorded clutch and belt; reading 84.8; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1196",
+   "kind": "run_log",
+   "scope": "ratio_control",
+   "text": "Run 1196: checked duct and IR sensor; reading 59.7; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1197",
+   "kind": "run_log",
+   "scope": "sensors",
+   "text": "Run 1197: re-ran actuator and flyweights; reading 104.4; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1198",
+   "kind": "run_log",
+   "scope": "clutch",
+   "text": "Run 1198: recorded hall sensors and flyweights; reading 2.3; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1199",
+   "kind": "run_log",
+   "scope": "battery",
+   "text": "Run 1199: checked BMS and PWM; reading 9.4; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1200",
+   "kind": "run_log",
+   "scope": "battery",
+   "text": "Run 1200: measured IR sensor and CAN bus; reading 78.2; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1201",
+   "kind": "run_log",
+   "scope": "ratio_control",
+   "text": "Run 1201: recorded duct and belt; reading 104.7; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1202",
+   "kind": "run_log",
+   "scope": "thermal",
+   "text": "Run 1202: inspected pack and hall sensors; reading 119.7; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1203",
+   "kind": "run_log",
+   "scope": "thermal",
+   "text": "Run 1203: tested pack and CVT housing; reading 91.4; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1204",
+   "kind": "run_log",
+   "scope": "ratio_control",
+   "text": "Run 1204: checked hall sensors and PI gains; reading 83.4; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1205",
+   "kind": "run_log",
+   "scope": "battery",
+   "text": "Run 1205: logged clutch and belt; reading 35.6; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1206",
+   "kind": "run_log",
+   "scope": "motor_drive",
+   "text": "Run 1206: retuned BMS and pack; reading 64.0; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1207",
+   "kind": "run_log",
+   "scope": "sensors",
+   "text": "Run 1207: checked belt and pack; reading 9.9; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1208",
+   "kind": "run_log",
+   "scope": "thermal",
+   "text": "Run 1208: checked PI gains and PWM; reading 28.2; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1209",
+   "kind": "run_log",
+   "scope": "sensors",
+   "text": "Run 1209: inspected flyweights and PI gains; reading 80.2; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1210",
+   "kind": "run_log",
+   "scope": "battery",
+   "text": "Run 1210: checked CAN bus and IR sensor; reading 9.3; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1211",
+   "kind": "run_log",
+   "scope": "sensors",
+   "text": "Run 1211: measured CAN bus and IR sensor; reading 83.0; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1212",
+   "kind": "run_log",
+   "scope": "ratio_control",
+   "text": "Run 1212: measured CAN bus and hall sensors; reading 102.5; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1213",
+   "kind": "run_log",
+   "scope": "thermal",
+   "text": "Run 1213: re-ran PI gains and CVT housing; reading 69.2; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1214",
+   "kind": "run_log",
+   "scope": "motor_drive",
+   "text": "Run 1214: measured CAN bus and ratio loop; reading 33.3; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1215",
+   "kind": "run_log",
+   "scope": "battery",
+   "text": "Run 1215: recorded clutch and encoder; reading 100.0; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1216",
+   "kind": "run_log",
+   "scope": "clutch",
+   "text": "Run 1216: re-ran PI gains and CAN bus; reading 26.7; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1217",
+   "kind": "run_log",
+   "scope": "thermal",
+   "text": "Run 1217: checked flyweights and IR sensor; reading 75.6; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1218",
+   "kind": "run_log",
+   "scope": "battery",
+   "text": "Run 1218: recorded clutch and actuator; reading 4.5; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1219",
+   "kind": "run_log",
+   "scope": "sensors",
+   "text": "Run 1219: inspected actuator and clutch; reading 39.5; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1220",
+   "kind": "run_log",
+   "scope": "battery",
+   "text": "Run 1220: checked belt and hall sensors; reading 94.5; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1221",
+   "kind": "run_log",
+   "scope": "sensors",
+   "text": "Run 1221: checked flyweights and BMS; reading 31.2; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1222",
+   "kind": "run_log",
+   "scope": "sensors",
+   "text": "Run 1222: re-ran CAN bus and spring; reading 96.6; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1223",
+   "kind": "run_log",
+   "scope": "thermal",
+   "text": "Run 1223: retuned pack and PWM; reading 103.3; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1224",
+   "kind": "run_log",
+   "scope": "sensors",
+   "text": "Run 1224: re-ran duct and BMS; reading 11.3; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1225",
+   "kind": "run_log",
+   "scope": "thermal",
+   "text": "Run 1225: tested ratio loop and actuator; reading 54.8; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1226",
+   "kind": "run_log",
+   "scope": "battery",
+   "text": "Run 1226: measured flyweights and CAN bus; reading 98.8; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1227",
+   "kind": "run_log",
+   "scope": "motor_drive",
+   "text": "Run 1227: retuned hall sensors and IR sensor; reading 56.8; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1228",
+   "kind": "run_log",
+   "scope": "thermal",
+   "text": "Run 1228: retuned IR sensor and encoder; reading 77.9; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1229",
+   "kind": "run_log",
+   "scope": "ratio_control",
+   "text": "Run 1229: inspected encoder and PWM; reading 78.1; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1230",
+   "kind": "run_log",
+   "scope": "sensors",
+   "text": "Run 1230: logged actuator and ratio loop; reading 36.9; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1231",
+   "kind": "run_log",
+   "scope": "clutch",
+   "text": "Run 1231: retuned hall sensors and clutch; reading 106.5; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1232",
+   "kind": "run_log",
+   "scope": "thermal",
+   "text": "Run 1232: re-ran duct and PI gains; reading 80.6; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1233",
+   "kind": "run_log",
+   "scope": "thermal",
+   "text": "Run 1233: checked BMS and CAN bus; reading 106.3; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1234",
+   "kind": "run_log",
+   "scope": "battery",
+   "text": "Run 1234: recorded hall sensors and BMS; reading 74.1; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1235",
+   "kind": "run_log",
+   "scope": "sensors",
+   "text": "Run 1235: re-ran clutch and spring; reading 26.5; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1236",
+   "kind": "run_log",
+   "scope": "thermal",
+   "text": "Run 1236: re-ran PI gains and BMS; reading 12.4; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1237",
+   "kind": "run_log",
+   "scope": "battery",
+   "text": "Run 1237: re-ran spring and flyweights; reading 7.7; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1238",
+   "kind": "run_log",
+   "scope": "clutch",
+   "text": "Run 1238: recorded CVT housing and clutch; reading 11.5; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1239",
+   "kind": "run_log",
+   "scope": "clutch",
+   "text": "Run 1239: re-ran ratio loop and PWM; reading 29.6; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1240",
+   "kind": "run_log",
+   "scope": "clutch",
+   "text": "Run 1240: retuned CVT housing and clutch; reading 70.6; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1241",
+   "kind": "run_log",
+   "scope": "motor_drive",
+   "text": "Run 1241: checked IR sensor and duct; reading 94.7; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1242",
+   "kind": "run_log",
+   "scope": "motor_drive",
+   "text": "Run 1242: checked ratio loop and actuator; reading 118.5; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1243",
+   "kind": "run_log",
+   "scope": "ratio_control",
+   "text": "Run 1243: checked flyweights and duct; reading 13.6; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1244",
+   "kind": "run_log",
+   "scope": "clutch",
+   "text": "Run 1244: re-ran actuator and ratio loop; reading 94.9; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1245",
+   "kind": "run_log",
+   "scope": "clutch",
+   "text": "Run 1245: checked IR sensor and ratio loop; reading 32.2; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1246",
+   "kind": "run_log",
+   "scope": "sensors",
+   "text": "Run 1246: tested BMS and flyweights; reading 89.6; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1247",
+   "kind": "run_log",
+   "scope": "ratio_control",
+   "text": "Run 1247: re-ran encoder and duct; reading 61.8; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1248",
+   "kind": "run_log",
+   "scope": "ratio_control",
+   "text": "Run 1248: retuned encoder and flyweights; reading 113.5; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1249",
+   "kind": "run_log",
+   "scope": "sensors",
+   "text": "Run 1249: logged CAN bus and PI gains; reading 7.8; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1250",
+   "kind": "run_log",
+   "scope": "sensors",
+   "text": "Run 1250: tested duct and CVT housing; reading 59.1; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1251",
+   "kind": "run_log",
+   "scope": "clutch",
+   "text": "Run 1251: tested pack and encoder; reading 39.0; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1252",
+   "kind": "run_log",
+   "scope": "motor_drive",
+   "text": "Run 1252: inspected pack and PWM; reading 75.1; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1253",
+   "kind": "run_log",
+   "scope": "motor_drive",
+   "text": "Run 1253: inspected IR sensor and CVT housing; reading 54.7; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1254",
+   "kind": "run_log",
+   "scope": "thermal",
+   "text": "Run 1254: tested BMS and clutch; reading 102.4; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1255",
+   "kind": "run_log",
+   "scope": "sensors",
+   "text": "Run 1255: recorded CVT housing and PWM; reading 106.6; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1256",
+   "kind": "run_log",
+   "scope": "thermal",
+   "text": "Run 1256: recorded IR sensor and BMS; reading 48.1; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1257",
+   "kind": "run_log",
+   "scope": "battery",
+   "text": "Run 1257: measured hall sensors and belt; reading 37.8; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1258",
+   "kind": "run_log",
+   "scope": "ratio_control",
+   "text": "Run 1258: recorded spring and pack; reading 8.5; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1259",
+   "kind": "run_log",
+   "scope": "battery",
+   "text": "Run 1259: tested pack and CVT housing; reading 89.5; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1260",
+   "kind": "run_log",
+   "scope": "motor_drive",
+   "text": "Run 1260: logged actuator and flyweights; reading 70.6; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1261",
+   "kind": "run_log",
+   "scope": "thermal",
+   "text": "Run 1261: tested IR sensor and PWM; reading 49.6; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1262",
+   "kind": "run_log",
+   "scope": "motor_drive",
+   "text": "Run 1262: logged BMS and PWM; reading 116.2; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1263",
+   "kind": "run_log",
+   "scope": "clutch",
+   "text": "Run 1263: tested CAN bus and belt; reading 69.6; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1264",
+   "kind": "run_log",
+   "scope": "ratio_control",
+   "text": "Run 1264: recorded actuator and IR sensor; reading 27.3; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1265",
+   "kind": "run_log",
+   "scope": "battery",
+   "text": "Run 1265: re-ran spring and BMS; reading 14.2; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1266",
+   "kind": "run_log",
+   "scope": "motor_drive",
+   "text": "Run 1266: measured PI gains and duct; reading 101.5; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1267",
+   "kind": "run_log",
+   "scope": "battery",
+   "text": "Run 1267: inspected ratio loop and CAN bus; reading 4.0; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1268",
+   "kind": "run_log",
+   "scope": "clutch",
+   "text": "Run 1268: re-ran CAN bus and encoder; reading 42.4; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1269",
+   "kind": "run_log",
+   "scope": "thermal",
+   "text": "Run 1269: measured actuator and CAN bus; reading 8.8; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1270",
+   "kind": "run_log",
+   "scope": "sensors",
+   "text": "Run 1270: retuned ratio loop and clutch; reading 45.5; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1271",
+   "kind": "run_log",
+   "scope": "battery",
+   "text": "Run 1271: re-ran IR sensor and pack; reading 37.7; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1272",
+   "kind": "run_log",
+   "scope": "motor_drive",
+   "text": "Run 1272: logged pack and encoder; reading 19.1; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1273",
+   "kind": "run_log",
+   "scope": "thermal",
+   "text": "Run 1273: tested clutch and IR sensor; reading 33.0; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1274",
+   "kind": "run_log",
+   "scope": "clutch",
+   "text": "Run 1274: recorded BMS and PI gains; reading 50.0; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1275",
+   "kind": "run_log",
+   "scope": "thermal",
+   "text": "Run 1275: measured hall sensors and belt; reading 13.8; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1276",
+   "kind": "run_log",
+   "scope": "sensors",
+   "text": "Run 1276: inspected PWM and flyweights; reading 5.9; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1277",
+   "kind": "run_log",
+   "scope": "clutch",
+   "text": "Run 1277: retuned clutch and ratio loop; reading 36.5; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1278",
+   "kind": "run_log",
+   "scope": "ratio_control",
+   "text": "Run 1278: inspected actuator and duct; reading 35.1; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1279",
+   "kind": "run_log",
+   "scope": "sensors",
+   "text": "Run 1279: measured ratio loop and PI gains; reading 21.5; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1280",
+   "kind": "run_log",
+   "scope": "thermal",
+   "text": "Run 1280: re-ran PI gains and flyweights; reading 9.1; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1281",
+   "kind": "run_log",
+   "scope": "ratio_control",
+   "text": "Run 1281: logged clutch and CVT housing; reading 55.4; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1282",
+   "kind": "run_log",
+   "scope": "thermal",
+   "text": "Run 1282: measured IR sensor and CAN bus; reading 69.0; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1283",
+   "kind": "run_log",
+   "scope": "battery",
+   "text": "Run 1283: tested BMS and actuator; reading 48.9; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1284",
+   "kind": "run_log",
+   "scope": "battery",
+   "text": "Run 1284: recorded belt and duct; reading 99.9; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1285",
+   "kind": "run_log",
+   "scope": "motor_drive",
+   "text": "Run 1285: tested pack and CVT housing; reading 29.6; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1286",
+   "kind": "run_log",
+   "scope": "battery",
+   "text": "Run 1286: tested duct and flyweights; reading 47.8; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1287",
+   "kind": "run_log",
+   "scope": "ratio_control",
+   "text": "Run 1287: re-ran IR sensor and hall sensors; reading 93.6; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1288",
+   "kind": "run_log",
+   "scope": "battery",
+   "text": "Run 1288: retuned hall sensors and flyweights; reading 108.8; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1289",
+   "kind": "run_log",
+   "scope": "clutch",
+   "text": "Run 1289: checked spring and PWM; reading 28.7; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1290",
+   "kind": "run_log",
+   "scope": "thermal",
+   "text": "Run 1290: checked flyweights and hall sensors; reading 72.5; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1291",
+   "kind": "run_log",
+   "scope": "motor_drive",
+   "text": "Run 1291: recorded pack and PWM; reading 55.9; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1292",
+   "kind": "run_log",
+   "scope": "thermal",
+   "text": "Run 1292: re-ran encoder and IR sensor; reading 103.8; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1293",
+   "kind": "run_log",
+   "scope": "sensors",
+   "text": "Run 1293: recorded IR sensor and pack; reading 8.7; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1294",
+   "kind": "run_log",
+   "scope": "battery",
+   "text": "Run 1294: inspected CAN bus and duct; reading 71.2; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1295",
+   "kind": "run_log",
+   "scope": "ratio_control",
+   "text": "Run 1295: recorded pack and actuator; reading 54.5; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1296",
+   "kind": "run_log",
+   "scope": "ratio_control",
+   "text": "Run 1296: inspected spring and BMS; reading 9.7; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1297",
+   "kind": "run_log",
+   "scope": "motor_drive",
+   "text": "Run 1297: logged duct and PI gains; reading 54.2; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1298",
+   "kind": "run_log",
+   "scope": "ratio_control",
+   "text": "Run 1298: recorded CVT housing and belt; reading 60.4; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  },
+  {
+   "id": "RUN-1299",
+   "kind": "run_log",
+   "scope": "ratio_control",
+   "text": "Run 1299: re-ran encoder and clutch; reading 117.9; no decision taken.",
+   "status": "unverified",
+   "source": "run_log"
+  }
+ ]
+}

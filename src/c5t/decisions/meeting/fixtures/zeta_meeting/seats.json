@@ -1,0 +1,1 @@
+[{"model":"","name":"owner","role":"chair"},{"model":"qwen3-local","name":"qwen","role":"model"},{"model":"luna-local","name":"luna","role":"model"},{"model":"cloud-helper","name":"Helper","role":"helper"}]

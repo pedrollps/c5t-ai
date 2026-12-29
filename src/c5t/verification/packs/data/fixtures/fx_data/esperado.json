@@ -1,0 +1,44 @@
+{
+  "input-canopen.json": {
+    "data.hash": "PASS",
+    "data.limits": "PASS",
+    "data.residual": "PASS",
+    "data.schema": "PASS"
+  },
+  "input-unlocked.json": {
+    "data.hash": "INDETERMINATE",
+    "data.limits": "INDETERMINATE",
+    "data.residual": "INDETERMINATE",
+    "data.schema": "INDETERMINATE"
+  },
+  "input.json": {
+    "data.hash": "PASS",
+    "data.limits": "PASS",
+    "data.residual": "PASS",
+    "data.schema": "PASS"
+  },
+  "mutants/gap.json": {
+    "data.hash": "FAIL",
+    "data.limits": "PASS",
+    "data.residual": "FAIL",
+    "data.schema": "FAIL"
+  },
+  "mutants/params-10pct.json": {
+    "data.hash": "PASS",
+    "data.limits": "PASS",
+    "data.residual": "FAIL",
+    "data.schema": "PASS"
+  },
+  "mutants/spike.json": {
+    "data.hash": "FAIL",
+    "data.limits": "FAIL",
+    "data.residual": "FAIL",
+    "data.schema": "PASS"
+  },
+  "mutants/tampered.json": {
+    "data.hash": "FAIL",
+    "data.limits": "PASS",
+    "data.residual": "FAIL",
+    "data.schema": "PASS"
+  }
+}

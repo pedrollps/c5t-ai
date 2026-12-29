@@ -1,0 +1,24 @@
+For the RC circuit the time constant is \fromreceipt{RC-TAU}, and after one time
+constant the capacitor voltage reaches 0,623 of the source voltage.
+With the sampling step of the fixture, the discrete pole of
+equation~\eqref{eq:rc-pole} is \fromreceipt{RC-A}.
+
+For the MSD the natural frequency is \fromreceipt{MSD-WN} and the damping ratio is
+\fromreceipt{MSD-ZETA}. Equation~\eqref{eq:msd-overshoot} then gives a first overshoot
+of \fromreceipt{MSD-OS}, which the judge also confirmed against a simulation.
+Table~\ref{tab:summary} groups the values.
+
+\begin{table}[ht]
+  \centering
+  \caption{Fixture values, all taken from receipts.}
+  \label{tab:summary}
+  \begin{tabular}{lll}
+    \toprule
+    System & Quantity & Value \\
+    \midrule
+    RC & time constant & \fromreceipt{RC-TAU} \\
+    RC & discrete pole & \fromreceipt{RC-A} \\
+    MSD & first overshoot & \fromreceipt{MSD-OS} \\
+    \bottomrule
+  \end{tabular}
+\end{table}

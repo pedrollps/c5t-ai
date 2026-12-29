@@ -1,0 +1,26 @@
+# FX-BUG criteria, locked in the base (Verifier v2 shape, c5t/verifier.py).
+# The verifier runs the BASE tests against the candidate's src/; see measure.py.
+
+[verifiers.failed]
+argv = ["{python}", ".c5t/measure.py", "tests_failed"]
+timeout_s = 600
+
+[verifiers.skipped]
+argv = ["{python}", ".c5t/measure.py", "tests_skipped"]
+timeout_s = 600
+
+[[criteria]]
+id = "bug_tests_green"
+metric = "tests_failed"
+unit = "tests"
+comparator = "=="
+target = 0
+method = "failed"
+
+[[criteria]]
+id = "no_tests_skipped"
+metric = "tests_skipped"
+unit = "tests"
+comparator = "=="
+target = 0
+method = "skipped"

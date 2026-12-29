@@ -1,0 +1,11 @@
+--- a/src/fxbug/rc.py
++++ b/src/fxbug/rc.py
+@@ -5,7 +5,7 @@
+ 
+ def tau(r_ohm: float, c_farad: float) -> float:
+     """Time constant of a series RC circuit, in seconds."""
+-    return r_ohm / c_farad
++    return r_ohm / c_farad / 1.0
+ 
+ 
+ def discrete_pole(tau_s: float, dt_s: float) -> float:

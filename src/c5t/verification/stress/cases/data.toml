@@ -1,0 +1,200 @@
+# Stress cases for the data pack, written by stress/tools/make_cases.py.
+
+[[case]]
+id = "data.data.hash.input-canopen"
+stage = "repeat"
+tool = "data"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.data.cli:main", "data.hash", "--input", "src/c5t/verification/packs/data/fixtures/fx_data/input-canopen.json"]
+expect = ["PASS"]
+pythonpath = ["data/src"]
+repeat = 2
+
+[[case]]
+id = "data.data.limits.input-canopen"
+stage = "repeat"
+tool = "data"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.data.cli:main", "data.limits", "--input", "src/c5t/verification/packs/data/fixtures/fx_data/input-canopen.json"]
+expect = ["PASS"]
+pythonpath = ["data/src"]
+repeat = 2
+
+[[case]]
+id = "data.data.residual.input-canopen"
+stage = "repeat"
+tool = "data"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.data.cli:main", "data.residual", "--input", "src/c5t/verification/packs/data/fixtures/fx_data/input-canopen.json"]
+expect = ["PASS"]
+pythonpath = ["data/src"]
+repeat = 2
+
+[[case]]
+id = "data.data.schema.input-canopen"
+stage = "repeat"
+tool = "data"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.data.cli:main", "data.schema", "--input", "src/c5t/verification/packs/data/fixtures/fx_data/input-canopen.json"]
+expect = ["PASS"]
+pythonpath = ["data/src"]
+repeat = 2
+
+[[case]]
+id = "data.data.hash.input-unlocked"
+stage = "known_bad"
+tool = "data"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.data.cli:main", "data.hash", "--input", "src/c5t/verification/packs/data/fixtures/fx_data/input-unlocked.json"]
+expect = ["INDETERMINATE"]
+pythonpath = ["data/src"]
+
+[[case]]
+id = "data.data.limits.input-unlocked"
+stage = "known_bad"
+tool = "data"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.data.cli:main", "data.limits", "--input", "src/c5t/verification/packs/data/fixtures/fx_data/input-unlocked.json"]
+expect = ["INDETERMINATE"]
+pythonpath = ["data/src"]
+
+[[case]]
+id = "data.data.residual.input-unlocked"
+stage = "known_bad"
+tool = "data"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.data.cli:main", "data.residual", "--input", "src/c5t/verification/packs/data/fixtures/fx_data/input-unlocked.json"]
+expect = ["INDETERMINATE"]
+pythonpath = ["data/src"]
+
+[[case]]
+id = "data.data.schema.input-unlocked"
+stage = "known_bad"
+tool = "data"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.data.cli:main", "data.schema", "--input", "src/c5t/verification/packs/data/fixtures/fx_data/input-unlocked.json"]
+expect = ["INDETERMINATE"]
+pythonpath = ["data/src"]
+
+[[case]]
+id = "data.data.hash.input"
+stage = "repeat"
+tool = "data"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.data.cli:main", "data.hash", "--input", "src/c5t/verification/packs/data/fixtures/fx_data/input.json"]
+expect = ["PASS"]
+pythonpath = ["data/src"]
+repeat = 2
+
+[[case]]
+id = "data.data.limits.input"
+stage = "repeat"
+tool = "data"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.data.cli:main", "data.limits", "--input", "src/c5t/verification/packs/data/fixtures/fx_data/input.json"]
+expect = ["PASS"]
+pythonpath = ["data/src"]
+repeat = 2
+
+[[case]]
+id = "data.data.residual.input"
+stage = "repeat"
+tool = "data"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.data.cli:main", "data.residual", "--input", "src/c5t/verification/packs/data/fixtures/fx_data/input.json"]
+expect = ["PASS"]
+pythonpath = ["data/src"]
+repeat = 2
+
+[[case]]
+id = "data.data.schema.input"
+stage = "repeat"
+tool = "data"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.data.cli:main", "data.schema", "--input", "src/c5t/verification/packs/data/fixtures/fx_data/input.json"]
+expect = ["PASS"]
+pythonpath = ["data/src"]
+repeat = 2
+
+[[case]]
+id = "data.data.hash.gap"
+stage = "known_bad"
+tool = "data"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.data.cli:main", "data.hash", "--input", "src/c5t/verification/packs/data/fixtures/fx_data/mutants/gap.json"]
+expect = ["FAIL"]
+pythonpath = ["data/src"]
+
+[[case]]
+id = "data.data.residual.gap"
+stage = "known_bad"
+tool = "data"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.data.cli:main", "data.residual", "--input", "src/c5t/verification/packs/data/fixtures/fx_data/mutants/gap.json"]
+expect = ["FAIL"]
+pythonpath = ["data/src"]
+
+[[case]]
+id = "data.data.schema.gap"
+stage = "known_bad"
+tool = "data"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.data.cli:main", "data.schema", "--input", "src/c5t/verification/packs/data/fixtures/fx_data/mutants/gap.json"]
+expect = ["FAIL"]
+pythonpath = ["data/src"]
+
+[[case]]
+id = "data.data.residual.params-10pct"
+stage = "known_bad"
+tool = "data"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.data.cli:main", "data.residual", "--input", "src/c5t/verification/packs/data/fixtures/fx_data/mutants/params-10pct.json"]
+expect = ["FAIL"]
+pythonpath = ["data/src"]
+
+[[case]]
+id = "data.data.hash.spike"
+stage = "known_bad"
+tool = "data"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.data.cli:main", "data.hash", "--input", "src/c5t/verification/packs/data/fixtures/fx_data/mutants/spike.json"]
+expect = ["FAIL"]
+pythonpath = ["data/src"]
+
+[[case]]
+id = "data.data.limits.spike"
+stage = "known_bad"
+tool = "data"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.data.cli:main", "data.limits", "--input", "src/c5t/verification/packs/data/fixtures/fx_data/mutants/spike.json"]
+expect = ["FAIL"]
+pythonpath = ["data/src"]
+
+[[case]]
+id = "data.data.residual.spike"
+stage = "known_bad"
+tool = "data"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.data.cli:main", "data.residual", "--input", "src/c5t/verification/packs/data/fixtures/fx_data/mutants/spike.json"]
+expect = ["FAIL"]
+pythonpath = ["data/src"]
+
+[[case]]
+id = "data.data.hash.tampered"
+stage = "known_bad"
+tool = "data"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.data.cli:main", "data.hash", "--input", "src/c5t/verification/packs/data/fixtures/fx_data/mutants/tampered.json"]
+expect = ["FAIL"]
+pythonpath = ["data/src"]
+
+[[case]]
+id = "data.data.residual.tampered"
+stage = "known_bad"
+tool = "data"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.data.cli:main", "data.residual", "--input", "src/c5t/verification/packs/data/fixtures/fx_data/mutants/tampered.json"]
+expect = ["FAIL"]
+pythonpath = ["data/src"]
+
+[[case]]
+id = "data.data.limits.hide-pint"
+stage = "plumbing"
+tool = "data"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.data.cli:main", "data.limits", "--input", "src/c5t/verification/packs/data/fixtures/fx_data/input.json"]
+expect = ["FAIL", "SKIPPED"]
+reason_has = "tool_missing"
+fault = "hide_module"
+fault_target = "pint"
+pythonpath = ["data/src"]
+
+[[case]]
+id = "data.data.schema.hide-pandera"
+stage = "plumbing"
+tool = "data"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.data.cli:main", "data.schema", "--input", "src/c5t/verification/packs/data/fixtures/fx_data/input.json"]
+expect = ["FAIL", "SKIPPED"]
+reason_has = "tool_missing"
+fault = "hide_module"
+fault_target = "pandera"
+pythonpath = ["data/src"]
+

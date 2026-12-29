@@ -1,0 +1,59 @@
+{
+  "root": "/home/user/c5t-runs",
+  "stage": "development",
+  "docker": "/usr/bin/docker",
+  "model": null,
+  "agent_image": null,
+  "validator_image": null,
+  "agent_network": null,
+  "tasks": {
+    "emps": {
+      "grader": "/home/user/rb/scripts/grade.py",
+      "grader_sha256": "8a075dd10d8823f418e6f45b192311234ecec4ae05c9d0be9e98751c26f63550",
+      "simrun": "/home/user/rb/scripts/simrun.py",
+      "training": "/home/user/rb/sets/emps/train",
+      "prompt": "/home/user/c5t-prompts/emps.md",
+      "policy": {
+        "n_init": 20,
+        "unit": "m",
+        "tol": 0.00553,
+        "dt": null,
+        "scale": null,
+        "lam": null,
+        "budget": null
+      }
+    },
+    "tanks": {
+      "grader": "/home/user/rb/scripts/grade.py",
+      "grader_sha256": "8a075dd10d8823f418e6f45b192311234ecec4ae05c9d0be9e98751c26f63550",
+      "simrun": "/home/user/rb/scripts/simrun.py",
+      "training": "/home/user/rb/sets/tanks/train",
+      "prompt": "/home/user/c5t-prompts/tanks.md",
+      "policy": {
+        "n_init": 50,
+        "unit": "V",
+        "tol": 0.588,
+        "dt": null,
+        "scale": null,
+        "lam": null,
+        "budget": null
+      }
+    },
+    "silverbox": {
+      "grader": "/home/user/rb/scripts/grade.py",
+      "grader_sha256": "8a075dd10d8823f418e6f45b192311234ecec4ae05c9d0be9e98751c26f63550",
+      "simrun": "/home/user/rb/scripts/simrun.py",
+      "training": "/home/user/rb/sets/silverbox/train",
+      "prompt": "/home/user/c5t-prompts/silverbox.md",
+      "policy": {
+        "n_init": 50,
+        "unit": "V",
+        "tol": 0.00696,
+        "dt": null,
+        "scale": null,
+        "lam": null,
+        "budget": null
+      }
+    }
+  }
+}

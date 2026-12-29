@@ -1,0 +1,12 @@
+{
+  "report": "report.toml",
+  "style": "styles/second-standin.toml",
+  "second_style": "builtin:standin",
+  "reference_tex": "reference/second.tex",
+  "locks": {
+    "equations.toml": "sha256:6cdd8869c48eb28da9ac172988e4dbeec012ab4c4fb671b0552204309a08dc56",
+    "reference/second.tex": "sha256:e6a2c65b7dbc96560d9e8dc1da0f41d6b01ff0cddfdf8eaf79d792f8a73d000a",
+    "styles/second-standin.toml": "sha256:5a9e5bc00167ccd034f7005e9ad1aa5bc5ec4178287050f03cc8d7b18527696a"
+  },
+  "optional": false
+}

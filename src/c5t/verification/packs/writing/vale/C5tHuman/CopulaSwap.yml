@@ -1,0 +1,12 @@
+# Made by c5t.verification.packs.writing.human.vale_rules from human/lexicon.toml. Do not edit by hand.
+extends: existence
+message: '''%s'' stands in for ''is'' or ''was''; use the plain verb.'
+level: error
+ignorecase: true
+tokens:
+  - 'serves as'
+  - 'served as'
+  - 'stands as'
+  - 'stood as'
+  - 'functions as'
+  - 'operates as'

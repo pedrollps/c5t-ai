@@ -1,0 +1,1 @@
+{"length": 1.0, "width": 0.05, "height": 0.1, "E": 2.0e11, "nu": 0.3, "load": 1000.0, "mesh": [16, 2, 4], "tolerance": 0.03, "_note": "practice cantilever: steel-like, 1 m long, 1 kN at the tip"}

@@ -1,0 +1,34 @@
+# FX-2ND criteria, locked in the base (Verifier v2 shape, c5t/verifier.py).
+# measure.py builds each pack check's input from the candidate's src/ and runs
+# `c5t-check <id> --input <json>`. The overshoot requirement (5 %) is the argv below:
+# it is read from the BASE, so loosening it in the worktree changes nothing.
+
+[verifiers.pi_coefficients]
+argv = ["{python}", ".c5t/measure.py", "pi_coefficients"]
+timeout_s = 300
+
+[verifiers.overshoot]
+argv = ["{python}", ".c5t/measure.py", "overshoot", "0.05"]
+timeout_s = 300
+
+[[criteria]]
+id = "pi_coefficients"
+claim_id = "FX-2ND-pi-gains"
+claim = "the code's PI gains make s^2 + b*Kp*s + b*Ki equal s^2 + 2*zeta*wn*s + wn^2 for every zeta, wn, b > 0, so Kp = 2*zeta*wn/b = 7 and Ki = wn^2/b = 50 (equations.equivalent, symbolic)"
+layer = "2"
+metric = "coefficients_match"
+unit = "bool"
+comparator = "=="
+target = 1
+method = "pi_coefficients"
+
+[[criteria]]
+id = "overshoot_requirement"
+claim_id = "FX-2ND-overshoot"
+claim = "the code's design (zeta, wn, gains) on the plant 2/s has step overshoot <= 5 %: smallest robustness rho_hat >= 0 (control.stl)"
+layer = "5a"
+metric = "overshoot_robustness"
+unit = "1"
+comparator = ">="
+target = 0
+method = "overshoot"

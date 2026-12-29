@@ -1,0 +1,38 @@
+# c5t-sched: local model plan for the PC. Replace every "measure" value with what the PC shows:
+#   c5t-sched probe                       (GPU and RAM totals)
+#   nvidia-smi before and after starting tev1 alone gives reserve_mib and tev1's real use
+# Sizes below are examples for the shape of the file, not measurements.
+
+[gpu]
+reserve_mib = 600          # measure: nvidia-smi used MiB with no model running
+
+[resident]                 # tev1, always loaded on the GPU
+name = "tev1"
+file = "C:/models/tev1.gguf"   # measure: the real file
+weights_mib = 1100         # measure: file size, then compare with nvidia-smi after load
+layers = 28
+kv_heads = 8
+head_dim = 128
+ctx = 8192
+cache = "q8_0"
+
+[worker]                   # the one worker slot: a 7-8B model at Q4
+name = "worker-8b-q4"
+file = "C:/models/worker-8b-q4_k_m.gguf"
+weights_mib = 4800
+layers = 36
+kv_heads = 8
+head_dim = 128
+ctx = 8192
+cache = "q8_0"
+
+[embedder]                 # Qwen3-Embedding-0.6B on the CPU (multilingual, Portuguese)
+name = "qwen3-embedding-0.6b"
+file = "C:/models/Qwen3-Embedding-0.6B-Q8_0.gguf"
+weights_mib = 640
+layers = 28
+kv_heads = 8
+head_dim = 128
+ctx = 2048
+cache = "f16"
+where = "cpu"

@@ -1,0 +1,38 @@
+name = "code-fix"
+about = "A bug as a task, a worker's diff, then the judge's tests decide (practice worker uses the known fix)"
+
+[paths]
+bench = "src/c5t/verification/bugbench/fixtures/FX-BUG"
+
+[params]
+bug = "BUG-1"
+worker = "practice-worker"
+criteria_lock = "sha256:703e07085a034fc107497e84d11408e4c2402d2839ccce741351abf6ef45814c"  # practice lock of FX-BUG criteria
+
+[[step]]
+id = "copy-bench"
+kind = "copy"
+machine = "setup"
+about = "work on a copy of the bug bench"
+source = "{path.bench}"
+dest = "bench"
+
+[[step]]
+id = "task"
+machine = "execution"
+about = "the text the worker gets: which tests must turn green"
+run = ["{python}", "-m", "c5t.verification.bugbench", "--root", "{run}/bench", "task", "{param.bug}"]
+
+[[step]]
+id = "work"
+machine = "execution"
+about = "the worker writes a diff (on the PC: a real worker under the approved plan)"
+run = ["{python}", "{flow}/practice_worker.py", "{run}/bench", "{param.bug}", "{run}/fix.diff"]
+
+[[step]]
+id = "check"
+machine = "verification"
+about = "the judge runs the red tests and the rest; the worker can't review itself"
+run = ["{python}", "-m", "c5t.verification.bugbench", "--root", "{run}/bench", "check", "{param.bug}", "--diff", "{run}/fix.diff",
+       "--author", "{param.worker}", "--state", "{run}/tries", "--criteria-lock", "{param.criteria_lock}"]
+timeout_s = 900

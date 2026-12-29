@@ -1,0 +1,35 @@
+# Claims of the FX-WRITE stand-in (Base B). Text and layer come from here, never from a receipt.
+[[claim]]
+id = "RC-TAU"
+text = "Series RC with R = 10 kOhm and C = 100 uF has time constant tau = RC = 1 s."
+layer = "1"
+
+[[claim]]
+id = "RC-VTAU"
+text = "After one time constant the capacitor voltage is 1 - 1/e of the step."
+layer = "2"
+
+[[claim]]
+id = "RC-A"
+text = "With a 10 ms step the discrete pole is a = exp(-dt/tau)."
+layer = "5a"
+
+[[claim]]
+id = "MSD-WN"
+text = "MSD with m = 1 kg and k = 100 N/m has natural frequency 10 rad/s."
+layer = "1"
+
+[[claim]]
+id = "MSD-ZETA"
+text = "MSD with c = 2 N s/m has damping ratio 0.1."
+layer = "2"
+
+[[claim]]
+id = "MSD-OS"
+text = "The first overshoot of the MSD release is 72.9 %."
+layer = "5a"
+
+[[claim]]
+id = "MSD-ENERGY"
+text = "With c = 0 the MSD conserves energy."
+layer = "3"

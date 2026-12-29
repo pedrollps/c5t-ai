@@ -1,0 +1,16 @@
+{
+  "evidence": {
+    "actual_environment": {
+      "OMP_NUM_THREADS": "1"
+    },
+    "declared_environment": {
+      "OMP_NUM_THREADS": "1"
+    },
+    "n_first": 2,
+    "n_second": 2
+  },
+  "reason": null,
+  "status": "PASS",
+  "unit": "1",
+  "value": 0
+}

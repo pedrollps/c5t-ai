@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "c5t.call.v1",
+  "title": "c5t call record: one line of a calls.jsonl log, written by the gateway, the recording proxy or a harness bridge",
+  "type": "object",
+  "required": ["schema", "id", "ts", "prev_sha256", "source", "kind", "agent", "role", "run_id",
+               "intent_id", "model", "usage", "request_sha256", "response_sha256", "status",
+               "error", "exit_code", "latency_ms", "commit", "detail"],
+  "additionalProperties": false,
+  "$defs": {
+    "sha": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "count": {"type": ["integer", "null"], "minimum": 0},
+    "name": {"type": ["string", "null"], "maxLength": 200}
+  },
+  "properties": {
+    "schema": {"const": "c5t.call.v1"},
+    "id": {"type": "string", "pattern": "^[0-9a-f]{32}$"},
+    "ts": {"type": "string", "format": "date-time"},
+    "prev_sha256": {"$ref": "#/$defs/sha"},
+    "source": {"enum": ["gateway", "proxy", "bridge"]},
+    "kind": {"enum": ["turn", "route", "proxy", "run"]},
+    "agent": {"type": "string", "minLength": 1, "maxLength": 100},
+    "role": {"enum": ["author", "reviewer", "router", "helper", null]},
+    "run_id": {"$ref": "#/$defs/name"},
+    "intent_id": {"$ref": "#/$defs/name"},
+    "model": {
+      "type": "object",
+      "required": ["requested", "reported"],
+      "additionalProperties": false,
+      "properties": {"requested": {"$ref": "#/$defs/name"}, "reported": {"$ref": "#/$defs/name"}}
+    },
+    "usage": {
+      "type": "object",
+      "required": ["input_tokens", "cached_input_tokens", "output_tokens", "reasoning_tokens",
+                   "source"],
+      "additionalProperties": false,
+      "properties": {
+        "input_tokens": {"$ref": "#/$defs/count"},
+        "cached_input_tokens": {"$ref": "#/$defs/count"},
+        "output_tokens": {"$ref": "#/$defs/count"},
+        "reasoning_tokens": {"$ref": "#/$defs/count"},
+        "source": {"enum": ["proxy", "cli", "none"]}
+      }
+    },
+    "request_sha256": {"$ref": "#/$defs/sha"},
+    "response_sha256": {"oneOf": [{"$ref": "#/$defs/sha"}, {"type": "null"}]},
+    "status": {"enum": ["OK", "FAILED", "TIMED_OUT", "SCOPE_VIOLATION", "NOT_INSTALLED",
+                        "NOT_SIGNED_IN", "HOOK_MISSING", "INDETERMINATE"]},
+    "error": {"type": "string", "maxLength": 300},
+    "exit_code": {"type": ["integer", "null"]},
+    "latency_ms": {"type": ["integer", "null"], "minimum": 0},
+    "commit": {"type": ["string", "null"], "pattern": "^[0-9a-f]{40,64}$"},
+    "detail": {"type": "object"}
+  }
+}

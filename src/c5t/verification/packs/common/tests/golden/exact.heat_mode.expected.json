@@ -1,0 +1,27 @@
+{
+  "evidence": {
+    "actual": 0.0,
+    "expected": 0.0,
+    "inputs": {
+      "alpha": 1.0,
+      "amplitude": 1.0,
+      "length": 1.0,
+      "mode": 1,
+      "observed": 0.0,
+      "t": 0.1,
+      "x": 0.0
+    },
+    "method": "fourier_mode",
+    "residual": 0.0,
+    "tolerance": {
+      "atol": 1e-09,
+      "bound": 1e-09,
+      "rtol": 0.0
+    },
+    "wavenumber": 3.141592653589793
+  },
+  "reason": null,
+  "status": "PASS",
+  "unit": "K",
+  "value": 0.0
+}

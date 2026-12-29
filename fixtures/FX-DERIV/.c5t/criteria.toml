@@ -1,0 +1,49 @@
+# FX-DERIV criteria, locked in the base (Verifier v2 shape, c5t/verifier.py).
+# measure.py builds each pack check's input from the candidate's src/ and runs
+# `c5t-check <id> --input <json>`. The source equation, the target model and the one
+# accepted approximation (sin(theta) ~ theta on |theta| <= 0.1 rad) live in measure.py.
+
+[verifiers.derivation_steps]
+argv = ["{python}", ".c5t/measure.py", "derivation_steps"]
+timeout_s = 300
+
+[verifiers.period_units]
+argv = ["{python}", ".c5t/measure.py", "period_units"]
+timeout_s = 300
+
+[verifiers.period_formula]
+argv = ["{python}", ".c5t/measure.py", "period_formula"]
+timeout_s = 300
+
+[[criteria]]
+id = "derivation_steps"
+claim_id = "FX-DERIV-steps"
+claim = "the derivation goes from m*L^2*theta'' = -m*g*L*sin(theta) to theta'' = -(g/L)*theta; each equivalence holds symbolically for all theta, and sin(theta) ~ theta passes only marked as an approximation on |theta| <= 0.1 rad within 0.2 % (equations.equivalent)"
+layer = "2"
+metric = "derivation_valid"
+unit = "bool"
+comparator = "=="
+target = 1
+method = "derivation_steps"
+
+[[criteria]]
+id = "period_units"
+claim_id = "FX-DERIV-period-units"
+claim = "period(L in m, g in m/s^2) has the dimension of time (units.dimensions)"
+layer = "1"
+metric = "period_dimension_ok"
+unit = "bool"
+comparator = "=="
+target = 1
+method = "period_units"
+
+[[criteria]]
+id = "period_formula"
+claim_id = "FX-DERIV-period"
+claim = "period(L, g) in the code equals 2*pi*sqrt(L/g) (2.006 s at L = 1 m, g = 9.81 m/s^2), sampled numerically (equations.equivalent)"
+layer = "4"
+metric = "period_equivalent"
+unit = "bool"
+comparator = "=="
+target = 1
+method = "period_formula"

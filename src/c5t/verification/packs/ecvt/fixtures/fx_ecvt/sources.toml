@@ -1,0 +1,4 @@
+# Practice sources. A source counts as locked when it has a sha256 (the PDF) or a DOI.
+[source.PRACTICE-BOOK]
+title = "Practice textbook (stand-in)"
+sha256 = "sha256:0000000000000000000000000000000000000000000000000000000000000001"

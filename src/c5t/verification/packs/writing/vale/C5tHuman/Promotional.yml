@@ -1,0 +1,15 @@
+# Made by c5t.verification.packs.writing.human.vale_rules from human/lexicon.toml. Do not edit by hand.
+extends: existence
+message: '''%s'' sounds like an advert; describe plainly.'
+level: error
+ignorecase: true
+tokens:
+  - 'boasts'
+  - 'nestled'
+  - 'in the heart of'
+  - 'diverse array'
+  - 'commitment to'
+  - 'exemplifies'
+  - 'setting the stage'
+  - 'cultural heritage'
+  - 'natural beauty'

@@ -1,0 +1,19 @@
+# Made by c5t.verification.packs.writing.human.vale_rules from human/lexicon.toml. Do not edit by hand.
+extends: existence
+message: '''%s'' is a signpost; let the ideas connect, or name the new subject.'
+level: error
+ignorecase: true
+tokens:
+  - 'Additionally'
+  - 'Furthermore'
+  - 'Moreover'
+  - 'Notably'
+  - 'Consequently'
+  - 'In conclusion'
+  - 'In summary'
+  - 'Overall,'
+  - 'It''s worth noting'
+  - 'It is worth noting'
+  - 'It''s important to note'
+  - 'It is important to note'
+  - 'It should be noted'

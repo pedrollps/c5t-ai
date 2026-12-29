@@ -1,0 +1,22 @@
+{
+  "schema": "c5t.receipt.v2",
+  "claim_id": "RC-TAU",
+  "layer": "1",
+  "method": "units and closed form",
+  "verdict": "PASS",
+  "tool": {
+    "name": "phys",
+    "version": "0.1.0",
+    "licence": "stand-in"
+  },
+  "hashes": {
+    "input": "sha256:85ca934c3d1a6e7fafc9b27ed661d6c3a35d4645af4288396988be4d9b99f287",
+    "criterion": "sha256:56e0d516bc907541c620c53232cfaa0af74b55744be6a0b842ccaf9f18f99218",
+    "toolchain": "sha256:10a30a0e937d66bd23b96f5ad8702453c76bd4729fdf4fba9ca4c88e676d0a50"
+  },
+  "reproduce": "c5t verify fixtures/FX-WRITE --claim RC-TAU",
+  "origin": "COMPUTED",
+  "limit": "tau = RC only; ideal parts",
+  "value": "1.000",
+  "unit": "s"
+}

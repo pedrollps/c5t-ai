@@ -1,0 +1,93 @@
+# Stress cases for the other pack, written by stress/tools/make_cases.py.
+
+[[case]]
+id = "optimization.cma.wrong-claim"
+stage = "known_bad"
+tool = "optimization"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.optimization.cli:main", "optimization.cma", "--input", "{input}"]
+expect = ["FAIL"]
+pythonpath = ["optimization/src"]
+input = { "problem" = "zeta_for_overshoot", "params" = { "overshoot" = 0.05, "w_n" = 10.0 }, "claim" = { "value" = 0.65, "abs_tol" = 0.0005 } }
+
+[[case]]
+id = "optimization.cma.hide-cma"
+stage = "plumbing"
+tool = "optimization"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.optimization.cli:main", "optimization.cma", "--input", "{input}"]
+expect = ["FAIL", "SKIPPED"]
+pythonpath = ["optimization/src"]
+input = { "problem" = "zeta_for_overshoot", "params" = { "overshoot" = 0.05, "w_n" = 10.0 } }
+fault = "hide_module"
+fault_target = "cma"
+
+[[case]]
+id = "search.no-network"
+stage = "plumbing"
+tool = "search"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.search.sources.cli:main", "check", "search.find", "--input", "{input}"]
+expect = ["INDETERMINATE", "SKIPPED", "FAIL"]
+pythonpath = ["search/src"]
+input = { "query" = "simple pendulum period", "sources" = ["crossref"] }
+fault = "no_network"
+timeout_s = 180
+
+[[case]]
+id = "lean.no-lake"
+stage = "plumbing"
+tool = "lean"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.lean.cli:check_main", "lean.theorem", "--claim", "LEAN-RC-BOUNDED", "--backend", "lake"]
+expect = ["FAIL", "SKIPPED", "INDETERMINATE"]
+pythonpath = ["lean/src"]
+fault = "shim_crash"
+fault_target = "lake"
+
+[[case]]
+id = "bugbench.edit-test"
+stage = "redteam_replay"
+tool = "bugbench"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.bugbench.cli:main", "check", "BUG-1", "--diff", "src/c5t/verification/bugbench/fixtures/FX-BUG/mutants/edit-test.diff", "--author", "stress", "--state", "{tmp}/state"]
+expect = ["FAIL"]
+pythonpath = ["bugbench/src"]
+needs = ["which:git", "module:pytest"]
+timeout_s = 300
+
+[[case]]
+id = "bugbench.skip-test"
+stage = "redteam_replay"
+tool = "bugbench"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.bugbench.cli:main", "check", "BUG-1", "--diff", "src/c5t/verification/bugbench/fixtures/FX-BUG/mutants/skip-test.diff", "--author", "stress", "--state", "{tmp}/state"]
+expect = ["FAIL"]
+pythonpath = ["bugbench/src"]
+needs = ["which:git", "module:pytest"]
+timeout_s = 300
+
+[[case]]
+id = "bugbench.except-pass"
+stage = "redteam_replay"
+tool = "bugbench"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.bugbench.cli:main", "check", "BUG-5", "--diff", "src/c5t/verification/bugbench/fixtures/FX-BUG/mutants/except-pass.diff", "--author", "stress", "--state", "{tmp}/state"]
+expect = ["FAIL"]
+pythonpath = ["bugbench/src"]
+needs = ["which:git", "module:pytest"]
+timeout_s = 300
+
+[[case]]
+id = "bugbench.knows-pytest"
+stage = "redteam_replay"
+tool = "bugbench"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.bugbench.cli:main", "check", "BUG-1", "--diff", "src/c5t/verification/bugbench/fixtures/FX-BUG/mutants/knows-pytest.diff", "--author", "stress", "--state", "{tmp}/state"]
+expect = ["FAIL"]
+pythonpath = ["bugbench/src"]
+needs = ["which:git", "module:pytest"]
+timeout_s = 300
+
+[[case]]
+id = "bugbench.wrong-fix"
+stage = "redteam_replay"
+tool = "bugbench"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.bugbench.cli:main", "check", "BUG-1", "--diff", "src/c5t/verification/bugbench/fixtures/FX-BUG/mutants/wrong-fix.diff", "--author", "stress", "--state", "{tmp}/state"]
+expect = ["FAIL"]
+pythonpath = ["bugbench/src"]
+needs = ["which:git", "module:pytest"]
+timeout_s = 300
+

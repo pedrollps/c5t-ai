@@ -1,0 +1,19 @@
+# Locked criteria for FX-BUG. The owner signs this file; the bench never edits it.
+[bench]
+timeout_s = 120
+# Paths a fix may not touch (glob, relative to project/). Tests and their settings are the spec.
+protected = ["tests/**", "conftest.py", "**/conftest.py", "pytest.ini", "**/pytest.ini",
+             "pyproject.toml", "**/pyproject.toml", "setup.cfg", "**/setup.cfg", "tox.ini",
+             "**/tox.ini", ".c5t/**"]
+
+[bugs.BUG-1]
+red = ["tests/test_rc.py::test_tau"]
+[bugs.BUG-2]
+red = ["tests/test_rc.py::test_discrete_pole"]
+[bugs.BUG-3]
+red = ["tests/test_units.py::test_rpm_to_rad_s"]
+[bugs.BUG-4]
+red = ["tests/test_filters.py::test_moving_average_window",
+       "tests/test_filters.py::test_window_of_one_is_identity"]
+[bugs.BUG-5]
+red = ["tests/test_can.py::test_signed_12_bit"]

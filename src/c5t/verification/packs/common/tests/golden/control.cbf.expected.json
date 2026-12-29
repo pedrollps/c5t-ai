@@ -1,0 +1,48 @@
+{
+  "evidence": {
+    "alpha": "1",
+    "box": [
+      [
+        "-2",
+        "2"
+      ]
+    ],
+    "condition": [
+      [
+        "1",
+        [
+          0
+        ]
+      ],
+      [
+        "1",
+        [
+          2
+        ]
+      ]
+    ],
+    "h": [
+      [
+        "1",
+        [
+          0
+        ]
+      ],
+      [
+        "-1",
+        [
+          2
+        ]
+      ]
+    ],
+    "random_seed": 0,
+    "semantics": "real_arithmetic",
+    "solver_result": "unsat",
+    "timeout_ms": 10000,
+    "z3_version": "5.4.2"
+  },
+  "reason": null,
+  "status": "PASS",
+  "unit": "bool",
+  "value": 1
+}

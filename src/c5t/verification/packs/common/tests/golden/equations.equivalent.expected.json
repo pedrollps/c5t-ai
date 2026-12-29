@@ -1,0 +1,48 @@
+{
+  "evidence": {
+    "actual": "x + y",
+    "allow_numeric": false,
+    "atol": 1e-12,
+    "expected": "y + x",
+    "method": "symbolic:expand",
+    "n_points": 5,
+    "parsed": {
+      "actual": "x + y",
+      "expected": "x + y"
+    },
+    "points": [],
+    "rtol": 1e-09,
+    "seed": 7,
+    "status": "PASS",
+    "symbols": {
+      "x": {
+        "assumptions": [
+          "positive",
+          "real"
+        ],
+        "domain": [
+          0.5,
+          2.0
+        ],
+        "unit": "m"
+      },
+      "y": {
+        "assumptions": [
+          "real"
+        ],
+        "domain": [
+          -1.0,
+          1.0
+        ],
+        "unit": "m"
+      }
+    },
+    "transformed": {
+      "expand": "0"
+    }
+  },
+  "reason": null,
+  "status": "PASS",
+  "unit": "bool",
+  "value": 1
+}

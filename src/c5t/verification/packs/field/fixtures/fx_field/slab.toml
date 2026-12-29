@@ -1,0 +1,9 @@
+# Heat case: 10 cm slab, ends at 300 K and 350 K, 1 MW/m^3 made inside, insulated sides.
+[case]
+kind = "slab"
+length = 0.1
+height = 0.02
+k = 50.0
+q = 1.0e6
+t_left = 300.0
+t_right = 350.0

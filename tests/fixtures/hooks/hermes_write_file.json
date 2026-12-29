@@ -1,0 +1,21 @@
+{
+  "hook_event_name": "pre_tool_call",
+  "tool_name": "write_file",
+  "tool_input": {
+    "content": "capture-ok",
+    "path": "C:/capture-repo/capture.txt"
+  },
+  "session_id": "capture-session",
+  "cwd": "C:/capture-repo",
+  "profile": "opencode",
+  "extra": {
+    "task_id": "capture-id",
+    "tool_call_id": "capture-id",
+    "turn_id": "capture-id",
+    "api_request_id": "capture-id",
+    "middleware_trace": [],
+    "conversation_id": "capture-id",
+    "telemetry_schema_version": "hermes.observer.v1",
+    "kanban_task_id": "capture-id"
+  }
+}

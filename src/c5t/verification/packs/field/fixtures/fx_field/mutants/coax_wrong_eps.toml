@@ -1,0 +1,11 @@
+# Mutant: permittivity of air instead of PTFE. The voltage is the same, the charge is not.
+# Expected FAIL (boundary balance).
+[model]
+case = "coax"
+levels = [4, 8, 16, 32]
+element = "P1"
+[model.values]
+inner = 100.0
+outer = 0.0
+[model.material]
+c = 8.854e-12

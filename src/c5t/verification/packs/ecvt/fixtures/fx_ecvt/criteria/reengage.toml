@@ -1,0 +1,8 @@
+# Practice re-engage rule: after DRIVE is requested, the clutch must be ENGAGED within 0.5 s.
+# The real rule comes from the eCVT's REENGATE acceptance, locked by the owner.
+[rule]
+trigger_column = "drive_cmd"
+trigger_value = "DRIVE"
+response_column = "drive_state"
+response_value = "ENGAGED"
+deadline_s = 0.5

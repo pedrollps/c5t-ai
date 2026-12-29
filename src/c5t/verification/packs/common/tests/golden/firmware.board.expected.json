@@ -1,0 +1,9 @@
+{
+  "evidence": {
+    "flashed": false
+  },
+  "reason": "not run: flashing a board needs the owner's OK (plan rule 10); step not written yet",
+  "status": "INDETERMINATE",
+  "unit": null,
+  "value": null
+}

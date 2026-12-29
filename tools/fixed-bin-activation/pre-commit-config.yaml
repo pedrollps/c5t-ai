@@ -1,0 +1,10 @@
+repos:
+  - repo: local
+    hooks:
+      - id: c5t-intent-scope
+        name: c5t intent scope
+        entry: >-
+          bash -c 'h="${LOCALAPPDATA:+$LOCALAPPDATA/c5t/bin}"; h="${h:-$HOME/.local/share/c5t/bin}/c5t-hook.sh"; [ -f "$h" ] || { echo "BLOCKED by C5T: hook executable missing: $h" >&2; exit 2; }; sh "$h" staged || exit 2'
+        language: system
+        pass_filenames: false
+        stages: [pre-commit]

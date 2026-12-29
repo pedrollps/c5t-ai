@@ -1,0 +1,102 @@
+{
+  "evidence": {
+    "data": {
+      "notes": {
+        "bad_frames": 0,
+        "frames": 550,
+        "unknown_ids": 0
+      },
+      "source": "can",
+      "tables": {
+        "MOTOR_STATUS": 500,
+        "SUPPLY": 50
+      },
+      "units": {
+        "counter": "1",
+        "current": "A",
+        "speed": "rpm",
+        "voltage": "V"
+      }
+    },
+    "locks": {
+      "criteria.toml": {
+        "actual": "sha256:d48c435925a9eccf13e2b635152a0412dddd890175a63d019578bfd9ad1fa5e3",
+        "locked": "sha256:d48c435925a9eccf13e2b635152a0412dddd890175a63d019578bfd9ad1fa5e3",
+        "state": "ok"
+      },
+      "motor.dbc": {
+        "actual": "sha256:122a2285fa478da6e028c466686c4afff4dc7925beb59a1ae0ab2c9fb5fb409e",
+        "locked": "sha256:122a2285fa478da6e028c466686c4afff4dc7925beb59a1ae0ab2c9fb5fb409e",
+        "state": "ok"
+      },
+      "motor.log": {
+        "actual": "sha256:18698534b214d0ab3bf1003ee7948d7bfae4698b99c37810fc96f7990b70b025",
+        "locked": "sha256:18698534b214d0ab3bf1003ee7948d7bfae4698b99c37810fc96f7990b70b025",
+        "state": "ok"
+      }
+    },
+    "model": {
+      "kind": "dcm_step",
+      "param_units": {
+        "J": "kg*m^2",
+        "L": "H",
+        "R": "ohm",
+        "T_load": "N*m",
+        "V": "V",
+        "b": "N*m*s/rad",
+        "ke": "V*s/rad",
+        "kt": "N*m/A",
+        "t_step": "s"
+      },
+      "params": {
+        "J": 0.0001,
+        "L": 0.005,
+        "R": 2.0,
+        "V": 12.0,
+        "b": 1e-05,
+        "ke": 0.05,
+        "kt": 0.05,
+        "t_step": 0.05
+      },
+      "params_hash": "sha256:03296065c06a2427f08e352188276535905c9f8eb43b0f11e7bcae106983b4a8"
+    },
+    "provenance": "SYNTHETIC",
+    "reference": {
+      "criteria.toml": "sha256:d48c435925a9eccf13e2b635152a0412dddd890175a63d019578bfd9ad1fa5e3",
+      "motor.dbc": "sha256:122a2285fa478da6e028c466686c4afff4dc7925beb59a1ae0ab2c9fb5fb409e",
+      "motor.log": "sha256:18698534b214d0ab3bf1003ee7948d7bfae4698b99c37810fc96f7990b70b025"
+    },
+    "signals": {
+      "current": {
+        "bias": 0.0007456371110934532,
+        "max_abs": 0.05387859627293934,
+        "max_abs_at_s": 0.153,
+        "max_abs_tol": 0.5,
+        "model_output": "i",
+        "nrmse": 0.0034147174216822072,
+        "ok": true,
+        "rms": 0.019006317169083166,
+        "rms_tol": 0.1,
+        "samples": 500,
+        "unit": "A"
+      },
+      "speed": {
+        "bias": -0.008095967808279893,
+        "max_abs": 0.36651914291880916,
+        "max_abs_at_s": 0.008,
+        "max_abs_tol": 5.0,
+        "model_output": "omega",
+        "nrmse": 0.00042237761519448247,
+        "ok": true,
+        "rms": 0.10044923785923723,
+        "rms_tol": 1.0,
+        "samples": 500,
+        "unit": "rad/s"
+      }
+    }
+  },
+  "reason": "model within tolerance of the SYNTHETIC data; matches the locked criteria.toml, motor.log, motor.dbc",
+  "status": "PASS",
+  "unit": "1",
+  "value": 0.19006317169083164
+}

@@ -1,0 +1,48 @@
+{
+ "meeting": "M1",
+ "question": "Which damping ratio meets the 5 % overshoot requirement?",
+ "phase": "CONSENSUS_READY",
+ "round": 2,
+ "max_rounds": 3,
+ "options": [
+  {
+   "id": "O1",
+   "title": "zeta = 0.69 (overshoot 5.00 %)",
+   "author": "qwen",
+   "challenges": 1,
+   "answered": 1,
+   "withdrawn": true,
+   "verdicts": {
+    "rcpt-zeta-o1": "FAIL"
+   }
+  },
+  {
+   "id": "O2",
+   "title": "zeta = 0.72 (overshoot 3.84 %)",
+   "author": "luna",
+   "challenges": 1,
+   "answered": 1,
+   "withdrawn": false,
+   "verdicts": {
+    "rcpt-zeta-o2": "PASS"
+   }
+  },
+  {
+   "id": "O3",
+   "title": "zeta = 0.80 (overshoot 1.52 %)",
+   "author": "qwen",
+   "challenges": 1,
+   "answered": 1,
+   "withdrawn": false,
+   "verdicts": {
+    "rcpt-zeta-o3": "PASS"
+   }
+  }
+ ],
+ "ready": [
+  "luna",
+  "qwen"
+ ],
+ "waiting_for": [],
+ "open_challenges": []
+}

@@ -1,0 +1,19 @@
+# c5t index settings (example for the owner's PC; paths are guesses until the PC session checks them)
+[index]
+dir = "C:/Root/_meta"     # where 00_index.md/.json and the folder indexes go
+max_mb = 20               # bigger files: name, size and date only (not hashed, not read)
+folder_depth = 1          # one folder index per top-level folder of each root (1 or 2)
+cutoff = 0.5              # share of the question's words a section must hold, or "not found"
+sure = 0.8                # a project hit this good ends the lookup before the whole PC
+
+[project]                 # L3: the project being worked on
+name = "ecvt"
+root = "C:/Code/ecvt"
+
+[pc]                      # RAM: the whole PC, one entry per root
+Root = "C:/Root"
+Code = "C:/Code"
+# D = "D:/"               # D: stays out until the owner says otherwise
+
+[scope]                   # extra paths kept out (secrets and keys are always out)
+deny = []

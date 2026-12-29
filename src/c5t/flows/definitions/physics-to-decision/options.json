@@ -1,0 +1,2 @@
+{"plant": "plant.toml", "requirements": "requirements.toml", "options": {"name": "zeta", "values": [0.69, 0.72, 0.8]},
+ "series_out": "steps.csv", "reference": "requirements.toml (practice decision)"}

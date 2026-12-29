@@ -1,0 +1,9 @@
+# Made by c5t.verification.packs.writing.human.vale_rules from human/lexicon.toml. Do not edit by hand.
+extends: existence
+message: 'Bold text in prose; let the sentence carry the weight.'
+level: error
+ignorecase: true
+nonword: true
+scope: raw
+tokens:
+  - '\*\*[^*\n]+\*\*'

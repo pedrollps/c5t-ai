@@ -1,0 +1,12 @@
+{
+  "input": {
+    "tool": "bash",
+    "sessionID": "capture-session",
+    "callID": "capture-call"
+  },
+  "output": {
+    "args": {
+      "command": "git status"
+    }
+  }
+}

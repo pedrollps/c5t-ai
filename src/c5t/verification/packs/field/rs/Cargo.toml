@@ -1,0 +1,19 @@
+[package]
+name = "c5t-ccx-read"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "c5t CalculiX .dat reader in Rust: the same numbers as the Python reader in field/ccx_dat.py"
+
+[lib]
+name = "c5t_ccx_read"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "0.30", features = ["extension-module", "abi3-py311", "generate-import-lib"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true

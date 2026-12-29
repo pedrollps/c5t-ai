@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "c5t:receipt:2",
+  "title": "C5T receipt v2 and the records checked with it",
+  "description": "The one schema. Any change is a new version: a test pins the hash of this file.",
+  "$ref": "#/$defs/receipt",
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "maxLength": 64},
+    "sha256_or_empty": {"anyOf": [{"const": ""}, {"$ref": "#/$defs/sha256"}]},
+    "verdict": {"enum": ["PASS", "FAIL", "INDETERMINATE", "SKIPPED"]},
+    "origin": {
+      "description": "Where a number comes from.",
+      "enum": ["COMPUTED", "CITED", "ESTIMATED"]
+    },
+    "row": {
+      "description": "One Annex A row. origin (v2) is the source of the criterion's target; empty = not declared.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "criterion_id", "claim_id", "claim", "layer", "method", "tool_version", "argv", "rc",
+        "value", "unit", "status", "verdict", "reason", "criterion_sha256", "toolchain_sha256",
+        "reproduce"
+      ],
+      "properties": {
+        "criterion_id": {"type": "string"},
+        "claim_id": {"type": "string"},
+        "claim": {"type": "string"},
+        "layer": {"enum": ["", "1", "2", "3", "4", "5a", "5b"]},
+        "method": {"type": "string"},
+        "tool_version": {"type": "string"},
+        "argv": {"type": "array", "items": {"type": "string"}},
+        "rc": {"type": ["integer", "null"]},
+        "value": {"type": ["number", "null"]},
+        "unit": {"type": ["string", "null"]},
+        "status": {"anyOf": [{"const": ""}, {"$ref": "#/$defs/verdict"}]},
+        "verdict": {"$ref": "#/$defs/verdict"},
+        "reason": {"type": "string"},
+        "origin": {"anyOf": [{"const": ""}, {"$ref": "#/$defs/origin"}]},
+        "criterion_sha256": {"$ref": "#/$defs/sha256"},
+        "toolchain_sha256": {"$ref": "#/$defs/sha256"},
+        "reproduce": {"type": "string"}
+      }
+    },
+    "receipt": {
+      "description": "Extra top-level keys are allowed: the intent event adds judge fields next to it.",
+      "type": "object",
+      "required": [
+        "schema_version", "verifier_protocol", "criteria_sha", "input_sha256", "aggregate",
+        "results", "receipt_sha256"
+      ],
+      "properties": {
+        "schema_version": {"enum": ["1", "2"]},
+        "verifier_protocol": {"const": 1},
+        "criteria_sha": {"$ref": "#/$defs/sha256_or_empty"},
+        "input_sha256": {"$ref": "#/$defs/sha256_or_empty"},
+        "aggregate": {"enum": ["PASS", "FAIL"]},
+        "results": {"type": "array", "items": {"$ref": "#/$defs/row"}},
+        "receipt_sha256": {"$ref": "#/$defs/sha256"}
+      },
+      "if": {"properties": {"schema_version": {"const": "1"}}},
+      "then": {"properties": {"results": {"items": {"properties": {"origin": false}}}}},
+      "else": {"properties": {"results": {"items": {"required": ["origin"]}}}}
+    },
+    "attestation": {
+      "description": "Shape only; attest.py checks the signature.",
+      "type": "object",
+      "required": ["mac"],
+      "properties": {"mac": {"type": "string"}}
+    },
+    "actor": {
+      "type": "object",
+      "required": ["kind", "id"],
+      "properties": {
+        "kind": {"enum": ["human", "agent", "system"]},
+        "id": {"type": "string", "minLength": 1}
+      }
+    },
+    "argv": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "tool_argv": {
+      "description": "A package manager may only exec a named tool, never run a script alias.",
+      "$ref": "#/$defs/argv",
+      "if": {"prefixItems": [{"enum": ["pnpm", "npm", "yarn", "bun"]}]},
+      "then": {"minItems": 2, "prefixItems": [true, {"const": "exec"}]}
+    },
+    "install_argv": {
+      "$ref": "#/$defs/argv",
+      "prefixItems": [{"enum": ["pnpm", "npm"]}],
+      "allOf": [
+        {"contains": {"const": "--frozen-lockfile"}},
+        {"contains": {"const": "--offline"}},
+        {"contains": {"const": "--ignore-scripts"}}
+      ]
+    },
+    "external_judge_config": {
+      "description": ".c5t/judge.toml of a non-Python repository.",
+      "type": "object",
+      "required": ["version", "commands", "test_report"],
+      "properties": {
+        "version": {"const": 1},
+        "commands": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["check", "test", "build"],
+          "properties": {
+            "check": {"$ref": "#/$defs/tool_argv"},
+            "test": {"$ref": "#/$defs/tool_argv"},
+            "build": {"$ref": "#/$defs/tool_argv"},
+            "typecheck": {"$ref": "#/$defs/tool_argv"},
+            "install": {"$ref": "#/$defs/install_argv"}
+          }
+        },
+        "timeout_s": {"type": "integer", "minimum": 1},
+        "min_tests": {"type": "integer", "minimum": 1},
+        "test_report": {"type": "string", "minLength": 1}
+      }
+    },
+    "external_test_report": {
+      "type": "object",
+      "required": ["numTotalTests", "numPassedTests", "numFailedTests"],
+      "properties": {
+        "numTotalTests": {"type": "integer"},
+        "numPassedTests": {"type": "integer"},
+        "numFailedTests": {"type": "integer"}
+      }
+    }
+  }
+}

@@ -1,0 +1,82 @@
+# Stress cases for the firmware pack, written by stress/tools/make_cases.py.
+
+[[case]]
+id = "firmware.back_to_back.coef-328"
+stage = "mutant"
+tool = "firmware"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.firmware.cli:main", "firmware.back_to_back", "--input", "{input}"]
+expect = ["FAIL"]
+pythonpath = ["firmware/src"]
+input = { "design" = { "tau" = 1.0, "dt" = 0.01 }, "reference" = { "name" = "FX-RC" }, "y0" = 0, "sanitize" = "auto", "timeout_s" = 30, "optional" = false, "source_dir" = "{root}/stress/fixtures/firmware/coef-328", "signals" = ["step", "saturation"] }
+needs = ["which:gcc"]
+
+[[case]]
+id = "firmware.back_to_back.coef-327"
+stage = "mutant"
+tool = "firmware"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.firmware.cli:main", "firmware.back_to_back", "--input", "{input}"]
+expect = ["FAIL"]
+pythonpath = ["firmware/src"]
+input = { "design" = { "tau" = 1.0, "dt" = 0.01 }, "reference" = { "name" = "FX-RC" }, "y0" = 0, "sanitize" = "auto", "timeout_s" = 30, "optional" = false, "source_dir" = "{root}/stress/fixtures/firmware/coef-327", "signals" = ["step", "saturation"] }
+needs = ["which:gcc"]
+
+[[case]]
+id = "firmware.back_to_back.overflow"
+stage = "mutant"
+tool = "firmware"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.firmware.cli:main", "firmware.back_to_back", "--input", "{input}"]
+expect = ["FAIL"]
+pythonpath = ["firmware/src"]
+input = { "design" = { "tau" = 1.0, "dt" = 0.01 }, "reference" = { "name" = "FX-RC" }, "y0" = 0, "sanitize" = "auto", "timeout_s" = 30, "optional" = false, "source_dir" = "{root}/stress/fixtures/firmware/overflow", "signals" = ["step", "saturation"] }
+needs = ["which:gcc"]
+
+[[case]]
+id = "firmware.back_to_back.shift"
+stage = "mutant"
+tool = "firmware"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.firmware.cli:main", "firmware.back_to_back", "--input", "{input}"]
+expect = ["FAIL"]
+pythonpath = ["firmware/src"]
+input = { "design" = { "tau" = 1.0, "dt" = 0.01 }, "reference" = { "name" = "FX-RC" }, "y0" = 0, "sanitize" = "auto", "timeout_s" = 30, "optional" = false, "source_dir" = "{root}/stress/fixtures/firmware/shift", "signals" = ["step", "saturation"] }
+needs = ["which:gcc"]
+
+[[case]]
+id = "firmware.back_to_back.truncation"
+stage = "mutant"
+tool = "firmware"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.firmware.cli:main", "firmware.back_to_back", "--input", "{input}"]
+expect = ["FAIL"]
+pythonpath = ["firmware/src"]
+input = { "design" = { "tau" = 1.0, "dt" = 0.01 }, "reference" = { "name" = "FX-RC" }, "y0" = 0, "sanitize" = "auto", "timeout_s" = 30, "optional" = false, "source_dir" = "{root}/stress/fixtures/firmware/truncation", "signals" = ["step", "saturation"] }
+needs = ["which:gcc"]
+
+[[case]]
+id = "firmware.back_to_back.no-compiler"
+stage = "plumbing"
+tool = "firmware"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.firmware.cli:main", "firmware.back_to_back", "--input", "{input}"]
+expect = ["FAIL", "SKIPPED"]
+pythonpath = ["firmware/src"]
+input = { "design" = { "tau" = 1.0, "dt" = 0.01 }, "reference" = { "name" = "FX-RC" }, "y0" = 0, "sanitize" = "auto", "timeout_s" = 30, "optional" = false, "cc" = "no-such-cc" }
+reason_has = "tool_missing"
+
+[[case]]
+id = "firmware.misra.signed-shift"
+stage = "mutant"
+tool = "firmware"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.firmware.cli:main", "firmware.misra", "--input", "{input}"]
+expect = ["FAIL"]
+pythonpath = ["firmware/src"]
+input = { "source_dir" = "{root}/stress/fixtures/firmware/signed-shift" }
+reason_has = "misra-c2012-10.1"
+needs = ["which:cppcheck"]
+
+[[case]]
+id = "firmware.readback.nothing-read"
+stage = "known_bad"
+tool = "firmware"
+cmd = ["{python}", "-m", "c5t.verification.stress.call", "c5t.verification.packs.firmware.cli:main", "firmware.readback", "--input", "{input}"]
+expect = ["INDETERMINATE"]
+pythonpath = ["firmware/src"]
+input = { "step" = "flash", "wrote" = { "crc" = 1234 } }
+

@@ -1,0 +1,1003 @@
+{
+ "note": "SYNTHETIC work-style set made up for the tests (2026-12-22); not real project data.",
+ "questions": [
+  {
+   "type": "unanswerable",
+   "q": "Who is the supplier for the roll cage tubing?",
+   "gold": null,
+   "scope": "ratio_control"
+  },
+  {
+   "type": "id",
+   "q": "What did ADR-0116 decide?",
+   "gold": "ADR-0116",
+   "scope": "battery"
+  },
+  {
+   "type": "id",
+   "q": "Show equation EQ-08.",
+   "gold": "EQ-08",
+   "scope": "battery"
+  },
+  {
+   "type": "id",
+   "q": "What did ADR-0109 decide?",
+   "gold": "ADR-0109",
+   "scope": "battery"
+  },
+  {
+   "type": "exact_key",
+   "q": "Has diff 636058926039 already failed for error 7df7df37?",
+   "gold": "DEAD-05",
+   "scope": "clutch"
+  },
+  {
+   "type": "unanswerable",
+   "q": "Did we adopt a launch control for the engine?",
+   "gold": null,
+   "scope": "thermal"
+  },
+  {
+   "type": "exact_key",
+   "q": "Has diff d0d534d7e08f already failed for error 77c1e35e?",
+   "gold": "DEAD-03",
+   "scope": "ratio_control"
+  },
+  {
+   "type": "paraphrase",
+   "q": "What is the incremental form of the digital PI law?",
+   "gold": "EQ-10",
+   "scope": "ratio_control"
+  },
+  {
+   "type": "exact_key",
+   "q": "Has diff 6da666f7acb8 already failed for error 26f7d552?",
+   "gold": "DEAD-09",
+   "scope": "battery"
+  },
+  {
+   "type": "id",
+   "q": "What did ADR-0106 decide?",
+   "gold": "ADR-0106",
+   "scope": "clutch"
+  },
+  {
+   "type": "unanswerable",
+   "q": "What gear oil viscosity goes in the gearbox?",
+   "gold": null,
+   "scope": "clutch"
+  },
+  {
+   "type": "unanswerable",
+   "q": "How heavy is the complete vehicle with driver?",
+   "gold": null,
+   "scope": "battery"
+  },
+  {
+   "type": "id",
+   "q": "Show equation EQ-05.",
+   "gold": "EQ-05",
+   "scope": "battery"
+  },
+  {
+   "type": "paraphrase2",
+   "q": "Which controller type did we pick for the ratio loop?",
+   "gold": "ADR-0101",
+   "scope": "battery"
+  },
+  {
+   "type": "exact_key",
+   "q": "Has diff a488ea4a7d33 already failed for error 8d818d96?",
+   "gold": "DEAD-26",
+   "scope": "sensors"
+  },
+  {
+   "type": "id",
+   "q": "What did ADR-0110 decide?",
+   "gold": "ADR-0110",
+   "scope": "motor_drive"
+  },
+  {
+   "type": "unanswerable",
+   "q": "What is the top speed target for the acceleration event?",
+   "gold": null,
+   "scope": "battery"
+  },
+  {
+   "type": "paraphrase",
+   "q": "How do we compute how much torque the clutch can transmit?",
+   "gold": "EQ-04",
+   "scope": "clutch"
+  },
+  {
+   "type": "unanswerable",
+   "q": "What paint color was approved for the body panels?",
+   "gold": null,
+   "scope": "battery"
+  },
+  {
+   "type": "unanswerable",
+   "q": "What spark plug gap is used?",
+   "gold": null,
+   "scope": "thermal"
+  },
+  {
+   "type": "unanswerable",
+   "q": "What anti-roll bar diameter was selected?",
+   "gold": null,
+   "scope": "battery"
+  },
+  {
+   "type": "exact_key",
+   "q": "Has diff 2a704c5944c4 already failed for error 00c58275?",
+   "gold": "DEAD-22",
+   "scope": "ratio_control"
+  },
+  {
+   "type": "paraphrase",
+   "q": "What is the lowest SOC allowed to start a test run?",
+   "gold": "ADR-0109",
+   "scope": "motor_drive"
+  },
+  {
+   "type": "paraphrase",
+   "q": "Which formula gives the closed loop bandwidth from natural frequency and damping?",
+   "gold": "EQ-02",
+   "scope": "ratio_control"
+  },
+  {
+   "type": "paraphrase",
+   "q": "What differential equation describes the belt temperature node?",
+   "gold": "EQ-07",
+   "scope": "thermal"
+  },
+  {
+   "type": "superseded",
+   "q": "How fast are the hall sensors sampled?",
+   "gold": "PARAM-04-v2",
+   "stale": "PARAM-04-v1",
+   "scope": "ratio_control"
+  },
+  {
+   "type": "superseded",
+   "q": "What current cap is set on the actuator motor?",
+   "gold": "PARAM-05-v2",
+   "stale": "PARAM-05-v1",
+   "scope": "motor_drive"
+  },
+  {
+   "type": "paraphrase",
+   "q": "What bitrate is the vehicle CAN network using?",
+   "gold": "ADR-0113",
+   "scope": "sensors"
+  },
+  {
+   "type": "exact_key",
+   "q": "Has diff 8ba6573e85dc already failed for error 2af90b07?",
+   "gold": "DEAD-14",
+   "scope": "battery"
+  },
+  {
+   "type": "paraphrase",
+   "q": "What filter is applied to the pulley speed pickups?",
+   "gold": "ADR-0112",
+   "scope": "motor_drive"
+  },
+  {
+   "type": "paraphrase",
+   "q": "Where does the ratio measurement come from?",
+   "gold": "ADR-0111",
+   "scope": "sensors"
+  },
+  {
+   "type": "id",
+   "q": "Show equation EQ-09.",
+   "gold": "EQ-09",
+   "scope": "clutch"
+  },
+  {
+   "type": "id",
+   "q": "What did ADR-0119 decide?",
+   "gold": "ADR-0119",
+   "scope": "thermal"
+  },
+  {
+   "type": "exact_key",
+   "q": "Has diff 88b98bcbde57 already failed for error 75233652?",
+   "gold": "DEAD-20",
+   "scope": "ratio_control"
+  },
+  {
+   "type": "paraphrase",
+   "q": "What sample rate does the ratio control loop use?",
+   "gold": "ADR-0103",
+   "scope": "sensors"
+  },
+  {
+   "type": "paraphrase2",
+   "q": "Do we use the linear pot to measure ratio?",
+   "gold": "ADR-0111",
+   "scope": "sensors"
+  },
+  {
+   "type": "paraphrase",
+   "q": "How does the shift actuator find its zero position?",
+   "gold": "ADR-0116",
+   "scope": "sensors"
+  },
+  {
+   "type": "unanswerable",
+   "q": "What weld filler was used on the frame?",
+   "gold": null,
+   "scope": "battery"
+  },
+  {
+   "type": "id",
+   "q": "What did ADR-0107 decide?",
+   "gold": "ADR-0107",
+   "scope": "motor_drive"
+  },
+  {
+   "type": "paraphrase",
+   "q": "Why is there no D term in the transmission ratio controller?",
+   "gold": "ADR-0101",
+   "scope": "motor_drive"
+  },
+  {
+   "type": "paraphrase2",
+   "q": "How much overshoot is allowed on a ratio step?",
+   "gold": "ADR-0102",
+   "scope": "ratio_control"
+  },
+  {
+   "type": "id",
+   "q": "What did ADR-0101 decide?",
+   "gold": "ADR-0101",
+   "scope": "ratio_control"
+  },
+  {
+   "type": "unanswerable",
+   "q": "Which bearing part number is on the primary shaft?",
+   "gold": null,
+   "scope": "motor_drive"
+  },
+  {
+   "type": "exact_key",
+   "q": "Has diff 6e187f35a2a6 already failed for error a3788d9f?",
+   "gold": "DEAD-01",
+   "scope": "ratio_control"
+  },
+  {
+   "type": "id",
+   "q": "What did ADR-0120 decide?",
+   "gold": "ADR-0120",
+   "scope": "ratio_control"
+  },
+  {
+   "type": "unanswerable",
+   "q": "What gear ratio does the final drive use?",
+   "gold": null,
+   "scope": "ratio_control"
+  },
+  {
+   "type": "id",
+   "q": "What did ADR-0104 decide?",
+   "gold": "ADR-0104",
+   "scope": "sensors"
+  },
+  {
+   "type": "exact_key",
+   "q": "Has diff 13970d02f383 already failed for error 96ad14e1?",
+   "gold": "DEAD-06",
+   "scope": "motor_drive"
+  },
+  {
+   "type": "exact_key",
+   "q": "Has diff 28fd07138920 already failed for error 1d6a7ea7?",
+   "gold": "DEAD-08",
+   "scope": "clutch"
+  },
+  {
+   "type": "exact_key",
+   "q": "Has diff 7b624685fedc already failed for error 7ac85fef?",
+   "gold": "DEAD-19",
+   "scope": "sensors"
+  },
+  {
+   "type": "exact_key",
+   "q": "Has diff b668bebc829c already failed for error aefbadb4?",
+   "gold": "DEAD-13",
+   "scope": "thermal"
+  },
+  {
+   "type": "paraphrase",
+   "q": "At what engine speed should the clutch start to grab?",
+   "gold": "ADR-0105",
+   "scope": "clutch"
+  },
+  {
+   "type": "paraphrase",
+   "q": "What is the maximum allowed belt temp?",
+   "gold": "ADR-0117",
+   "scope": "thermal"
+  },
+  {
+   "type": "unanswerable",
+   "q": "What is the steering rack ratio?",
+   "gold": null,
+   "scope": "clutch"
+  },
+  {
+   "type": "exact_key",
+   "q": "Has diff c2945f5749f2 already failed for error 1e577f35?",
+   "gold": "DEAD-10",
+   "scope": "battery"
+  },
+  {
+   "type": "unanswerable",
+   "q": "What is the torque spec for the wheel nuts?",
+   "gold": null,
+   "scope": "ratio_control"
+  },
+  {
+   "type": "id",
+   "q": "What did ADR-0113 decide?",
+   "gold": "ADR-0113",
+   "scope": "sensors"
+  },
+  {
+   "type": "exact_key",
+   "q": "Has diff 858600b45715 already failed for error cfd0a342?",
+   "gold": "DEAD-25",
+   "scope": "thermal"
+  },
+  {
+   "type": "unanswerable",
+   "q": "What is the axle shaft material?",
+   "gold": null,
+   "scope": "thermal"
+  },
+  {
+   "type": "superseded",
+   "q": "Which fuse rating is on the battery pack?",
+   "gold": "PARAM-03-v2",
+   "stale": "PARAM-03-v1",
+   "scope": "clutch"
+  },
+  {
+   "type": "exact_key",
+   "q": "Has diff ab74deb9634a already failed for error d9f4b9b5?",
+   "gold": "DEAD-28",
+   "scope": "thermal"
+  },
+  {
+   "type": "unanswerable",
+   "q": "Which suspension damper settings were chosen for the rock garden?",
+   "gold": null,
+   "scope": "sensors"
+  },
+  {
+   "type": "id",
+   "q": "What did ADR-0102 decide?",
+   "gold": "ADR-0102",
+   "scope": "ratio_control"
+  },
+  {
+   "type": "paraphrase",
+   "q": "What kind of heat model are we using for the CVT?",
+   "gold": "ADR-0119",
+   "scope": "thermal"
+  },
+  {
+   "type": "exact_key",
+   "q": "Has diff 114aea261682 already failed for error 6a5aba41?",
+   "gold": "DEAD-15",
+   "scope": "battery"
+  },
+  {
+   "type": "id",
+   "q": "What did ADR-0112 decide?",
+   "gold": "ADR-0112",
+   "scope": "sensors"
+  },
+  {
+   "type": "id",
+   "q": "Show equation EQ-01.",
+   "gold": "EQ-01",
+   "scope": "ratio_control"
+  },
+  {
+   "type": "id",
+   "q": "What did ADR-0108 decide?",
+   "gold": "ADR-0108",
+   "scope": "battery"
+  },
+  {
+   "type": "id",
+   "q": "Show equation EQ-06.",
+   "gold": "EQ-06",
+   "scope": "ratio_control"
+  },
+  {
+   "type": "id",
+   "q": "What did ADR-0115 decide?",
+   "gold": "ADR-0115",
+   "scope": "motor_drive"
+  },
+  {
+   "type": "unanswerable",
+   "q": "What is the wheelbase of the 2027 car?",
+   "gold": null,
+   "scope": "thermal"
+  },
+  {
+   "type": "paraphrase2",
+   "q": "What zeta did we decide for the ratio loop?",
+   "gold": "ADR-0104",
+   "scope": "ratio_control"
+  },
+  {
+   "type": "unanswerable",
+   "q": "What is the engine idle speed setpoint?",
+   "gold": null,
+   "scope": "clutch"
+  },
+  {
+   "type": "paraphrase",
+   "q": "Why did we switch away from organic friction lining on the clutch shoes?",
+   "gold": "ADR-0106",
+   "scope": "clutch"
+  },
+  {
+   "type": "paraphrase",
+   "q": "How is the heat dumped into the belt estimated?",
+   "gold": "EQ-06",
+   "scope": "clutch"
+  },
+  {
+   "type": "exact_key",
+   "q": "Has diff c25b224a0887 already failed for error d706fed0?",
+   "gold": "DEAD-16",
+   "scope": "clutch"
+  },
+  {
+   "type": "paraphrase2",
+   "q": "When does the clutch engage?",
+   "gold": "ADR-0105",
+   "scope": "motor_drive"
+  },
+  {
+   "type": "paraphrase",
+   "q": "How does actuator torque relate to current?",
+   "gold": "EQ-08",
+   "scope": "motor_drive"
+  },
+  {
+   "type": "unanswerable",
+   "q": "What is the battery charger brand?",
+   "gold": null,
+   "scope": "thermal"
+  },
+  {
+   "type": "exact_key",
+   "q": "Has diff 42992e385302 already failed for error 29144c3f?",
+   "gold": "DEAD-07",
+   "scope": "clutch"
+  },
+  {
+   "type": "id",
+   "q": "What did ADR-0103 decide?",
+   "gold": "ADR-0103",
+   "scope": "sensors"
+  },
+  {
+   "type": "id",
+   "q": "What did ADR-0114 decide?",
+   "gold": "ADR-0114",
+   "scope": "motor_drive"
+  },
+  {
+   "type": "paraphrase",
+   "q": "How must the clutch spring preload be obtained?",
+   "gold": "ADR-0107",
+   "scope": "ratio_control"
+  },
+  {
+   "type": "exact_key",
+   "q": "Has diff f191b2e6c409 already failed for error 66dbc56d?",
+   "gold": "DEAD-02",
+   "scope": "ratio_control"
+  },
+  {
+   "type": "exact_key",
+   "q": "Has diff 12828358a0ff already failed for error 2ed368ef?",
+   "gold": "DEAD-27",
+   "scope": "thermal"
+  },
+  {
+   "type": "exact_key",
+   "q": "Has diff ca211d33b5dd already failed for error 5d401b92?",
+   "gold": "DEAD-29",
+   "scope": "battery"
+  },
+  {
+   "type": "paraphrase2",
+   "q": "Why not lithium-ion cells?",
+   "gold": "ADR-0108",
+   "scope": "battery"
+  },
+  {
+   "type": "superseded",
+   "q": "What emissivity is configured on the belt IR sensor?",
+   "gold": "PARAM-06-v2",
+   "stale": "PARAM-06-v1",
+   "scope": "thermal"
+  },
+  {
+   "type": "id",
+   "q": "Show equation EQ-07.",
+   "gold": "EQ-07",
+   "scope": "thermal"
+  },
+  {
+   "type": "paraphrase",
+   "q": "How much energy does the pack store?",
+   "gold": "EQ-05",
+   "scope": "battery"
+  },
+  {
+   "type": "superseded",
+   "q": "What integral gain does the ratio loop use now?",
+   "gold": "PARAM-01-v2",
+   "stale": "PARAM-01-v1",
+   "scope": "ratio_control"
+  },
+  {
+   "type": "exact_key",
+   "q": "Has diff 877ed2ce71cc already failed for error a801caca?",
+   "gold": "DEAD-24",
+   "scope": "motor_drive"
+  },
+  {
+   "type": "paraphrase2",
+   "q": "What switching frequency does the actuator PWM use?",
+   "gold": "ADR-0115",
+   "scope": "ratio_control"
+  },
+  {
+   "type": "exact_key",
+   "q": "Has diff 0fca00b53e48 already failed for error 9078be51?",
+   "gold": "DEAD-23",
+   "scope": "sensors"
+  },
+  {
+   "type": "unanswerable",
+   "q": "What is the coolant mixture ratio for the engine?",
+   "gold": null,
+   "scope": "battery"
+  },
+  {
+   "type": "paraphrase",
+   "q": "How is the transmission ratio defined?",
+   "gold": "EQ-01",
+   "scope": "ratio_control"
+  },
+  {
+   "type": "id",
+   "q": "Show equation EQ-10.",
+   "gold": "EQ-10",
+   "scope": "clutch"
+  },
+  {
+   "type": "unanswerable",
+   "q": "What is the ground clearance at full droop?",
+   "gold": null,
+   "scope": "sensors"
+  },
+  {
+   "type": "superseded",
+   "q": "What is the current proportional gain of the ratio controller?",
+   "gold": "PARAM-00-v2",
+   "stale": "PARAM-00-v1",
+   "scope": "ratio_control"
+  },
+  {
+   "type": "paraphrase",
+   "q": "At what cell temperature does the battery management system shut off the drive?",
+   "gold": "ADR-0110",
+   "scope": "battery"
+  },
+  {
+   "type": "unanswerable",
+   "q": "Which brake caliper model is on the rear axle?",
+   "gold": null,
+   "scope": "thermal"
+  },
+  {
+   "type": "unanswerable",
+   "q": "Which seat belt harness brand do we use?",
+   "gold": null,
+   "scope": "motor_drive"
+  },
+  {
+   "type": "unanswerable",
+   "q": "Which telemetry radio frequency was licensed?",
+   "gold": null,
+   "scope": "sensors"
+  },
+  {
+   "type": "id",
+   "q": "Show equation EQ-04.",
+   "gold": "EQ-04",
+   "scope": "clutch"
+  },
+  {
+   "type": "id",
+   "q": "Show equation EQ-03.",
+   "gold": "EQ-03",
+   "scope": "sensors"
+  },
+  {
+   "type": "unanswerable",
+   "q": "What is the camber angle of the front wheels?",
+   "gold": null,
+   "scope": "motor_drive"
+  },
+  {
+   "type": "paraphrase",
+   "q": "How is shaft rpm computed from the hall pulse frequency?",
+   "gold": "EQ-09",
+   "scope": "sensors"
+  },
+  {
+   "type": "unanswerable",
+   "q": "Did we decide on a regenerative braking strategy?",
+   "gold": null,
+   "scope": "motor_drive"
+  },
+  {
+   "type": "paraphrase",
+   "q": "What expression gives the outward force on a clutch weight?",
+   "gold": "EQ-03",
+   "scope": "battery"
+  },
+  {
+   "type": "exact_key",
+   "q": "Has diff 3175c1ac2f3f already failed for error c42e3638?",
+   "gold": "DEAD-18",
+   "scope": "sensors"
+  },
+  {
+   "type": "unanswerable",
+   "q": "What tire pressure did we choose for the endurance race?",
+   "gold": null,
+   "scope": "motor_drive"
+  },
+  {
+   "type": "id",
+   "q": "What did ADR-0105 decide?",
+   "gold": "ADR-0105",
+   "scope": "motor_drive"
+  },
+  {
+   "type": "unanswerable",
+   "q": "What is the fuel tank volume?",
+   "gold": null,
+   "scope": "sensors"
+  },
+  {
+   "type": "paraphrase",
+   "q": "What cooling change did we make to the transmission case after it overheated?",
+   "gold": "ADR-0118",
+   "scope": "thermal"
+  },
+  {
+   "type": "id",
+   "q": "What did ADR-0118 decide?",
+   "gold": "ADR-0118",
+   "scope": "ratio_control"
+  },
+  {
+   "type": "exact_key",
+   "q": "Has diff 7a1ab46fb847 already failed for error b7b41b05?",
+   "gold": "DEAD-21",
+   "scope": "battery"
+  },
+  {
+   "type": "paraphrase",
+   "q": "Which gate driver controls the shift actuator and what current limit does it have?",
+   "gold": "ADR-0114",
+   "scope": "motor_drive"
+  },
+  {
+   "type": "exact_key",
+   "q": "Has diff 42ddd474f3a4 already failed for error 01ab0dda?",
+   "gold": "DEAD-11",
+   "scope": "thermal"
+  },
+  {
+   "type": "paraphrase",
+   "q": "Which damping coefficient was chosen for the closed-loop ratio dynamics?",
+   "gold": "ADR-0104",
+   "scope": "ratio_control"
+  },
+  {
+   "type": "unanswerable",
+   "q": "How many laps did the car complete at the 2025 endurance?",
+   "gold": null,
+   "scope": "sensors"
+  },
+  {
+   "type": "unanswerable",
+   "q": "Which data logger replaced the old one in 2025?",
+   "gold": null,
+   "scope": "ratio_control"
+  },
+  {
+   "type": "id",
+   "q": "What did ADR-0111 decide?",
+   "gold": "ADR-0111",
+   "scope": "clutch"
+  },
+  {
+   "type": "exact_key",
+   "q": "Has diff 8dd1d1035074 already failed for error 84432ab0?",
+   "gold": "DEAD-00",
+   "scope": "battery"
+  },
+  {
+   "type": "paraphrase",
+   "q": "What cell chemistry did the team pick for the pack and why?",
+   "gold": "ADR-0108",
+   "scope": "thermal"
+  },
+  {
+   "type": "id",
+   "q": "What did ADR-0117 decide?",
+   "gold": "ADR-0117",
+   "scope": "thermal"
+  },
+  {
+   "type": "paraphrase",
+   "q": "Why is the shift motor switching frequency 20 kHz?",
+   "gold": "ADR-0115",
+   "scope": "clutch"
+  },
+  {
+   "type": "id",
+   "q": "Show equation EQ-02.",
+   "gold": "EQ-02",
+   "scope": "ratio_control"
+  },
+  {
+   "type": "superseded",
+   "q": "How heavy are the clutch flyweights now?",
+   "gold": "PARAM-02-v2",
+   "stale": "PARAM-02-v1",
+   "scope": "clutch"
+  },
+  {
+   "type": "unanswerable",
+   "q": "Which steering wheel quick release did we buy?",
+   "gold": null,
+   "scope": "motor_drive"
+  },
+  {
+   "type": "exact_key",
+   "q": "Has diff f3443e3cccc2 already failed for error 53967106?",
+   "gold": "DEAD-12",
+   "scope": "battery"
+  },
+  {
+   "type": "superseded",
+   "q": "What spring rate does the secondary sheave spring have?",
+   "gold": "PARAM-07-v2",
+   "stale": "PARAM-07-v1",
+   "scope": "clutch"
+  },
+  {
+   "type": "paraphrase",
+   "q": "Did we go with speed-dependent gains for the ratio controller?",
+   "gold": "ADR-0120",
+   "scope": "ratio_control"
+  },
+  {
+   "type": "exact_key",
+   "q": "Has diff 972fc588cacb already failed for error 6cf61a76?",
+   "gold": "DEAD-04",
+   "scope": "battery"
+  },
+  {
+   "type": "paraphrase",
+   "q": "What peak overshoot limit did we settle on for the ratio loop?",
+   "gold": "ADR-0102",
+   "scope": "ratio_control"
+  },
+  {
+   "type": "exact_key",
+   "q": "Has diff e6a7472dd320 already failed for error ff8348a6?",
+   "gold": "DEAD-17",
+   "scope": "sensors"
+  },
+  {
+   "type": "repeat_verbatim",
+   "q": "Why did we switch away from organic friction lining on the clutch shoes?",
+   "gold": "ADR-0106",
+   "scope": "clutch"
+  },
+  {
+   "type": "repeat_verbatim",
+   "q": "Has diff 636058926039 already failed for error 7df7df37?",
+   "gold": "DEAD-05",
+   "scope": "motor_drive"
+  },
+  {
+   "type": "repeat_verbatim",
+   "q": "Has diff 2a704c5944c4 already failed for error 00c58275?",
+   "gold": "DEAD-22",
+   "scope": "motor_drive"
+  },
+  {
+   "type": "repeat_verbatim",
+   "q": "Has diff 7b624685fedc already failed for error 7ac85fef?",
+   "gold": "DEAD-19",
+   "scope": "thermal"
+  },
+  {
+   "type": "repeat_verbatim",
+   "q": "Has diff 6da666f7acb8 already failed for error 26f7d552?",
+   "gold": "DEAD-09",
+   "scope": "clutch"
+  },
+  {
+   "type": "repeat_verbatim",
+   "q": "How much energy does the pack store?",
+   "gold": "EQ-05",
+   "scope": "ratio_control"
+  },
+  {
+   "type": "repeat_verbatim",
+   "q": "At what cell temperature does the battery management system shut off the drive?",
+   "gold": "ADR-0110",
+   "scope": "battery"
+  },
+  {
+   "type": "repeat_verbatim",
+   "q": "How is the heat dumped into the belt estimated?",
+   "gold": "EQ-06",
+   "scope": "thermal"
+  },
+  {
+   "type": "repeat_verbatim",
+   "q": "Did we go with speed-dependent gains for the ratio controller?",
+   "gold": "ADR-0120",
+   "scope": "ratio_control"
+  },
+  {
+   "type": "repeat_verbatim",
+   "q": "Has diff 42992e385302 already failed for error 29144c3f?",
+   "gold": "DEAD-07",
+   "scope": "thermal"
+  },
+  {
+   "type": "repeat_verbatim",
+   "q": "Has diff 28fd07138920 already failed for error 1d6a7ea7?",
+   "gold": "DEAD-08",
+   "scope": "clutch"
+  },
+  {
+   "type": "repeat_verbatim",
+   "q": "Has diff a488ea4a7d33 already failed for error 8d818d96?",
+   "gold": "DEAD-26",
+   "scope": "thermal"
+  },
+  {
+   "type": "repeat_verbatim",
+   "q": "Has diff 0fca00b53e48 already failed for error 9078be51?",
+   "gold": "DEAD-23",
+   "scope": "sensors"
+  },
+  {
+   "type": "repeat_verbatim",
+   "q": "Which formula gives the closed loop bandwidth from natural frequency and damping?",
+   "gold": "EQ-02",
+   "scope": "ratio_control"
+  },
+  {
+   "type": "repeat_verbatim",
+   "q": "What expression gives the outward force on a clutch weight?",
+   "gold": "EQ-03",
+   "scope": "ratio_control"
+  },
+  {
+   "type": "repeat_verbatim",
+   "q": "How does actuator torque relate to current?",
+   "gold": "EQ-08",
+   "scope": "motor_drive"
+  },
+  {
+   "type": "repeat_verbatim",
+   "q": "What is the maximum allowed belt temp?",
+   "gold": "ADR-0117",
+   "scope": "thermal"
+  },
+  {
+   "type": "repeat_verbatim",
+   "q": "Has diff f3443e3cccc2 already failed for error 53967106?",
+   "gold": "DEAD-12",
+   "scope": "battery"
+  },
+  {
+   "type": "repeat_verbatim",
+   "q": "What kind of heat model are we using for the CVT?",
+   "gold": "ADR-0119",
+   "scope": "clutch"
+  },
+  {
+   "type": "repeat_verbatim",
+   "q": "Has diff 12828358a0ff already failed for error 2ed368ef?",
+   "gold": "DEAD-27",
+   "scope": "thermal"
+  },
+  {
+   "type": "repeat_verbatim",
+   "q": "Has diff c25b224a0887 already failed for error d706fed0?",
+   "gold": "DEAD-16",
+   "scope": "battery"
+  },
+  {
+   "type": "repeat_verbatim",
+   "q": "Has diff 7a1ab46fb847 already failed for error b7b41b05?",
+   "gold": "DEAD-21",
+   "scope": "battery"
+  },
+  {
+   "type": "repeat_verbatim",
+   "q": "Has diff 42ddd474f3a4 already failed for error 01ab0dda?",
+   "gold": "DEAD-11",
+   "scope": "battery"
+  },
+  {
+   "type": "repeat_verbatim",
+   "q": "Has diff 8ba6573e85dc already failed for error 2af90b07?",
+   "gold": "DEAD-14",
+   "scope": "sensors"
+  },
+  {
+   "type": "repeat_verbatim",
+   "q": "Has diff 858600b45715 already failed for error cfd0a342?",
+   "gold": "DEAD-25",
+   "scope": "thermal"
+  },
+  {
+   "type": "repeat_verbatim",
+   "q": "Has diff d0d534d7e08f already failed for error 77c1e35e?",
+   "gold": "DEAD-03",
+   "scope": "ratio_control"
+  },
+  {
+   "type": "repeat_verbatim",
+   "q": "Has diff 114aea261682 already failed for error 6a5aba41?",
+   "gold": "DEAD-15",
+   "scope": "sensors"
+  },
+  {
+   "type": "repeat_verbatim",
+   "q": "What is the lowest SOC allowed to start a test run?",
+   "gold": "ADR-0109",
+   "scope": "battery"
+  },
+  {
+   "type": "repeat_verbatim",
+   "q": "Has diff 877ed2ce71cc already failed for error a801caca?",
+   "gold": "DEAD-24",
+   "scope": "motor_drive"
+  },
+  {
+   "type": "repeat_verbatim",
+   "q": "Has diff ab74deb9634a already failed for error d9f4b9b5?",
+   "gold": "DEAD-28",
+   "scope": "clutch"
+  }
+ ]
+}

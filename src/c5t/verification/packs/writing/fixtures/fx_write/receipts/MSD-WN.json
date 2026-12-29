@@ -1,0 +1,22 @@
+{
+  "schema": "c5t.receipt.v2",
+  "claim_id": "MSD-WN",
+  "layer": "1",
+  "method": "units and closed form",
+  "verdict": "PASS",
+  "tool": {
+    "name": "pint",
+    "version": "0.26.2",
+    "licence": "stand-in"
+  },
+  "hashes": {
+    "input": "sha256:a5d08aa3942eb779cb5f621f96fce29f01872d61bc97c346d7e07cd278a04e6f",
+    "criterion": "sha256:ef9c36c139fd835dc03641349fd9a16581539d0bc2888ef8b4e2ba53e042f36c",
+    "toolchain": "sha256:10a30a0e937d66bd23b96f5ad8702453c76bd4729fdf4fba9ca4c88e676d0a50"
+  },
+  "reproduce": "c5t verify fixtures/FX-WRITE --claim MSD-WN",
+  "origin": "COMPUTED",
+  "limit": "linear spring only",
+  "value": "10.0",
+  "unit": "rad/s"
+}

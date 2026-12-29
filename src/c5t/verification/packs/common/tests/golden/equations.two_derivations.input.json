@@ -1,0 +1,60 @@
+{
+  "allow_numeric": true,
+  "atol": 1e-12,
+  "derivations": [
+    {
+      "expression": "g*m/b - g*m/b*exp(-b*t/m)",
+      "method": "separation of variables"
+    },
+    {
+      "expression": "g*exp(-b*t/m)*(m/b)*(exp(b*t/m) - 1)",
+      "method": "integrating factor"
+    }
+  ],
+  "n_points": 10,
+  "result": "m*g/b*(1 - exp(-b*t/m))",
+  "rtol": 1e-09,
+  "seed": 0,
+  "symbols": {
+    "b": {
+      "assumptions": [
+        "real",
+        "positive"
+      ],
+      "domain": [
+        0.01,
+        5
+      ]
+    },
+    "g": {
+      "assumptions": [
+        "real",
+        "positive"
+      ],
+      "domain": [
+        1,
+        20
+      ]
+    },
+    "m": {
+      "assumptions": [
+        "real",
+        "positive"
+      ],
+      "domain": [
+        0.1,
+        10
+      ]
+    },
+    "t": {
+      "assumptions": [
+        "real",
+        "nonnegative"
+      ],
+      "domain": [
+        0,
+        10
+      ]
+    }
+  }
+}

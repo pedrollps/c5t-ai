@@ -1,0 +1,105 @@
+{
+  "_note": "Expected status of every check for every input, with pdflatex and Vale on PATH. Without a tool the tests skip that pair.",
+  "expected": {
+    "input.json": {
+      "writing.numbers": "PASS",
+      "writing.markers": "PASS",
+      "writing.equations": "PASS",
+      "writing.prose": "PASS",
+      "style.contract": "PASS",
+      "style.content_invariant": "PASS",
+      "style.reproducible": "PASS",
+      "style.parity": "PASS"
+    },
+    "input-second.json": {
+      "writing.numbers": "PASS",
+      "writing.markers": "PASS",
+      "writing.equations": "PASS",
+      "writing.prose": "PASS",
+      "style.contract": "PASS",
+      "style.content_invariant": "PASS",
+      "style.reproducible": "PASS",
+      "style.parity": "PASS"
+    },
+    "input-unlocked.json": {
+      "writing.numbers": "PASS",
+      "writing.markers": "PASS",
+      "writing.equations": "INDETERMINATE",
+      "writing.prose": "PASS",
+      "style.contract": "PASS",
+      "style.content_invariant": "PASS",
+      "style.reproducible": "PASS",
+      "style.parity": "INDETERMINATE"
+    },
+    "mutants/hand-number.json": {
+      "writing.numbers": "FAIL",
+      "writing.markers": "PASS",
+      "writing.equations": "PASS",
+      "writing.prose": "PASS",
+      "style.contract": "PASS",
+      "style.content_invariant": "PASS",
+      "style.reproducible": "PASS",
+      "style.parity": "PASS"
+    },
+    "mutants/todo.json": {
+      "writing.numbers": "PASS",
+      "writing.markers": "FAIL",
+      "writing.equations": "PASS",
+      "writing.prose": "FAIL",
+      "style.contract": "PASS",
+      "style.content_invariant": "PASS",
+      "style.reproducible": "PASS",
+      "style.parity": "PASS"
+    },
+    "mutants/equation-divergent.json": {
+      "writing.numbers": "PASS",
+      "writing.markers": "PASS",
+      "writing.equations": "FAIL",
+      "writing.prose": "PASS",
+      "style.contract": "PASS",
+      "style.content_invariant": "PASS",
+      "style.reproducible": "PASS",
+      "style.parity": "PASS"
+    },
+    "mutants/failed-receipt.json": {
+      "writing.numbers": "FAIL",
+      "writing.markers": "PASS",
+      "writing.equations": "PASS",
+      "writing.prose": "PASS",
+      "style.contract": "FAIL",
+      "style.content_invariant": "FAIL",
+      "style.reproducible": "FAIL",
+      "style.parity": "FAIL"
+    },
+    "mutants/style-rounds.json": {
+      "writing.numbers": "PASS",
+      "writing.markers": "PASS",
+      "writing.equations": "PASS",
+      "writing.prose": "PASS",
+      "style.contract": "PASS",
+      "style.content_invariant": "FAIL",
+      "style.reproducible": "PASS",
+      "style.parity": "PASS"
+    },
+    "mutants/unstable-hash.json": {
+      "writing.numbers": "PASS",
+      "writing.markers": "PASS",
+      "writing.equations": "PASS",
+      "writing.prose": "PASS",
+      "style.contract": "PASS",
+      "style.content_invariant": "PASS",
+      "style.reproducible": "FAIL",
+      "style.parity": "FAIL"
+    },
+    "mutants/style-drift.json": {
+      "writing.numbers": "PASS",
+      "writing.markers": "PASS",
+      "writing.equations": "PASS",
+      "writing.prose": "PASS",
+      "style.contract": "PASS",
+      "style.content_invariant": "PASS",
+      "style.reproducible": "PASS",
+      "style.parity": "FAIL"
+    }
+  }
+}
