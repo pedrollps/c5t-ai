@@ -147,7 +147,8 @@ uv run python -m c5t.flows list                     # the four workflows
 uv run pytest src/c5t/decisions -q                  # plan-stage tests
 ```
 
-Most packs need their own extras (`uv sync --extra control`, `--extra model`, ...). Prebuilt
+Most packs need their own extras (`uv sync --extra control`, `--extra model`, ...). The full
+checklist of what to install on Windows and Pop!_OS is in [INSTALL.md](INSTALL.md). Prebuilt
 Rust binaries are not committed; build them with `cargo build --release` in each crate.
 
 ## License
